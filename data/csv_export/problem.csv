@@ -1,0 +1,2109 @@
+active,activity_due,additional_assignee_list,approval,approval_history,approval_set,assigned_to,assignment_group,business_duration,business_service,calendar_duration,category,cause_notes,close_notes,closed_at,closed_by,cmdb_ci,comments,comments_and_work_notes,company,confirmed_at,confirmed_by,contact_type,contract,correlation_display,correlation_id,delivery_plan,delivery_task,description,due_date,duplicate_of,escalation,expected_start,first_reported_by_task,fix_at,fix_by,fix_communicated_at,fix_communicated_by,fix_notes,follow_up,group_list,impact,knowledge,known_error,location,made_sla,major_problem,number,opened_at,opened_by,order,parent,prb_model,primary_known_error_article,priority,problem_state,reassignment_count,related_incidents,reopen_count,reopened_at,reopened_by,resolution_code,resolved_at,resolved_by,review_outcome,rfc,route_reason,service_offering,short_description,sla_due,state,subcategory,sys_class_name,sys_created_by,sys_created_on,sys_domain,sys_domain_path,sys_id,sys_mod_count,sys_tags,sys_updated_by,sys_updated_on,task_effective_number,time_worked,u_ishikawa_data,u_ishikawa_environment,u_ishikawa_management,u_ishikawa_people,u_ishikawa_process,u_ishikawa_technology,u_mermaid_chart,u_suggested_fix,u_why_1,u_why_2,u_why_3,u_why_4,u_why_5,universal_request,upon_approval,upon_reject,urgency,user_input,watch_list,work_end,work_notes,work_notes_list,work_start,workaround,workaround_applied,workaround_communicated_at,workaround_communicated_by
+false,,,not requested,,,73ab3f173b331300ad3cc9bb34efc4df,,2016-01-01 00:00:00,,2016-01-01 00:02:17,network, <p>Switch to IPv6 caused IP issues</p> ,updated firmware,2025-07-27 04:52:04,,55b35562c0a8010e01cff22378e0aea9,,,,2025-11-14 17:39:07,73ab3f173b331300ad3cc9bb34efc4df,phone,,,,,,Switch occasionally drops connections,,,0,,,,,,, <p>updated firmware</p> ,,,3,false,false,,true,false,PRB0000050,2025-07-27 04:49:47,9ee1b13dc6112271007f9d0efdb69cd0,,,b58c327fb70c021041c2feb0be11a90e,164458df53dc23004247ddeeff7b12a3,5,106,,,0,,,fix_applied,,,,,,,Switch occasionally drops connections,,106,,problem,glide.maint,2025-07-27 04:51:19,global,/,04ce72c9c0a8016600b5b7f75ac67b5b,5,,admin,2025-07-30 09:38:34,PRB0000050,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+false,,,not requested,,,73ab3f173b331300ad3cc9bb34efc4df,,2016-01-01 00:00:00,,2016-01-01 00:01:57,software,"
+			 <p>Switch to IPv6 caused IP issues</p>",needed latest patch - after patch all is well,2025-07-27 05:45:58,,281190e3c0a8000b003f593aa3f20ca6,,,,2025-11-14 17:39:07,73ab3f173b331300ad3cc9bb34efc4df,phone,,,,,,Exchange server outage,,,0,,,,,,,"
+			 <p>needed latest patch - after patch all is well</p>",,,3,false,false,,true,false,PRB0000051,2025-07-27 05:44:01,62d78687c0a8010e00b3d84178adc913,,,b58c327fb70c021041c2feb0be11a90e,164458df53dc23004247ddeeff7b12a3,5,107,,,0,,,fix_applied,,,,,,,Exchange server outage,,107,email,problem,glide.maint,2025-07-27 05:45:11,global,/,05001913c0a8016600161851785e5219,2,,admin,2025-07-30 09:43:10,PRB0000051,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+false,,,not requested,,,38cb3f173b331300ad3cc9bb34efc4d6,6fcd3b573b331300ad3cc9bb34efc447,2016-01-01 00:00:00,,2016-01-01 00:01:52,database,,,2025-07-27 06:08:09,,60cac7f8c0a8010e01ad2bfb8ae637ef,,,,2025-11-14 17:39:07,38cb3f173b331300ad3cc9bb34efc4d6,phone,,,,,,Lawson DB seems to be running slowly. Tried several things and need to find the root cause,,,0,,,,,,,,,,3,false,false,,true,false,PRB0000032,2025-07-27 06:06:17,62d78687c0a8010e00b3d84178adc913,,,b58c327fb70c021041c2feb0be11a90e,,5,103,1,,0,,,,,,,,,,Lawson DB seems to be running slowly,,103,oracle,problem,glide.maint,2025-07-27 06:07:53,global,/,05147c3ec0a8016600da5b1a92269b3d,3,,admin,2025-12-08 05:09:24,PRB0000032,,"Rapid data growth leading to table bloat
+Fragmented indexes after heavy DML activity","Storage subsystem experiencing I/O contention
+Network latency between application tier and DB server","Lack of governance for database‑affecting changes
+Inadequate monitoring and alerting thresholds","DBA not involved in patch testing
+Developers wrote queries without considering index usage","No performance testing step in change‑management
+Missing index maintenance schedule","Insufficient CPU/Memory provisioning for current workload
+Outdated database version lacking optimizer improvements","flowchart LR
+  Problem((""Problem: Lawson DB seems to be running slowly""))
+
+  subgraph People[People]
+    People_0[""DBA not involved in patch testing""]
+    People_1[""Developers wrote queries without considering index usage""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No performance testing step in change‑management""]
+    Process_1[""Missing index maintenance schedule""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Insufficient CPU/Memory provisioning for current workload""]
+    Technology_1[""Outdated database version lacking optimizer improvements""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Rapid data growth leading to table bloat""]
+    Data_1[""Fragmented indexes after heavy DML activity""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Storage subsystem experiencing I/O contention""]
+    Environment_1[""Network latency between application tier and DB server""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Lack of governance for database‑affecting changes""]
+    Management_1[""Inadequate monitoring and alerting thresholds""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Data_1 --> Data
+  Environment_0 --> Environment
+  Environment_1 --> Environment
+  Management_0 --> Management
+  Management_1 --> Management
+","=== PROBLEM SUMMARY ===
+Lawson database is experiencing slow response times, impacting application performance.
+
+=== ROOT CAUSE CATEGORY ===
+Process
+
+=== ISHIKAWA ROOT CAUSE CATEGORY ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Update the change‑management workflow to include mandatory performance testing and index impact analysis for any Lawson or database‑related release. Roll back or re‑apply the recent patch after adding the missing indexes, and implement regular monitoring/alerting for CPU and I/O thresholds.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Introduce a formal performance validation stage in the release process, ensure DBAs review and approve any schema or query changes, add missing indexes, and establish regular capacity and health monitoring for the Lawson database environment.
+
+",The database server is showing high CPU utilization and elevated I/O wait times.,The resource spikes are caused by several long‑running queries that are scanning large tables.,Those queries became inefficient after a recent Lawson application patch changed the way data is accessed.,"The patch was applied without a dedicated performance validation step, and the required index updates were not performed.",The organization’s change‑management process does not mandate performance testing or index review for database‑affecting releases.,,proceed,cancel,3,,,,,,,,false,,
+false,,,not requested,,,38cb3f173b331300ad3cc9bb34efc4d6,,2016-01-01 00:00:00,,2016-01-01 00:02:42,network,"
+			 <p>Switch to IPv6 caused IP issues</p>",updated firmware,2025-07-27 06:10:55,,55b37e80c0a8010e00028a1d1a14e2d7,,,,2025-11-14 17:39:07,38cb3f173b331300ad3cc9bb34efc4d6,phone,,,,,,Connections seem to be slow,,,0,,,,,,,"
+			 <p>updated firmware</p>",,,3,false,false,,true,false,PRB0000053,2025-07-27 06:08:13,9ee1b13dc6112271007f9d0efdb69cd0,,,b58c327fb70c021041c2feb0be11a90e,164458df53dc23004247ddeeff7b12a3,5,107,,,0,,,fix_applied,,,,,,,Slow switching,,107,,problem,glide.maint,2025-07-27 06:10:41,global,/,05164252c0a80166006452a56ccd08a9,2,,admin,2025-07-30 09:45:55,PRB0000053,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+false,,,not requested,,,73ab3f173b331300ad3cc9bb34efc4df,,2016-01-01 00:00:00,,2016-01-01 00:02:05,database, <p>Intermittent issue</p> ,"Intermittent issue, restarting as a workaround until this happens more frequently",2025-07-27 06:13:01,,3a72d947c0a8ce0100a7a64397fdcd53,,,,,,phone,,,,,,Oracle database running slowly and dropping connections,,,0,,,,,,,,,,3,false,false,,true,false,PRB0000029,2025-07-27 06:10:56,62d78687c0a8010e00b3d84178adc913,,,b58c327fb70c021041c2feb0be11a90e,,5,107,,,0,,,risk_accepted,,,,,,,Oracle database running slowly and dropping connections,,107,oracle,problem,glide.maint,2025-07-27 06:12:55,global,/,0518c160c0a801660073dc0189282aaf,3,,admin,2025-07-30 06:41:38,PRB0000029,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,, <p>Restarted the database</p> ,true,,
+false,,,not requested,,,73ab3f173b331300ad3cc9bb34efc4df,6fcd3b573b331300ad3cc9bb34efc447,2016-01-01 00:00:00,,2016-01-01 00:03:51,software,"
+			 <p>Log shows ISP was dropping/resetting the connection</p>",patched server all is fine now.,2025-07-27 06:21:08,,280ffff1c0a8000b0083f5395b44bc97,,,,2025-11-14 17:39:07,73ab3f173b331300ad3cc9bb34efc4df,phone,,,,,,Email went down - failed over to alternate server but need to determine root cause on ironMail-SD-01,,,0,,,,,,,"
+			 <p>ISP applied a fix on their side and mails are flowing smoothly again</p>",,,3,false,false,,true,false,PRB0000055,2025-07-27 06:17:17,f298d2d2c611227b0106c6be7f154bc8,,,b58c327fb70c021041c2feb0be11a90e,,5,107,1,,0,,,fix_applied,,,,,,,Email down,,107,email,problem,glide.maint,2025-07-27 06:19:00,global,/,051e8f6cc0a8016600cdf7fd19e10414,2,,admin,2025-07-30 09:48:12,PRB0000055,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+false,,,not requested,,,73ab3f173b331300ad3cc9bb34efc4df,,2016-01-01 00:00:00,,2016-01-01 00:01:36,software,,,2025-08-03 06:59:05,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,,,,,,051e8f6cc0a8016600cdf7fd19e10414,0,,,,,,,,,,3,false,false,,true,false,PRB0000105,2025-08-03 06:57:29,62d78687c0a8010e00b3d84178adc913,,,b58c327fb70c021041c2feb0be11a90e,,5,107,0,0,0,,,duplicate,,,,,,,Email system is down again,,107,email,problem,admin,2025-08-03 06:58:16,global,/,0d036ce4532023004247ddeeff7b12a8,2,,admin,2025-08-03 06:59:05,PRB0000105,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+false,,,not requested,,,38cb3f173b331300ad3cc9bb34efc4d6,,,,,hardware,,This is a Service Catalog item request,,,,,,,,,phone,,,,,,,,,0,,46edaa6aa9fe198101b9d14ced16619f,,,,,,,,3,false,false,,false,false,PRB0000003,2024-11-19 00:07:08,9ee1b13dc6112271007f9d0efdb69cd0,,,b58c327fb70c021041c2feb0be11a90e,,5,107,,1,0,,,canceled,,,,,,,Request for a Blackberry,,107,,problem,david.loo,2024-11-19 00:07:08,global,/,46fb9e31a9fe198101492060c2a4f8cb,4,,admin,2025-07-29 09:54:38,PRB0000003,,,,,,,,,,,,,,,,,,3,,,,,,,,false,,
+false,,,not requested,,,73ab3f173b331300ad3cc9bb34efc4df,6fcd3b573b331300ad3cc9bb34efc447,2016-01-01 00:00:00,,2016-01-01 00:05:26,hardware, <p>This is a timing issue caused when you plug and unplug USB devices quickly</p> ,OS and hardware vendor cannot find the root cause as it is intermittent. So they recommend restarting the PC,2025-08-03 07:09:20,6816f79cc0a8016401c5a33be04be441,affd3c8437201000deeabfc8bcbe5dc3,,,,2025-08-03 07:08:58,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,9e7f9864532023004247ddeeff7b121f,,,,,,,,3,false,false,,true,false,PRB0000109,2025-08-03 07:03:54,62d78687c0a8010e00b3d84178adc913,,,b58c327fb70c021041c2feb0be11a90e,b6599181537823004247ddeeff7b12b8,5,107,0,0,0,,,risk_accepted,,,,,,,USB port has stopped working,,107,,problem,admin,2025-08-03 07:05:42,global,/,8f74a828532023004247ddeeff7b1295,5,,admin,2025-08-03 07:09:20,PRB0000109,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,"
+			 <p>As this is intermittent. Restarting the PC fixes this.</p>",true,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040008,2025-12-15 12:11:18,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,Critical - Web Server Unreachable (Web-Server-01 HTTP),,101,,problem,admin,2025-12-15 12:11:18,global,/,0313074ac3f57210fa6c10477d013185,0,,admin,2025-12-15 12:11:18,PRB0040008,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,6fcd3b573b331300ad3cc9bb34efc447,,,,,<p>system is down</p>,,,,,,,,2026-02-11 13:03:36,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,,2026-02-11 13:04:07,6816f79cc0a8016401c5a33be04be441,,,<p>system is down</p>,,,3,false,false,,true,false,PRB0040027,2026-02-11 13:01:19,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,1,0,0,,,,,,,,,,mails are not able to forward ,,104,,problem,admin,2026-02-11 13:01:54,global,/,05ca7db0c383b290fa6c10477d0131c3,5,,admin,2026-02-11 13:04:07,PRB0040027,,Incorrect email header fields preventing forwarding,Network firewall blocking forwarding ports,Lack of documented policies for mail server changes,"Administrator omitted forwarding rule during configuration
+User unaware of how to enable forwarding","No change management process
+No backup or verification procedures","Mail server software misconfiguration
+Outdated routing settings","flowchart LR
+  Problem((""Problem: mails are not able to forward ""))
+
+  subgraph People[People]
+    People_0[""Administrator omitted forwarding rule during configuration""]
+    People_1[""User unaware of how to enable forwarding""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No change management process""]
+    Process_1[""No backup or verification procedures""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Mail server software misconfiguration""]
+    Technology_1[""Outdated routing settings""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Incorrect email header fields preventing forwarding""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Network firewall blocking forwarding ports""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Lack of documented policies for mail server changes""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Mail forwarding is not working for users.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Implement a formal change management workflow, document forwarding rule requirements, and provide training for administrators.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Establish formal change management, update documentation, train staff, and review mail server configuration regularly.
+
+",The mail server is rejecting forwarding requests.,The forwarding rule is missing or misconfigured.,"During a recent configuration change, the admin forgot to enable or correctly set the forwarding rule.",There was no formal change management process to verify that all required settings were updated.,The team lacks documented procedures and training for mail server updates.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,,,26da329f0a0a0bb400f69d8159bc753d,,,<p>system is down</p>,,,,b4fd7c8437201000deeabfc8bcbe5dc1,,,,2026-01-27 06:10:15,6816f79cc0a8016401c5a33be04be441,,,,,,,System is very slow and applications are taking a long time to load. Please check and resolve,,,0,,86861652c3aaba10fa6c10477d0131a7,2026-01-27 09:48:29,6816f79cc0a8016401c5a33be04be441,,,<p>System needs to be changed</p>,,,3,false,false,,true,false,PRB0040010,2026-01-23 09:43:14,system,,,b58c327fb70c021041c2feb0be11a90e,,5,104,0,1,0,,,,,,,,,,System is very slow and applications are taking a long time to load. Please check and resolve,,104,,problem,system,2026-01-23 09:43:13,global,/,06379f62c3a6fe10fa6c10477d01311b,5,,admin,2026-01-27 09:48:29,PRB0040010,,"System Logs
+Application Performance Monitoring Data
+Database Metrics",Production Environment,Change Management Team,"Incident Commander
+System Administrator
+Application Developer","Deployment Process
+Configuration Management","Annie-IBM System
+Database (specify if applicable)
+Application Servers","flowchart LR
+  Problem((""Problem: System is very slow and applications are taking a long time to load. Please check and resolve""))
+
+  subgraph People[People]
+    People_0[""Incident Commander""]
+    People_1[""System Administrator""]
+    People_2[""Application Developer""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Deployment Process""]
+    Process_1[""Configuration Management""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Annie-IBM System""]
+    Technology_1[""Database specify if applicable""]
+    Technology_2[""Application Servers""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""System Logs""]
+    Data_1[""Application Performance Monitoring Data""]
+    Data_2[""Database Metrics""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Production Environment""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Change Management Team""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  People_2 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Technology_2 --> Technology
+  Data_0 --> Data
+  Data_1 --> Data
+  Data_2 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+System is experiencing significant performance degradation, leading to slow application loading times.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+System Performance and Deployment
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Deployment and Infrastructure
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Implement a performance analysis and optimization plan for the Annie-IBM system. This includes identifying the specific application(s) causing the slowdown, profiling the application code, and potentially scaling resources or optimizing database queries.  Review the deployment history and ensure proper testing of new features before release.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Initiate a comprehensive performance review of the Annie-IBM system's deployment process, including a detailed review of the configuration management procedures.  Implement performance monitoring to identify bottlenecks in the deployment pipeline and proactively address any issues before they impact users.  Consider implementing automated testing for deployment changes.
+
+","Incident INC0010185 reported the issue.  The incident details suggest a system-wide performance problem, potentially related to the Annie-IBM system. The initial description points to slow application loading, a key symptom of performance issues.",The incident description explicitly states 'System is very slow and applications are taking a long time to load.'  This is a direct indicator of a performance bottleneck. Further investigation is needed to identify the specific application(s) experiencing the issue.,The Annie-IBM system is a critical component of the infrastructure.  Its slow performance has a cascading effect on other applications and services.  A thorough assessment of the system's resource utilization is required.,Recent deployment of new features or updates to the Annie-IBM system could be contributing to the performance degradation.  A review of the deployment history and impact assessment is needed.,"Without more detailed monitoring data (CPU utilization, memory usage, I/O performance, application response times), it's difficult to pinpoint the exact cause. A deeper dive into the system logs and performance metrics is required to determine the root cause.",,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040021,2026-02-10 10:56:18,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,ui application is not displayed,,101,,problem,admin,2026-02-10 10:57:18,global,/,0c945024c3837e50fa6c10477d0131ce,1,,admin,2026-02-10 10:57:36,PRB0040021,,,Production server misconfigured to reject unauthorized deployments,Insufficient change management review for credential updates,"Lack of awareness of credential rotation among DevOps team
+No clear ownership for updating deployment configs","Missing artifact verification step in deployment workflow
+No automated alert for credential changes","Build service account credential rotation not integrated with CI/CD
+Deployment scripts reference outdated credentials","flowchart LR
+  Problem((""Problem: ui application is not displayed""))
+
+  subgraph People[People]
+    People_0[""Lack of awareness of credential rotation among DevOps team""]
+    People_1[""No clear ownership for updating deployment configs""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Missing artifact verification step in deployment workflow""]
+    Process_1[""No automated alert for credential changes""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Build service account credential rotation not integrated with CI/CD""]
+    Technology_1[""Deployment scripts reference outdated credentials""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Production server misconfigured to reject unauthorized deployments""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Insufficient change management review for credential updates""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+UI application is not displayed to end users.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Technology
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Technology
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Update the deployment configuration with the new service account credentials, re-run the deployment pipeline, and verify that the CSS/JS bundle is correctly uploaded and accessible on the production server.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Implement automated credential rotation notifications, add an artifact verification step to the deployment pipeline, update deployment scripts to use dynamic credential references, and enforce a change management review for any credential or configuration changes.
+
+",The UI component failed to load in the browser.,The required CSS/JS bundle was missing or corrupted in the production server.,The deployment pipeline did not push the new bundle to the production server.,The CI/CD artifact was not uploaded due to a permission error on the build service account.,The build service account's credentials were rotated but the deployment configuration was not updated to reflect the new credentials.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040022,2026-02-10 11:23:38,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,all the monotios got shut down,,101,,problem,admin,2026-02-10 11:24:08,global,/,14da5ca8c3c37e50fa6c10477d013143,1,,admin,2026-02-10 11:24:28,PRB0040022,,,Maintenance window constraints,Inadequate oversight of change approvals,"Time pressure during maintenance
+Lack of validation by operator","Change management bypassed
+Insufficient testing of configuration changes","Health check script false positive
+Automated shutdown trigger","flowchart LR
+  Problem((""Problem: all the monotios got shut down""))
+
+  subgraph People[People]
+    People_0[""Time pressure during maintenance""]
+    People_1[""Lack of validation by operator""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Change management bypassed""]
+    Process_1[""Insufficient testing of configuration changes""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Health check script false positive""]
+    Technology_1[""Automated shutdown trigger""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Maintenance window constraints""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Inadequate oversight of change approvals""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Monotio servers were unexpectedly shut down, causing service disruption.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Reinforce change management procedures: implement mandatory validation steps, adjust monitoring thresholds, and add automated rollback mechanisms for critical errors.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Implement a formal change approval workflow with automated validation, adjust monitoring thresholds, and provide fail‑safe mechanisms to prevent unintended shutdowns.
+
+",The monotios received a shutdown command from the server management console.,The console issued the shutdown command because the monitoring system detected a critical error and triggered an automated shutdown.,The monitoring system reported a critical error due to a false positive from the health check script.,The false positive was caused by a misconfigured threshold in the health check script.,The threshold was misconfigured because a change was applied during a maintenance window without proper validation and testing.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,73ab3f173b331300ad3cc9bb34efc4df,,,,,hardware, <p>Unknown user changes caused performance issues</p> ,,,,0c43bc30c61122750182c132e2ac2fe3,,,,2025-09-14 17:39:07,73ab3f173b331300ad3cc9bb34efc4df,,,,,,,"A few days ago I made some modification to some Windows config, and since then my laptop is performing slowly. Is there any way to go back to a previous state?",,,0,,,,,,, <p>Re-imaged the laptop</p> ,,,3,false,true,,true,false,PRB0000014,2025-09-14 17:39:07,9ee1b13dc6112271007f9d0efdb69cd0,,,b58c327fb70c021041c2feb0be11a90e,,5,106,1,,0,,,fix_applied,,,,,,,My laptop is performing very badly,,106,,problem,admin,2025-09-14 17:55:38,global,/,1998e51967b032004792adab9485effa,3,,admin,2025-07-30 06:21:09,PRB0000014,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,, <p>Re-imaged the laptop</p> ,true,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040020,2026-02-10 10:51:00,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,email server is down,,101,,problem,admin,2026-02-10 10:51:23,global,/,22531020c3837e50fa6c10477d01313c,1,,admin,2026-02-10 10:51:42,PRB0040020,,,Increased email load during peak period,No enforcement of change management policy,"Lack of testing discipline
+Insufficient training on change management procedures","Skipped regression testing
+Inadequate change approval workflow",Memory leak bug in mail server software,"flowchart LR
+  Problem((""Problem: email server is down""))
+
+  subgraph People[People]
+    People_0[""Lack of testing discipline""]
+    People_1[""Insufficient training on change management procedures""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Skipped regression testing""]
+    Process_1[""Inadequate change approval workflow""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Memory leak bug in mail server software""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Increased email load during peak period""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""No enforcement of change management policy""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Email server is down, preventing sending and receiving of emails.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Reinstate mandatory regression testing and change management approvals before any updates; implement memory usage monitoring and apply the necessary patch to fix the bug.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Implement a robust change management process with mandatory regression testing, monitor memory usage, and train staff on proper procedures.
+
+",The mail service process crashed.,It ran out of memory due to a memory leak.,A recent software update introduced a bug causing the leak.,The update was deployed without proper regression testing.,The change management process was bypassed during a critical business period.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,6fcd3b573b331300ad3cc9bb34efc447,,26e44e8a0a0a0bb40095ff953f9ee520,,software,,,,,,,,,2026-02-10 07:23:21,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040002,2025-12-15 11:55:51,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,103,3,0,0,,,,,,,,,,vpn is not working yesterday,,103,email,problem,admin,2025-12-15 11:55:51,global,/,249f3ecac3b57210fa6c10477d01317c,6,,admin,2026-02-10 07:23:25,PRB0040002,,,Power fluctuation in the data center,Insufficient budget allocation for regular UPS upkeep,No designated person responsible for UPS maintenance,Lack of documented preventive maintenance procedures for power supplies,UPS unit failed due to battery degradation,"flowchart LR
+  Problem((""Problem: vpn is not working yesterday""))
+
+  subgraph People[People]
+    People_0[""No designated person responsible for UPS maintenance""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Lack of documented preventive maintenance procedures for power supplies""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""UPS unit failed due to battery degradation""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Power fluctuation in the data center""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Insufficient budget allocation for regular UPS upkeep""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  Process_0 --> Process
+  Technology_0 --> Technology
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+VPN service was unavailable yesterday, preventing users from connecting to corporate resources.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Establish a preventive maintenance schedule for all UPS units, including battery testing and replacement, and implement real‑time monitoring alerts for UPS status changes.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Implement a formal asset management program that includes scheduled UPS checks, budget approval for replacements, and a clear chain of responsibility for power infrastructure health.
+
+",Users were unable to establish a VPN connection.,The VPN server was not responding to connection attempts.,The VPN server was powered off or unreachable.,The UPS that supplies power to the VPN server failed.,"The UPS was not maintained (e.g., battery replacement overdue) and failed during a power fluctuation.",,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040013,2026-02-10 10:06:14,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,linux server is keep on throwing authentication error,,101,,problem,admin,2026-02-10 10:08:40,global,/,2a194868c3cf3e50fa6c10477d013160,0,,admin,2026-02-10 10:08:40,PRB0040013,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040025,2026-02-10 12:24:57,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,vpn access is required,,101,,problem,admin,2026-02-10 12:25:38,global,/,2ed8a46cc3877e50fa6c10477d013174,1,,admin,2026-02-10 12:25:53,PRB0040025,,Incorrect user credential database,Network outage in data center,No SLA for VPN availability,"Lack of training on VPN configuration
+Insufficient staffing for VPN maintenance","Change management not followed
+No documented VPN configuration baseline","VPN server software version outdated
+Network firewall rules misconfigured","flowchart LR
+  Problem((""Problem: vpn access is required""))
+
+  subgraph People[People]
+    People_0[""Lack of training on VPN configuration""]
+    People_1[""Insufficient staffing for VPN maintenance""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Change management not followed""]
+    Process_1[""No documented VPN configuration baseline""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""VPN server software version outdated""]
+    Technology_1[""Network firewall rules misconfigured""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Incorrect user credential database""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Network outage in data center""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""No SLA for VPN availability""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Users cannot establish VPN connections to required resources.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Update VPN server configuration, restart the service, ensure change management approvals, test connectivity, and document the new baseline.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Implement a formal change management workflow for VPN infrastructure, update VPN server software, reconfigure firewall rules, train staff on VPN configuration, establish monitoring and alerting, and create a documented baseline for VPN settings.
+
+",The VPN client fails to authenticate or establish a connection.,The VPN server is rejecting credentials or is not reachable from the client.,The VPN server configuration is outdated or the service is down.,The VPN server was not updated during the recent network upgrade.,The change management process was not followed for VPN infrastructure.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,,,,,hardware,<p>Server does not meet minimum specs to run the meeting server</p>,,,,,,,,2025-08-03 07:01:22,d3dbbf173b331300ad3cc9bb34efc466,,,,,,,,,,0,,,2026-01-27 10:07:23,6816f79cc0a8016401c5a33be04be441,,,<p>Upgrade CPU and RAM to meet minimum specs</p>,,,2,false,false,,true,false,PRB0000106,2025-08-03 06:59:48,9ee1b13dc6112271007f9d0efdb69cd0,,,b58c327fb70c021041c2feb0be11a90e,a924ccdb53dc23004247ddeeff7b125d,2,104,0,0,0,,,,,,,,,,The Webex application is unavailable to all employees,,104,,problem,admin,2025-08-03 07:01:19,global,/,36836028532023004247ddeeff7b12f1,6,,admin,2026-01-27 10:07:23,PRB0000106,,No backup of previous firewall configuration for quick rollback,Network segment hosting Webex services experienced a single point of failure,Inadequate governance over change‑management policies,"Network engineer lacked training on the new firewall rule syntax
+Insufficient staffing for change‑review board","Change request was not formally approved
+No post‑implementation testing checklist","Firewall rule misconfiguration blocked required ports
+Lack of automated validation tools for network changes","flowchart LR
+  Problem((""Problem: The Webex application is unavailable to all employees""))
+
+  subgraph People[People]
+    People_0[""Network engineer lacked training on the new firewall rule syntax""]
+    People_1[""Insufficient staffing for change‑review board""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Change request was not formally approved""]
+    Process_1[""No post‑implementation testing checklist""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Firewall rule misconfiguration blocked required ports""]
+    Technology_1[""Lack of automated validation tools for network changes""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""No backup of previous firewall configuration for quick rollback""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Network segment hosting Webex services experienced a single point of failure""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Inadequate governance over change‑management policies""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Webex application was unavailable to all employees.
+
+=== ROOT CAUSE CATEGORY ===
+Process
+
+=== ISHIKAWA ROOT CAUSE CATEGORY ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Implement stricter change‑management controls: require peer review, pre‑deployment testing in a staging environment, automated validation of firewall rules, and a documented rollback procedure. Additionally, add real‑time monitoring alerts for service connectivity loss.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Establish a robust change‑management workflow that includes mandatory peer review, automated configuration validation, and a rollback plan. Provide targeted training for network staff and implement continuous monitoring to detect service disruptions immediately.
+
+",The Webex client could not establish a connection to the service.,The Webex backend services hosted in the corporate data center were unreachable.,Network traffic to the Webex service was blocked by a firewall rule that was incorrectly applied.,The firewall rule change was part of a scheduled maintenance window but was executed without proper validation.,"The change was performed without formal change‑management approval and without a rollback test, leading to an undetected misconfiguration.",,proceed,cancel,1,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040024,2026-02-10 12:02:55,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,vpn is expired ,,101,,problem,admin,2026-02-10 12:06:48,global,/,37c3eca8c3477e50fa6c10477d0131aa,1,,admin,2026-02-10 12:07:06,PRB0040024,,Expiration dates not stored in a central inventory,Network connectivity issues prevented access to renewal server,Policy gap on critical asset lifecycle management,"Lack of monitoring by network administrators
+No clear ownership of certificate management","No automated renewal process
+No expiration date review policy",Certificate management tool not configured for alerts,"flowchart LR
+  Problem((""Problem: vpn is expired ""))
+
+  subgraph People[People]
+    People_0[""Lack of monitoring by network administrators""]
+    People_1[""No clear ownership of certificate management""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No automated renewal process""]
+    Process_1[""No expiration date review policy""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Certificate management tool not configured for alerts""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Expiration dates not stored in a central inventory""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Network connectivity issues prevented access to renewal server""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Policy gap on critical asset lifecycle management""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+VPN certificate has expired, causing connectivity failures for users.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Implement an automated certificate renewal workflow with built‑in alerts and enforce a quarterly review policy for all critical certificates.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Deploy an automated certificate lifecycle management solution, configure alerting for expiration dates, and establish a formal review process with assigned ownership.
+
+",The VPN certificate is no longer valid because its expiration date has passed.,The renewal process for the certificate was not executed before the expiration date.,There was no automated or manual reminder to initiate renewal.,The monitoring system responsible for tracking certificate lifecycles was not configured to alert on upcoming expiration.,The configuration management policy does not require periodic review of critical certificates.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040029,2026-02-11 13:11:52,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,printer is not working,,101,,problem,admin,2026-02-11 13:12:17,global,/,3f2d71f8c383b290fa6c10477d0131e8,1,,admin,2026-02-11 13:12:35,PRB0040029,,,Printer relocated to a different room with different power outlets,Insufficient oversight of hardware changes,"User moved printer without notifying IT
+IT staff overlooked network reconfiguration","Lack of documented change‑management workflow
+No post‑relocation testing checklist","Network cable disconnect
+Printer driver not updated for new network","flowchart LR
+  Problem((""Problem: printer is not working""))
+
+  subgraph People[People]
+    People_0[""User moved printer without notifying IT""]
+    People_1[""IT staff overlooked network reconfiguration""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Lack of documented change‑management workflow""]
+    Process_1[""No post‑relocation testing checklist""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Network cable disconnect""]
+    Technology_1[""Printer driver not updated for new network""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Printer relocated to a different room with different power outlets""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Insufficient oversight of hardware changes""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Printer is not functioning for users.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Implement a formal change‑management procedure that includes updating printer network settings and verifying connectivity after any relocation or maintenance.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Adopt a change‑management policy that requires documentation, verification, and testing of all hardware relocations, including printer network settings and driver updates.
+
+",The printer is offline and not printing.,The printer is not connected to the network or power supply.,The network cable was unplugged or the Wi‑Fi connection was lost during a recent relocation.,The printer was moved to a new office without updating its network settings or reconnecting cables.,There was no documented change‑management process to ensure network configuration was updated after relocation.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,6fcd3b573b331300ad3cc9bb34efc447,,,,,<p>system is down</p>,,,,,,,,2026-02-11 13:24:10,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,,2026-02-11 13:25:23,6816f79cc0a8016401c5a33be04be441,,,<p>system is down</p>,,,3,false,false,,true,false,PRB0040032,2026-02-11 13:23:02,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,1,0,0,,,,,,,,,,Laptop is not working,,104,,problem,admin,2026-02-11 13:23:32,global,/,43bf793cc383b290fa6c10477d01318c,4,,admin,2026-02-11 13:25:23,PRB0040032,,,"Physical impact from dropping
+Moisture exposure","Lack of policy enforcement
+No preventive maintenance schedule","User negligence
+Lack of protective case
+Improper handling","No usage training
+No incident reporting for hardware damage","Power button failure
+Internal power circuitry damage","flowchart LR
+  Problem((""Problem: Laptop is not working""))
+
+  subgraph People[People]
+    People_0[""User negligence""]
+    People_1[""Lack of protective case""]
+    People_2[""Improper handling""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No usage training""]
+    Process_1[""No incident reporting for hardware damage""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Power button failure""]
+    Technology_1[""Internal power circuitry damage""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Physical impact from dropping""]
+    Environment_1[""Moisture exposure""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Lack of policy enforcement""]
+    Management_1[""No preventive maintenance schedule""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  People_2 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Environment_0 --> Environment
+  Environment_1 --> Environment
+  Management_0 --> Management
+  Management_1 --> Management
+","Five Why Suggested Fix:
+Provide a protective laptop case and enforce a usage policy that requires its use; replace the damaged power button/circuitry.
+
+Ishikawa Suggested Fix:
+Implement a protective case requirement, train users on proper handling, and replace damaged hardware components.",The laptop does not power on.,The power button does not respond when pressed.,The power button or internal power circuitry is defective or damaged.,"The laptop was dropped or exposed to moisture, causing damage to the power button/circuitry.","The user was carrying the laptop in a backpack without a protective case, leading to accidental impacts and moisture exposure.",,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,38cb3f173b331300ad3cc9bb34efc4d6,,,,,software,"
+			 <p>Corporate desktop apps do not support SP2</p>",,,,,,,,2024-11-19 23:48:36,38cb3f173b331300ad3cc9bb34efc4d6,phone,,,,,,SP2 is causing several applications not to work anymore.,,,1,,46e8219ba9fe1981013806b6e04fed06,,,,,"
+			 <p>Remove Windows XP SP2</p>",,,3,false,false,,false,false,PRB0000001,2024-11-18 23:48:36,62d78687c0a8010e00b3d84178adc913,,,b58c327fb70c021041c2feb0be11a90e,,5,104,,1,0,,,,,,,46e9b4afa9fe198101026e122b85f442,,,Windows XP SP2 causing errors in Enterprise,,104,,problem,admin,2024-11-18 23:48:36,global,/,46eaa7c9a9fe198100bbe282da0d4b7d,9,,admin,2025-07-29 09:29:15,PRB0000001,,,,,,,,,,,,,,,,,,3,,,,,,,,false,,
+true,,,not requested,,,73ab3f173b331300ad3cc9bb34efc4df,,,,,software,,,,,,,,,2024-11-21 23:48:36,73ab3f173b331300ad3cc9bb34efc4df,phone,,,,,,,,,0,,8d6246c7c0a80164012fb063cecd4ace,,,,,,,,3,false,false,,false,false,PRB0000008,2024-11-19 00:06:28,62d78687c0a8010e00b3d84178adc913,,,b58c327fb70c021041c2feb0be11a90e,,5,102,,1,0,,,,,,,,,,Hang when trying to print VISIO document,,102,,problem,david.loo,2024-11-19 00:06:28,global,/,46fb0230a9fe198101a23f6712475e11,4,,admin,2025-07-29 09:38:50,PRB0000008,,,,,,,,,,,,,,,,,,3,,,,,,,,false,,
+true,,,not requested,,,38cb3f173b331300ad3cc9bb34efc4d6,,,,,hardware,,,,,46da0ca0a9fe19810117268ba4d4aceb,,,,2024-11-21 23:48:36,38cb3f173b331300ad3cc9bb34efc4d6,phone,,,,,,"If the shift key is not held down, the RAID enclosure does not power on.",,,0,,,,,,,,,,3,false,false,,false,false,PRB0000004,2024-11-19 00:40:42,62d78687c0a8010e00b3d84178adc913,,,b58c327fb70c021041c2feb0be11a90e,,5,101,,,0,,,,,,,,,,Boot with shift key held down,,101,,problem,admin,2024-11-19 00:40:42,global,/,471a5450a9fe198101f2054169e75bf4,2,,admin,2025-07-29 10:32:16,PRB0000004,,,,,,,,,,,,,,,,,,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,network,,,,,,,,31bea3d53790200044e0bfc8bcbe5dec,,,,,,,,,,,,0,,7f0ae12bc3befe10fa6c10477d0131ae,,,,,,,,3,false,false,,true,false,PRB0040035,2026-03-03 07:22:11,system,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,1,0,,,,,,,,,,vpn is facing issue,,101,vpn,problem,system,2026-03-03 07:22:11,global,/,48fc63cfc35f3610fa6c10477d013130,1,,system,2026-03-03 07:22:11,PRB0040035,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,6fcd3b573b331300ad3cc9bb34efc447,,,,hardware,<p>system is having heavy load</p>,,,,affd3c8437201000deeabfc8bcbe5dc3,,,,2026-02-10 09:30:28,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,,2026-02-10 09:31:21,6816f79cc0a8016401c5a33be04be441,,,<p>system is having heavy load</p>,,,3,false,false,,true,false,PRB0040003,2025-12-15 11:56:33,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,1,0,0,,,,,,,,,,vpn is not working yesterday ,,104,keyboard,problem,admin,2025-12-15 11:56:33,global,/,4fbf764ec3b57210fa6c10477d01319a,4,,admin,2026-02-10 09:31:21,PRB0040003,,No documentation of current VPN configuration,Weekend shift reduces monitoring,No enforcement of change control policies,"Junior engineer performed change without review
+Lack of experienced staff to validate VPN config","No formal change approval workflow
+Insufficient testing procedures",VPN server software version lacks stability,"flowchart LR
+  Problem((""Problem: vpn is not working yesterday ""))
+
+  subgraph People[People]
+    People_0[""Junior engineer performed change without review""]
+    People_1[""Lack of experienced staff to validate VPN config""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No formal change approval workflow""]
+    Process_1[""Insufficient testing procedures""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""VPN server software version lacks stability""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""No documentation of current VPN configuration""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Weekend shift reduces monitoring""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""No enforcement of change control policies""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+VPN service for configuration BETH-IBM was unavailable on the previous day.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Implement a formal change management process with peer review and testing for VPN configuration changes; conduct training for engineers.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Implement a formal change management process with peer review and testing for VPN configuration changes; conduct training for engineers.
+
+",The VPN server did not respond to client connections.,The VPN server process crashed due to a software error.,A recent configuration change introduced an invalid parameter.,The change was applied without proper testing or review.,The change was performed during a weekend shift by a junior engineer who lacked experience with VPN configuration.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040006,2025-12-15 12:05:47,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,Critical - Web Server Unreachable (Web-Server-01 HTTP),,101,,problem,admin,2025-12-15 12:05:47,global,/,56d14f06c3f57210fa6c10477d013190,0,,admin,2025-12-15 12:05:47,PRB0040006,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040004,2025-12-15 11:57:04,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,,,101,,problem,admin,2025-12-15 11:57:04,global,/,56dfbe4ec3b57210fa6c10477d01315a,0,,admin,2025-12-15 11:57:04,PRB0040004,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040034,2026-02-12 05:40:53,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,Window server crashes,,101,,problem,admin,2026-02-12 05:41:14,global,/,578f9581c3477690fa6c10477d01317f,1,,admin,2026-02-12 05:41:31,PRB0040034,,Absence of temperature and memory error logs,"Server room temperature not monitored
+Poor ventilation","No SLA or KPI for hardware reliability
+Limited budget for maintenance","Lack of training on hardware maintenance
+No clear ownership of server health","Missing preventive maintenance schedule
+No monitoring of hardware health metrics","Dust buildup in cooling fans
+Potential failing fans or memory modules","flowchart LR
+  Problem((""Problem: Window server crashes""))
+
+  subgraph People[People]
+    People_0[""Lack of training on hardware maintenance""]
+    People_1[""No clear ownership of server health""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Missing preventive maintenance schedule""]
+    Process_1[""No monitoring of hardware health metrics""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Dust buildup in cooling fans""]
+    Technology_1[""Potential failing fans or memory modules""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Absence of temperature and memory error logs""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Server room temperature not monitored""]
+    Environment_1[""Poor ventilation""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""No SLA or KPI for hardware reliability""]
+    Management_1[""Limited budget for maintenance""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Environment_1 --> Environment
+  Management_0 --> Management
+  Management_1 --> Management
+","Five Why Suggested Fix:
+Establish a formal preventive maintenance program that includes scheduled cleaning of server racks, fan checks, and monitoring of temperature and memory integrity. Assign responsibility to a dedicated hardware support team and enforce compliance with the schedule.
+
+Ishikawa Suggested Fix:
+Implement a documented preventive maintenance plan, assign a hardware health owner, integrate temperature and memory monitoring into the existing monitoring stack, and set KPIs to ensure timely cleaning and fan replacement.",The server stops responding and reboots unexpectedly.,There is a hardware fault causing memory corruption or overheating.,"The cooling fans are clogged with dust, reducing airflow.",Regular cleaning and maintenance have not been performed.,There is no documented preventive maintenance schedule or monitoring for hardware health.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,73ab3f173b331300ad3cc9bb34efc4df,,,,,software,<p>system is down</p>,,,,27d32778c0a8000b00db970eeaa60f16,,,,2026-01-27 10:01:02,6816f79cc0a8016401c5a33be04be441,,,,,,,Unable to send or receive emails.Looks like issue is with the email server.,,,0,,,2026-01-27 10:02:17,6816f79cc0a8016401c5a33be04be441,,,<p>system is down</p>,,,3,false,false,,true,false,PRB0007601,2018-08-30 08:08:39,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,0,0,0,,,,,,,,,,Unable to send or receive emails.,,104,email,problem,admin,2018-08-30 08:09:05,global,/,62304320731823002728660c4cf6a7e8,6,,admin,2026-01-27 10:02:17,PRB0007601,,Accumulated email logs and stale mail queues consuming space,Server storage configured without redundancy or expansion margin,No governance enforcing regular health‑check reviews,"System administrator did not notice growing log files
+No dedicated owner for email server health checks","Absence of scheduled log‑rotation and disk‑cleanup tasks
+Lack of proactive monitoring and alerting for storage thresholds
+No documented SOP for email server capacity management","Email server service (Exchange) crashed due to disk full condition
+Insufficient disk provisioning on the system drive","flowchart LR
+  Problem((""Problem: Unable to send or receive emails.""))
+
+  subgraph People[People]
+    People_0[""System administrator did not notice growing log files""]
+    People_1[""No dedicated owner for email server health checks""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Absence of scheduled log‑rotation and disk‑cleanup tasks""]
+    Process_1[""Lack of proactive monitoring and alerting for storage thresholds""]
+    Process_2[""No documented SOP for email server capacity management""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Email server service Exchange crashed due to disk full condition""]
+    Technology_1[""Insufficient disk provisioning on the system drive""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Accumulated email logs and stale mail queues consuming space""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Server storage configured without redundancy or expansion margin""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""No governance enforcing regular health‑check reviews""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Process_2 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Emails cannot be sent or received because the corporate email server is not operational.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Implement automated log rotation and mailbox cleanup, configure disk‑usage monitoring with alerts, and establish a regular capacity‑planning review to prevent disk exhaustion.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Create and enforce a maintenance process that includes automated log rotation, disk‑space monitoring with alerts, regular capacity reviews, and assign clear ownership for email server health.
+
+",The email server is not responding to client connections.,"The email service (e.g., Microsoft Exchange) on the server has stopped running.",The service crashed due to insufficient disk space on the server's system drive.,Disk space was exhausted because log files and old mail queues were never purged or rotated.,"There is no automated log‑rotation/cleanup process and no monitoring alert for disk usage, leading to human oversight.",,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,38cb3f173b331300ad3cc9bb34efc4d6,,,,,network,<p>system is down</p>,,,,46babe48a9fe198101b9950e86f19ae1,,,,2026-01-28 05:44:40,6816f79cc0a8016401c5a33be04be441,,,,,,,Not able to connect to Wifi. Tried to connect with different devices.,,,0,,,2026-01-28 05:45:31,6816f79cc0a8016401c5a33be04be441,,,<p>system is down</p>,,,3,false,false,,true,false,PRB0001002,2018-10-05 02:57:26,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,0,0,0,,,,,,,,,,Unable to connect to Wifi,,104,wireless,problem,admin,2018-10-05 02:57:39,global,/,6632130c730123002728660c4cf6a734,5,,admin,2026-01-28 05:45:31,PRB0001002,,"Insufficient logging of power events on UPS
+No historical performance data for AP uptime",Building power outage affecting the network rack,"No oversight ensuring maintenance compliance
+Budget constraints delaying UPS replacement","Facilities staff missed scheduled UPS battery test
+IT staff did not verify AP power status after outage","Lack of documented UPS maintenance schedule
+No post‑outage verification checklist for critical network equipment","Aging UPS battery that failed
+Single point of power for AP without redundancy","flowchart LR
+  Problem((""Problem: Unable to connect to Wifi""))
+
+  subgraph People[People]
+    People_0[""Facilities staff missed scheduled UPS battery test""]
+    People_1[""IT staff did not verify AP power status after outage""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Lack of documented UPS maintenance schedule""]
+    Process_1[""No post‑outage verification checklist for critical network equipment""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Aging UPS battery that failed""]
+    Technology_1[""Single point of power for AP without redundancy""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Insufficient logging of power events on UPS""]
+    Data_1[""No historical performance data for AP uptime""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Building power outage affecting the network rack""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""No oversight ensuring maintenance compliance""]
+    Management_1[""Budget constraints delaying UPS replacement""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Data_1 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+  Management_1 --> Management
+","=== PROBLEM SUMMARY ===
+Users are unable to connect to Wi‑Fi on any device; the wireless network appears down.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Establish and enforce a UPS maintenance program that includes quarterly battery testing and replacement, and implement monitoring alerts for UPS health and power‑strip status.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Create a formal maintenance and verification process: schedule UPS battery testing/replacement, add power redundancy for the wireless AP, and implement a post‑outage checklist with automated alerts to ensure rapid detection of similar failures.
+
+","The Wi‑Fi SSID is not being broadcast, so devices cannot associate.",The wireless access point (AP) that provides the SSID is powered off.,The power strip feeding the AP lost power during a building outage.,The UPS that backs the power strip failed because its battery was exhausted.,"The UPS maintenance schedule was not followed, so the battery was never tested or replaced.",,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040026,2026-02-10 12:27:45,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,development server upgrade,,101,,problem,admin,2026-02-10 12:28:43,global,/,6779ececc3877e50fa6c10477d013123,1,,admin,2026-02-10 12:29:02,PRB0040026,,Database schema not updated to match new application requirements,Upgrade performed directly on production environment,Change management policy does not enforce peer review or testing for non‑critical changes,"Single engineer performed the upgrade
+Lack of training on upgrade procedures","No staging environment for testing
+No peer review or formal approval
+No rollback plan",Compatibility issues between new application version and database,"flowchart LR
+  Problem((""Problem: development server upgrade""))
+
+  subgraph People[People]
+    People_0[""Single engineer performed the upgrade""]
+    People_1[""Lack of training on upgrade procedures""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No staging environment for testing""]
+    Process_1[""No peer review or formal approval""]
+    Process_2[""No rollback plan""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Compatibility issues between new application version and database""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Database schema not updated to match new application requirements""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Upgrade performed directly on production environment""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Change management policy does not enforce peer review or testing for non‑critical changes""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Process_2 --> Process
+  Technology_0 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Development server became unresponsive after an upgrade, leading to service disruption.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Introduce a formal change management process that requires peer review, staging environment testing, and a rollback plan for all upgrades.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Revise the change management policy to mandate peer review, testing in a staging environment, and a documented rollback procedure for all upgrades.
+
+",The upgrade installed a new version of the application that was incompatible with the existing database schema.,The new application version was not tested against the current database schema before deployment.,There was no staging environment configured to test upgrades before they reach production.,The upgrade plan was created by a single engineer without peer review or formal approval.,The organization’s change management policy does not enforce mandatory peer review or testing for non‑critical changes.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,6fcd3b573b331300ad3cc9bb34efc447,,,,network,<p>system is facing load</p>,,,,71c031213784200044e0bfc8bcbe5de1,,,,2026-02-10 09:34:01,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,,2026-02-10 09:34:30,6816f79cc0a8016401c5a33be04be441,,,<p>system is facing load</p>,,,3,false,false,,true,false,PRB0040012,2026-02-10 09:32:47,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,0,0,0,,,,,,,,,,My printer is not working,,104,wireless,problem,admin,2026-02-10 09:33:31,global,/,6c7144ecc3c73e50fa6c10477d0131e2,3,,admin,2026-02-10 09:34:30,PRB0040012,,,,No governance over automatic updates for critical infrastructure,"Lack of training on printer driver management
+Unaware of update impact","No documented update policy for peripheral drivers
+No pre‑deployment testing of OS updates","Printer driver incompatibility with OS update
+Network driver misconfiguration","flowchart LR
+  Problem((""Problem: My printer is not working""))
+
+  subgraph People[People]
+    People_0[""Lack of training on printer driver management""]
+    People_1[""Unaware of update impact""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No documented update policy for peripheral drivers""]
+    Process_1[""No pre‑deployment testing of OS updates""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Printer driver incompatibility with OS update""]
+    Technology_1[""Network driver misconfiguration""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""No governance over automatic updates for critical infrastructure""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Printer on configuration item CHUCK-IBM is not printing and appears offline.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Technology
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Technology
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Reinstall the correct printer driver on affected machines, configure a driver update policy, and verify network connectivity to the printer.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Implement a controlled update process for printer drivers, provide training for IT staff on driver management, and ensure network settings are verified after OS updates.
+
+",The printer is showing as offline and not accepting print jobs.,The offline status is caused by a lost network connection to the printer.,The network connection is lost because the printer driver on the client machine is missing or corrupted.,The driver became corrupted or removed during a recent operating system update that automatically updated system components.,"Automatic updates were enabled without a dedicated update policy for printer drivers, leading to unintended removal.",,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040019,2026-02-10 10:42:58,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,mysql Database crashes ,,101,,problem,admin,2026-02-10 10:44:05,global,/,6c819468c3437e50fa6c10477d01312c,1,,admin,2026-02-10 10:44:23,PRB0040019,,Large datasets causing high memory consumption,"Overloaded server with many concurrent connections
+Inadequate hardware resources","No SLA for database performance
+Lack of governance for configuration changes","Lack of monitoring and alerting for MySQL performance
+Insufficient training on MySQL tuning","No regular performance review or capacity planning
+No incident response plan for database crashes","Misconfigured memory parameters (innodb_buffer_pool_size, max_allowed_memory)
+Insufficient server RAM or swap space","flowchart LR
+  Problem((""Problem: mysql Database crashes ""))
+
+  subgraph People[People]
+    People_0[""Lack of monitoring and alerting for MySQL performance""]
+    People_1[""Insufficient training on MySQL tuning""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No regular performance review or capacity planning""]
+    Process_1[""No incident response plan for database crashes""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Misconfigured memory parameters innodb_buffer_pool_size, max_allowed_memory""]
+    Technology_1[""Insufficient server RAM or swap space""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Large datasets causing high memory consumption""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Overloaded server with many concurrent connections""]
+    Environment_1[""Inadequate hardware resources""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""No SLA for database performance""]
+    Management_1[""Lack of governance for configuration changes""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Environment_1 --> Environment
+  Management_0 --> Management
+  Management_1 --> Management
+","=== PROBLEM SUMMARY ===
+MySQL database crashes intermittently causing service disruption.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Technology
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Technology
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Review and adjust MySQL memory configuration parameters, increase server RAM or swap, implement monitoring of memory usage, and conduct regular capacity planning.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Implement proper MySQL memory configuration, upgrade hardware, set up monitoring and alerts, conduct regular capacity planning, and ensure staff training and governance processes are in place.
+
+",The MySQL process terminates unexpectedly.,The termination is due to a segmentation fault or out‑of‑memory error.,Memory usage spikes because queries consume large amounts of RAM or the buffer pool is oversized.,"Configuration settings (e.g., innodb_buffer_pool_size, max_allowed_memory) are set too high for the available system RAM.","The server hardware lacks sufficient RAM or swap space, and capacity planning was not performed.",,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040023,2026-02-10 11:27:37,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,Email server is down from yesterday,,101,,problem,admin,2026-02-10 11:29:33,global,/,6ebbd4acc3c37e50fa6c10477d0131c8,1,,admin,2026-02-10 11:29:53,PRB0040023,,,,"Policy gaps allowing direct production updates
+Insufficient oversight of change approvals","Insufficient training on testing procedures
+Lack of knowledge about the new update","No staging environment testing before production
+Inadequate change management documentation
+Missing rollback plan","Bug in the recent software update
+Unpatched memory management issue","flowchart LR
+  Problem((""Problem: Email server is down from yesterday""))
+
+  subgraph People[People]
+    People_0[""Insufficient training on testing procedures""]
+    People_1[""Lack of knowledge about the new update""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No staging environment testing before production""]
+    Process_1[""Inadequate change management documentation""]
+    Process_2[""Missing rollback plan""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Bug in the recent software update""]
+    Technology_1[""Unpatched memory management issue""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Policy gaps allowing direct production updates""]
+    Management_1[""Insufficient oversight of change approvals""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Process_2 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Management_0 --> Management
+  Management_1 --> Management
+","=== PROBLEM SUMMARY ===
+Email server has been down since yesterday, causing service disruption.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Enforce a mandatory staging testing step for all patches before production deployment and update change management policy to include rollback procedures.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Update change management policy to require staging testing and rollback procedures; provide training on testing and update documentation.
+
+",The mail service process stopped running.,The process crashed due to a segmentation fault.,A recent software update introduced a memory overflow bug.,The update was applied directly to production without prior testing.,The change management policy lacked a mandatory staging environment testing requirement.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040007,2025-12-15 12:09:11,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,Critical - Web Server Unreachable (Web-Server-01 HTTP),,101,,problem,admin,2025-12-15 12:09:11,global,/,73920bc6c3f57210fa6c10477d0131d8,0,,admin,2025-12-15 12:09:11,PRB0040007,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,6fcd3b573b331300ad3cc9bb34efc447,,,,,<p>ip adress changed</p>,,,,,,,,2026-02-11 13:06:17,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,,2026-02-11 13:06:47,6816f79cc0a8016401c5a33be04be441,,,<p>ip adress changed</p>,,,3,false,false,,true,false,PRB0040028,2026-02-11 13:05:20,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,0,0,0,,,,,,,,,,unable to connect network,,104,,problem,admin,2026-02-11 13:05:50,global,/,80bb79b4c383b290fa6c10477d013177,4,,admin,2026-02-11 13:06:47,PRB0040028,,,,,"Lack of testing by network team
+Insufficient knowledge of firmware impact","No formal change‑management approval
+No rollback plan defined",Router firmware bug causing DHCP service crash,"flowchart LR
+  Problem((""Problem: unable to connect network""))
+
+  subgraph People[People]
+    People_0[""Lack of testing by network team""]
+    People_1[""Insufficient knowledge of firmware impact""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No formal change‑management approval""]
+    Process_1[""No rollback plan defined""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Router firmware bug causing DHCP service crash""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+","=== PROBLEM SUMMARY ===
+Network connectivity failure for users
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Technology
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Technology
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Revert the router to a previous stable firmware version, verify functionality, and establish a formal change‑management process that includes pre‑deployment testing and rollback procedures for future firmware updates.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Revert the router to a previous stable firmware version, verify functionality, and implement a structured change‑management workflow with testing and rollback safeguards.
+
+",The network interface on the users’ devices was down.,The DHCP client on the devices could not obtain an IP address.,The DHCP server was unreachable from the devices.,The router’s DHCP service crashed due to a firmware bug.,A recent firmware update was applied to the router without proper testing.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,38cb3f173b331300ad3cc9bb34efc4d6,,,,,network,<p>system is down</p>,,,,46babe48a9fe198101b9950e86f19ae1,,,,2026-01-27 10:22:15,6816f79cc0a8016401c5a33be04be441,,,,,,,Unable to connect to the VPN using the valid credentials.,,,0,,,2026-01-27 10:22:44,6816f79cc0a8016401c5a33be04be441,,,<p>system is down</p>,,,3,false,false,,true,false,PRB0001000,2018-10-09 17:45:46,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,0,0,0,,,,,,,,,,Unable to connect to the VPN,,104,vpn,problem,admin,2018-10-09 17:46:04,global,/,9ae30b6d730123002728660c4cf6a736,5,,admin,2026-01-27 10:22:44,PRB0001000,,No logging alert triggered for blocked authentication traffic,Wireless VLAN segmentation isolating VPN traffic,Insufficient oversight of change approvals,"Network admin applied firewall change without peer review
+Insufficient training on VPN dependency mapping","Lack of formal impact analysis for firewall rule changes
+Missing rollback plan in change request
+Inadequate post‑implementation testing","Incorrect firewall rule blocking VPN/RADIUS ports
+Potential outdated VPN server configuration","flowchart LR
+  Problem((""Problem: Unable to connect to the VPN""))
+
+  subgraph People[People]
+    People_0[""Network admin applied firewall change without peer review""]
+    People_1[""Insufficient training on VPN dependency mapping""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Lack of formal impact analysis for firewall rule changes""]
+    Process_1[""Missing rollback plan in change request""]
+    Process_2[""Inadequate post‑implementation testing""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Incorrect firewall rule blocking VPN/RADIUS ports""]
+    Technology_1[""Potential outdated VPN server configuration""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""No logging alert triggered for blocked authentication traffic""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Wireless VLAN segmentation isolating VPN traffic""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Insufficient oversight of change approvals""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Process_2 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Users are unable to establish a VPN connection despite using valid credentials.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Revert the faulty firewall rule, validate VPN connectivity, and update the change management procedure to include mandatory impact analysis, peer review, and rollback documentation for any network security rule changes.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Implement a robust change management workflow that enforces impact analysis, peer review, testing, and rollback procedures for any network security rule modifications, and conduct a post‑change audit to verify VPN connectivity.
+
+",The VPN authentication request is being rejected.,The authentication server (RADIUS/NPS) cannot be reached from the client network.,Network traffic from the wireless segment to the authentication server is being blocked.,A recent firewall rule change inadvertently denied VPN/ RADIUS ports on the wireless VLAN.,"The change was implemented without proper impact analysis or a rollback plan, a gap in the change management process.",,proceed,cancel,3,,,,,,,,false,,
+true,,,,,,38cb3f173b331300ad3cc9bb34efc4d6,,,,,network,,,,,,,,,2023-11-22 23:48:36,38cb3f173b331300ad3cc9bb34efc4d6,,,,,,,The 1st floor router is down again. Nobody down there can get at anything outside their own subnet.,,,2,,9c573169c611228700193229fff72400,,,,,,,,3,false,false,,false,false,PRB0000007,2023-06-07 22:32:07,9ee1b13dc6112271007f9d0efdb69cd0,,,b58c327fb70c021041c2feb0be11a90e,,5,102,,2,0,,,,,,,,,,Router Down,,102,,problem,pat,2023-06-07 22:32:07,global,/,9d3a266ac6112287004e37fb2ceb0133,10,,admin,2025-07-29 11:50:09,PRB0000007,,,,,,,,,,,,,,,,,,3,,,,,,,,false,,
+true,,,,,,73ab3f173b331300ad3cc9bb34efc4df,,,,,hardware,,,,,b0c25d1bc0a800090168be1bfcdcd759,,,,2023-11-22 23:48:36,73ab3f173b331300ad3cc9bb34efc4df,,,,,,,"We really, really need to buy more drives for the second floor file. The users keep filling up their 10 MB quota, and they aren't going to take it much longer.",,,0,,,,,,,,,,3,false,false,,false,false,PRB0000002,2023-06-07 22:35:29,62d78687c0a8010e00b3d84178adc913,,,b58c327fb70c021041c2feb0be11a90e,,5,103,,,0,,,,,,,,,,2nd Floor File Server Short on Space		,,103,,problem,pat,2023-06-07 22:35:29,global,/,9d3d3b85c61122870138f3d1472bba01,10,,admin,2025-12-08 05:22:11,PRB0000002,,"Growth in user data volume exceeding historic patterns
+Users storing files larger than the intended quota",Physical rack space constraints limiting easy addition of drives,"No budget allocation workflow for storage expansion
+No governance policy for periodic quota reassessment","Administrators not assigned dedicated capacity‑planning responsibility
+End‑users unaware of storage impact of large files","No formal storage capacity planning or quota review process
+Lack of automated alerts when storage thresholds are approached","Insufficient physical storage hardware on the server
+No monitoring tool integrated with the file server for space utilization","flowchart LR
+  Problem((""Problem: 2nd Floor File Server Short on Space		""))
+
+  subgraph People[People]
+    People_0[""Administrators not assigned dedicated capacity‑planning responsibility""]
+    People_1[""End‑users unaware of storage impact of large files""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No formal storage capacity planning or quota review process""]
+    Process_1[""Lack of automated alerts when storage thresholds are approached""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Insufficient physical storage hardware on the server""]
+    Technology_1[""No monitoring tool integrated with the file server for space utilization""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Growth in user data volume exceeding historic patterns""]
+    Data_1[""Users storing files larger than the intended quota""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Physical rack space constraints limiting easy addition of drives""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""No budget allocation workflow for storage expansion""]
+    Management_1[""No governance policy for periodic quota reassessment""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Data_1 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+  Management_1 --> Management
+","=== PROBLEM SUMMARY ===
+The FileServerFloor2 is out of storage because users have exceeded their 10 MB quota and no additional drives have been provisioned.
+
+=== ROOT CAUSE CATEGORY ===
+Process
+
+=== ISHIKAWA ROOT CAUSE CATEGORY ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Establish a storage capacity management process: implement regular capacity reviews, adjust user quotas to realistic values, deploy monitoring/alerting for storage usage, assign clear ownership, and procure additional drives or migrate to scalable storage as needed.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Create and enforce a storage capacity management framework: define ownership, schedule quarterly capacity reviews, implement monitoring/alerting, adjust quotas based on usage trends, and secure budget for scalable storage upgrades.
+
+",The allocated storage on the second‑floor file server is completely consumed.,Users have filled the available space by storing data that exceeds their 10 MB quota.,The 10 MB quota is too low for current user needs and there is no effective enforcement or alerting when the quota is approached.,Quota levels and storage capacity were never re‑evaluated because there is no formal capacity‑planning or quota‑review process.,"The organization lacks a defined process and ownership for periodic storage capacity monitoring, forecasting, and budget approval.",,,,3,,,,,,,,false,,
+true,,,,,,38cb3f173b331300ad3cc9bb34efc4d6,,,,,database,,,,,b0cb50c3c0a8000900893e69d3c5885e,,,,2023-11-22 23:48:36,38cb3f173b331300ad3cc9bb34efc4d6,,,,,,,The PeopleSoft Oracle instance is down (again).,,,0,,,,,,,,,,3,false,false,,false,false,PRB0000010,2023-06-07 22:55:28,9ee1b13dc6112271007f9d0efdb69cd0,,,b58c327fb70c021041c2feb0be11a90e,,5,102,,,0,,,,,,,,,,Oracle Down,,102,oracle,problem,pat,2023-06-07 22:55:28,global,/,9d4f87a3c6112287010ed0a5ccdcba04,9,,admin,2025-07-30 05:57:58,PRB0000010,,,,,,,,,,,,,,,,,,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,,,,,,<p>system is down</p>,,,,,,,,2026-01-23 05:49:58,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,,2026-01-27 10:00:18,6816f79cc0a8016401c5a33be04be441,,,<p>system is down</p>,,,3,false,false,,true,false,PRB0040009,2025-12-16 09:58:38,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,0,0,0,,,,,,,,,,Critical - Web Server Unreachable (Web-Server-01 HTTP),,104,,problem,admin,2025-12-16 09:58:38,global,/,9d5e679ec3397610fa6c10477d01311e,4,,admin,2026-01-27 10:00:18,PRB0040009,,Test data/cases used in Staging environment did not sufficiently exercise the specific code path that utilized the conflicting custom module.,"Configuration drift between Staging and Production server builds (minor version differences in library dependencies).
+Lack of true environmental mirroring.",Prioritization of speed/throughput over rigorous deployment governance.,"SRE/Release team failed to manually expand regression test scope for a high-risk change (patch affecting core dependencies).
+Lack of clarity in ownership for maintaining environment parity.","Weak Change Management policy allowing bypass of critical pre-deployment regression tests.
+Systemic failure in configuration drift management.
+Inadequate documentation/updating of critical application dependencies and required test coverage.","Automated dependency checkers operate at the package level, not runtime application compatibility.
+Configuration management tooling (CMDB verification) failed to flag environment drift.
+Patch management schedule deployed incompatible library version.","flowchart LR
+  Problem((""Problem: Critical - Web Server Unreachable Web-Server-01 HTTP""))
+
+  subgraph People[People]
+    People_0[""SRE/Release team failed to manually expand regression test scope for a high-risk change patch affecting core dependencies.""]
+    People_1[""Lack of clarity in ownership for maintaining environment parity.""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Weak Change Management policy allowing bypass of critical pre-deployment regression tests.""]
+    Process_1[""Systemic failure in configuration drift management.""]
+    Process_2[""Inadequate documentation/updating of critical application dependencies and required test coverage.""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Automated dependency checkers operate at the package level, not runtime application compatibility.""]
+    Technology_1[""Configuration management tooling CMDB verification failed to flag environment drift.""]
+    Technology_2[""Patch management schedule deployed incompatible library version.""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Test data/cases used in Staging environment did not sufficiently exercise the specific code path that utilized the conflicting custom module.""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Configuration drift between Staging and Production server builds minor version differences in library dependencies.""]
+    Environment_1[""Lack of true environmental mirroring.""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Prioritization of speed/throughput over rigorous deployment governance.""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Process_2 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Technology_2 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Environment_1 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Critical production web server (Web-Server-01) became unreachable via HTTP due to a service crash immediately following a scheduled maintenance deployment.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process/Governance
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Implement mandatory Infrastructure as Code (IaC) verification gates requiring zero configuration drift between critical environments (Staging/Production). Revise the Change Management policy to enforce expanded, auditable regression testing for all changes impacting core dependencies or custom modules.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Mandate the implementation of automated configuration verification tools (IaC compliance checks) as a hard stop in the deployment pipeline to prevent environment drift. Retrain teams on revised Change Management procedures emphasizing expanded regression testing for dependency updates.
+
+","The web service (e.g., Nginx/Apache) on Web-Server-01 crashed (Segmentation Fault) upon attempting restart during the scheduled patching window.","The crash was caused by a specific vulnerability patch (update to a core system library, e.g., OpenSSL or glibc) that introduced an incompatibility with a custom, third-party application module linked statically to the web service.",This specific incompatibility was not identified prior to deployment because the standard pre-deployment validation and automated integration tests in the staging environment did not execute application pathways that utilized the specific vulnerable custom module.,"The validation suite was insufficient because the configuration of the Staging environment's custom modules had subtly drifted from the Production environment's baseline, and the test coverage documentation had not been updated to reflect the critical reliance on this specific third-party component.","The Configuration Management Database (CMDB) verification process lacks automated checks to enforce strict infrastructure-as-code parity between critical environments (Staging/Production), and the Change Management protocol permits manual bypass of mandatory expanded regression test verification for security patches, indicating a systemic governance failure.",,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,26da329f0a0a0bb400f69d8159bc753d,,,,,,,b4fd7c8437201000deeabfc8bcbe5dc1,,,,,,,,,,,,Dealing with Spyware and Viruses,,,0,,69e1b43ec3fd7a10fa6c10477d01310b,,,,,,,,2,false,false,,true,false,PRB0040036,2026-03-13 05:08:22,system,,,b58c327fb70c021041c2feb0be11a90e,,4,101,0,1,0,,,,,,,,,,Dealing with Spyware and Viruses,,101,,problem,system,2026-03-13 05:08:22,global,/,a13ea6d6c3633210fa6c10477d0131d7,1,,system,2026-03-13 05:08:22,PRB0040036,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,6fcd3b573b331300ad3cc9bb34efc447,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040031,2026-02-11 13:20:45,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,102,0,0,0,,,,,,,,,,system needs to be reboot,,102,,problem,admin,2026-02-11 13:21:53,global,/,a13ff5f0c3c3b290fa6c10477d0131b3,1,,admin,2026-02-11 13:22:03,PRB0040031,,"Incomplete log collection
+Missing performance metrics",High load during peak hours,No SLA for monitoring response time,"Insufficient monitoring expertise
+Lack of incident response training","No automated recovery procedure
+Patch management workflow not followed","Memory leak in application
+Outdated software version","flowchart LR
+  Problem((""Problem: system needs to be reboot""))
+
+  subgraph People[People]
+    People_0[""Insufficient monitoring expertise""]
+    People_1[""Lack of incident response training""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No automated recovery procedure""]
+    Process_1[""Patch management workflow not followed""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Memory leak in application""]
+    Technology_1[""Outdated software version""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Incomplete log collection""]
+    Data_1[""Missing performance metrics""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""High load during peak hours""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""No SLA for monitoring response time""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Data_1 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","Five Why Suggested Fix:
+Identify and fix the memory leak, apply the latest patch, and implement automated health checks to trigger graceful recovery without reboot.
+
+Ishikawa Suggested Fix:
+Deploy comprehensive monitoring and alerting, conduct code review to eliminate leaks, enforce patch management, and update incident response playbooks.",The system becomes unresponsive or exhibits degraded performance.,"Resource utilization (CPU, memory, or disk) rises to critical levels.",A memory leak or resource leak in a critical application prevents normal operation.,The application was deployed with a known bug that was not detected in testing.,"Patch and update procedures were not applied, leaving the bug in production.",,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,38cb3f173b331300ad3cc9bb34efc4d6,,,,,software,<p>Sample cause notes</p>,,,,46cb6095a9fe19810129cd0c1f8fc6d2,,,,2026-01-27 10:24:24,6816f79cc0a8016401c5a33be04be441,,,,,,,Issue in connecting to internet using modem.,,,0,,,,,,,,,,3,false,false,,true,false,PRB0001001,2018-10-07 13:06:53,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,103,0,0,0,,,,,,,,,,Issue in connecting to internet using modem.,,103,,problem,admin,2018-10-07 13:07:35,global,/,a1e0f770734123002728660c4cf6a745,4,,admin,2026-01-27 10:24:27,PRB0001001,,"Dial‑up configuration (phone number, authentication credentials) may be outdated","Physical USB port wear or dust
+Electrical interference from nearby devices",Insufficient resources allocated for maintaining legacy hardware,"User not trained on basic modem troubleshooting
+IT staff missed driver compatibility check","Change‑management checklist lacks peripheral validation
+No documented procedure for legacy modem support","Outdated/ corrupted modem driver
+Potential faulty USB port or cable
+Modem firmware not updated","flowchart LR
+  Problem((""Problem: Issue in connecting to internet using modem.""))
+
+  subgraph People[People]
+    People_0[""User not trained on basic modem troubleshooting""]
+    People_1[""IT staff missed driver compatibility check""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Change‑management checklist lacks peripheral validation""]
+    Process_1[""No documented procedure for legacy modem support""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Outdated/ corrupted modem driver""]
+    Technology_1[""Potential faulty USB port or cable""]
+    Technology_2[""Modem firmware not updated""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Dial‑up configuration phone number, authentication credentials may be outdated""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Physical USB port wear or dust""]
+    Environment_1[""Electrical interference from nearby devices""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Insufficient resources allocated for maintaining legacy hardware""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Technology_2 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Environment_1 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+User cannot connect to the internet using a Zoom V.92 USB modem.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Update the Zoom V.92 USB modem driver to the latest version, verify USB port integrity, and amend the change‑management checklist to require testing and validation of all peripheral devices (including legacy modems) after any OS or driver updates.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Revise the change‑management process to include mandatory testing of all network peripherals after system changes, ensure drivers/firmware are kept current, and provide a simple troubleshooting guide for users of legacy modems.
+
+",The modem fails to establish a dial‑up connection.,The modem cannot communicate with the ISP – no dial tone or authentication failure is reported.,"The USB modem driver is outdated/corrupted, preventing proper communication with the operating system.","The driver became incompatible after a recent OS patch/upgrade, and the USB port shows intermittent connectivity.",The change‑management process did not include validation of legacy peripheral drivers and hardware after OS updates.,,proceed,cancel,3,,,,,,,<p>Sample workaround</p>,true,,
+true,,,not requested,,,38cb3f173b331300ad3cc9bb34efc4d6,6fcd3b573b331300ad3cc9bb34efc447,,,,software, <p>Siebel SFA does not support this version of Orcale</p> ,,,,a9c0c8d2c6112276018f7705562f9cb0,,,,2025-05-25 23:48:36,38cb3f173b331300ad3cc9bb34efc4d6,phone,,,,,,Performance of the Siebel SFA software has been severely degraded since the upgrade performed this weekend. We moved to an unsupported Oracle DB version.,,,2,,a9e30c7dc61122760116894de7bcc7bd,,,,, <p>Upgrade to the latest version of Oracle</p> ,,,3,false,false,,false,false,PRB0000006,2025-01-26 22:07:07,f298d2d2c611227b0106c6be7f154bc8,,,b58c327fb70c021041c2feb0be11a90e,,5,104,1,2,0,,,,,,,a9e9c33dc61122760072455df62663d2,,,Can't access SFA software,,104,,problem,ITIL User,2025-01-26 22:07:07,global,/,a9e4890bc6112276003d7a5a5c774a74,7,,admin,2025-07-30 06:07:57,PRB0000006,,,,,,,,,,,,,,,,,,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,6fcd3b573b331300ad3cc9bb34efc447,,,,,<p>system is down</p>,,,,,,,,2026-02-12 05:23:11,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,,2026-02-12 05:23:40,6816f79cc0a8016401c5a33be04be441,,,"<p>system is down</p>
+<p> </p>",,,3,false,false,,true,false,PRB0040014,2026-02-10 10:09:03,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,1,0,0,,,,,,,,,,Windows server crashes,,104,,problem,admin,2026-02-10 10:10:00,global,/,bfb9802cc3cf3e50fa6c10477d013166,4,,admin,2026-02-12 05:23:40,PRB0040014,,,,,"Lack of training on driver update procedures
+Insufficient communication between development and operations teams","Missing driver validation step in change management
+No formal rollback plan for problematic drivers",Buggy driver released with OS update,"flowchart LR
+  Problem((""Problem: Windows server crashes""))
+
+  subgraph People[People]
+    People_0[""Lack of training on driver update procedures""]
+    People_1[""Insufficient communication between development and operations teams""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Missing driver validation step in change management""]
+    Process_1[""No formal rollback plan for problematic drivers""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Buggy driver released with OS update""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+","Five Why Suggested Fix:
+Add a mandatory driver compatibility validation step to the change management workflow, test OS updates with all critical drivers in a staging environment, and roll back any driver that causes instability before production deployment.
+
+Ishikawa Suggested Fix:
+Implement a comprehensive change management policy that includes driver testing, rollback procedures, and cross‑team communication protocols.",The operating system encountered a fatal error and terminated.,A driver attempted to access invalid memory.,A recent OS update introduced a bug in the driver.,The update process did not include driver compatibility testing.,The change management process lacked a step for driver validation.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,6fcd3b573b331300ad3cc9bb34efc447,,,,software,,,,,26da329f0a0a0bb400f69d8159bc753d,,,,2025-08-02 23:48:36,d3dbbf173b331300ad3cc9bb34efc466,phone,,,,,,Several hours ago we experienced a flood of incidents related to various SAP applications. It has been determined that there is an outage of unknown origin. We are performing root cause analysis.,,,0,,d7158da0c0a8016700eef46c8d1f3661,,,,,,,,1,false,false,,true,false,PRB0000011,2025-07-27 04:58:15,62d78687c0a8010e00b3d84178adc913,,,b58c327fb70c021041c2feb0be11a90e,,1,103,,5,0,,,,,,,,,,Unknown source of SAP outage,,103,,problem,itil,2025-07-27 04:58:15,global,/,d7296d02c0a801670085e737da016e70,5,,admin,2025-12-08 05:17:46,PRB0000011,,Large data set processed by the new batch job exceeding expected volume,Host server operating at near‑capacity RAM before the change,Pressure to deploy the change quickly without full validation,"Insufficient testing by the SAP functional team
+Lack of awareness of memory impact by the developer who created the batch job","Change management approval bypassed or incomplete
+No performance testing step in the release process
+Missing post‑deployment health‑check procedure","Memory‑leak bug in the new batch job
+Inadequate host resource monitoring
+SAP NetWeaver Application Server crash due to OOM","flowchart LR
+  Problem((""Problem: Unknown source of SAP outage""))
+
+  subgraph People[People]
+    People_0[""Insufficient testing by the SAP functional team""]
+    People_1[""Lack of awareness of memory impact by the developer who created the batch job""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Change management approval bypassed or incomplete""]
+    Process_1[""No performance testing step in the release process""]
+    Process_2[""Missing post‑deployment health‑check procedure""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Memory‑leak bug in the new batch job""]
+    Technology_1[""Inadequate host resource monitoring""]
+    Technology_2[""SAP NetWeaver Application Server crash due to OOM""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Large data set processed by the new batch job exceeding expected volume""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Host server operating at near‑capacity RAM before the change""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Pressure to deploy the change quickly without full validation""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Process_2 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Technology_2 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+All SAP applications (Sales, HR, Financial Accounting, Controlling, Materials Management) are inaccessible to users, indicating a complete outage of the SAP Enterprise Services layer.
+
+=== ROOT CAUSE CATEGORY ===
+Technology / Process (defective change implementation)
+
+=== ISHIKAWA ROOT CAUSE CATEGORY ===
+Technology / Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Roll back the recent configuration change that introduced the batch job, restart the SAP NetWeaver Application Server, and implement stricter change‑management controls including performance testing and pre‑deployment memory‑usage validation. Additionally, add monitoring alerts for host memory thresholds to detect similar issues proactively.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Revert the problematic change, restart the SAP services, and enhance the change‑management workflow to include mandatory performance testing, resource‑impact analysis, and automated post‑deployment health checks. Deploy host‑level memory monitoring and alerting to catch OOM conditions before they cause service outages.
+
+",Users cannot access any SAP applications because the SAP Enterprise Services (application server) is not responding to client requests.,The SAP Enterprise Services is not responding because the underlying SAP NetWeaver Application Server process terminated unexpectedly.,"The NetWeaver Application Server process terminated because the host operating system ran out of memory, causing the JVM/ABAP stack to crash.",The host ran out of memory due to a runaway batch job (large data‑load routine) that was scheduled earlier in the day and consumed all available RAM.,"The runaway batch job was introduced in a recent configuration change that was not adequately tested or reviewed, allowing a memory‑leak bug to be deployed to production.",,proceed,cancel,1,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,,,,,,,,,,,,,,2026-01-27 12:13:11,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040005,2025-12-15 11:59:35,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,103,0,0,0,,,,,,,,,,Critical - Web Server Unreachable (Web-Server-01 HTTP),,103,,problem,admin,2025-12-15 11:59:35,global,/,d7608f4ec3b57210fa6c10477d0131f3,3,,admin,2026-01-27 12:13:47,PRB0040005,,"Server logs (Web-Server-01), Application logs, Monitoring system logs",Production Environment,IT Operations Team,"System Administrator
+DevOps Engineer","Deployment Process
+Configuration Management","Web Server Software (e.g., Apache, Nginx, IIS)","flowchart LR
+  Problem((""Problem: Critical - Web Server Unreachable Web-Server-01 HTTP""))
+
+  subgraph People[People]
+    People_0[""System Administrator""]
+    People_1[""DevOps Engineer""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Deployment Process""]
+    Process_1[""Configuration Management""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Web Server Software e.g., Apache, Nginx, IIS""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Server logs Web-Server-01, Application logs, Monitoring system logs""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Production Environment""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""IT Operations Team""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+Critical - Web Server Unreachable (Web-Server-01 HTTP)
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Technology
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Technology
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Implement a rollback to the previous stable web server configuration.  Thoroughly review and test recent deployments and configurations before deploying any new changes to Web-Server-01.  Implement enhanced monitoring for Web-Server-01, including increased logging and alerting.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Implement a rollback to the previous stable web server configuration.  Review and test recent deployments and configurations before deploying any new changes to Web-Server-01.  Implement enhanced monitoring for Web-Server-01, including increased logging and alerting, focusing on error rates and slow response times.  Investigate the monitoring system's configuration and thresholds to ensure they are appropriately configured. Consider implementing a health check endpoint for Web-Server-01 to proactively detect issues.
+
+","Initial assessment suggests a connectivity issue. The web server is unresponsive, indicating a problem with the server's ability to receive or respond to requests.  No immediate obvious external factors detected, suggesting a potential internal issue.","The Web-Server-01 HTTP configuration is the primary suspect.  It's a critical service, and its unavailability directly impacts user access.  Review of the configuration file for Web-Server-01 is required to identify potential errors or misconfigurations.","The web server's health status is currently unknown. We need to determine if the server is completely down, or if it's experiencing intermittent issues.  Recent logs will be crucial.",Recent deployments or updates to the web server configuration may be the cause.  A rollback to the previous stable version is a prudent next step to isolate the issue.  Check deployment history and logs for recent changes.,The lack of any specific error messages or alerts suggests the problem may be intermittent or transient.  Further investigation into the server's internal logs and monitoring systems is needed to determine the underlying cause.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,6fcd3b573b331300ad3cc9bb34efc447,,,,network,<p>system is down</p>,,,,b4fd7c8437201000deeabfc8bcbe5dc1,,,,2026-02-10 10:33:28,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,,2026-02-10 10:34:01,6816f79cc0a8016401c5a33be04be441,,,<p>system is down</p>,,,3,false,false,,true,false,PRB0040016,2026-02-10 10:31:05,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,1,0,0,,,,,,,,,,hosting server is down ,,104,ip address,problem,admin,2026-02-10 10:32:13,global,/,e6ce4024c3037e50fa6c10477d0131bb,4,,admin,2026-02-10 10:34:01,PRB0040016,,Missing or incomplete logs that could have indicated early signs of failure,"Power supply instability in the data center
+Temperature fluctuations affecting hardware performance","Insufficient budget for preventive maintenance and hardware upgrades
+Lack of regular hardware health reviews","Insufficient training on hardware troubleshooting for support staff
+Lack of proactive monitoring of server health","Inadequate QA testing procedures for new hardware components
+No redundancy or failover plan for critical servers","Faulty PSU module
+Outdated server hardware that may be prone to failure","flowchart LR
+  Problem((""Problem: hosting server is down ""))
+
+  subgraph People[People]
+    People_0[""Insufficient training on hardware troubleshooting for support staff""]
+    People_1[""Lack of proactive monitoring of server health""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Inadequate QA testing procedures for new hardware components""]
+    Process_1[""No redundancy or failover plan for critical servers""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Faulty PSU module""]
+    Technology_1[""Outdated server hardware that may be prone to failure""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Missing or incomplete logs that could have indicated early signs of failure""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Power supply instability in the data center""]
+    Environment_1[""Temperature fluctuations affecting hardware performance""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Insufficient budget for preventive maintenance and hardware upgrades""]
+    Management_1[""Lack of regular hardware health reviews""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Environment_1 --> Environment
+  Management_0 --> Management
+  Management_1 --> Management
+","=== PROBLEM SUMMARY ===
+The hosting server for the ANNIE-IBM configuration item is offline, causing service disruption.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Technology
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Technology
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Replace the faulty PSU with a properly tested unit and enhance QA testing procedures to detect such defects.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Replace the defective PSU, upgrade hardware as needed, implement robust QA testing, establish monitoring and redundancy processes, and allocate budget for preventive maintenance.
+
+",The server stopped responding to any requests.,The server stopped responding because its power supply failed.,The power supply failed due to a faulty PSU module.,The PSU module failed because it had a manufacturing defect that was not detected during initial testing.,The manufacturing defect was not detected because the quality assurance testing procedures were insufficient.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,73ab3f173b331300ad3cc9bb34efc4df,6fcd3b573b331300ad3cc9bb34efc447,,,,hardware,<p>system is down</p>,,,,46c4146ba9fe1981000a4ee7da25987e,,,,2025-09-14 17:04:43,73ab3f173b331300ad3cc9bb34efc4df,,,,,,, Using a Dell Wireless WLAN Utility I cannot enable the option to disable wireless when plugin into an Ethernet port,,,0,,,2026-01-28 06:15:36,6816f79cc0a8016401c5a33be04be441,,,<p>system is down</p>,,,2,false,true,,true,false,PRB0000012,2025-09-14 17:04:43,9ee1b13dc6112271007f9d0efdb69cd0,,,b58c327fb70c021041c2feb0be11a90e,,4,104,1,,0,,,,,,,,,,Cannot disable wireless when plug into an Ethernet port,,104,,problem,admin,2025-09-14 17:12:12,global,/,e9b0e55567b032004792adab9485ef6c,6,,admin,2026-01-28 06:15:36,PRB0000012,,Configuration data stored in registry being overridden by domain policy,Mixed wired/wireless network environment where users frequently switch interfaces,Security policy mandating continuous wireless monitoring without balancing usability,"End‑users unaware of the enforced policy
+IT administrators who applied the policy without consulting user groups","Lack of impact analysis during policy creation
+Insufficient change‑management approval for client‑side configuration changes","Dell Wireless WLAN Utility version does not expose override when controlled by GPO
+Windows Group Policy settings overriding local utility configuration","flowchart LR
+  Problem((""Problem: Cannot disable wireless when plug into an Ethernet port""))
+
+  subgraph People[People]
+    People_0[""End‑users unaware of the enforced policy""]
+    People_1[""IT administrators who applied the policy without consulting user groups""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Lack of impact analysis during policy creation""]
+    Process_1[""Insufficient change‑management approval for client‑side configuration changes""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Dell Wireless WLAN Utility version does not expose override when controlled by GPO""]
+    Technology_1[""Windows Group Policy settings overriding local utility configuration""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Configuration data stored in registry being overridden by domain policy""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""Mixed wired/wireless network environment where users frequently switch interfaces""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Security policy mandating continuous wireless monitoring without balancing usability""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","=== PROBLEM SUMMARY ===
+The Dell Wireless WLAN Utility does not allow the user to enable the option that disables the wireless adapter when an Ethernet cable is connected.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Conduct a change‑management review of the Group Policy that forces wireless always‑on. If the security need can be met by alternative means, modify the policy to allow the ""disable wireless when Ethernet is connected"" option, update documentation, and communicate the change to affected users.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Revise the security policy and its associated Group Policy to include an impact‑assessment step, adjust the policy to permit the utility’s disable‑wireless‑when‑Ethernet option where appropriate, and communicate the change to users. Document the new configuration and add it to the regular change‑management workflow.
+
+","The option ""Disable wireless when Ethernet is plugged in"" is greyed out and cannot be selected in the utility.","The utility is being controlled by a Windows Group Policy that locks the setting to ""Always On"" for the wireless adapter.",The Group Policy was created to satisfy a security requirement that mandates continuous wireless monitoring for rogue device detection.,"The security requirement was implemented without a formal impact analysis or communication to end‑users, assuming the setting would not affect normal operations.",The organization’s change management process does not include a review step for user‑experience impact when security policies affect client‑side utilities.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,3,false,false,,true,false,PRB0040001,2025-12-15 11:54:21,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,101,0,0,0,,,,,,,,,,,,101,,problem,admin,2025-12-15 11:54:21,global,/,ea3f3ecac3b57210fa6c10477d013169,0,,admin,2025-12-15 11:54:21,PRB0040001,,,,,,,,,,,,,,,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,6fcd3b573b331300ad3cc9bb34efc447,,,,,<p>Hello World</p>,,,,,,,,2026-02-11 13:27:26,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,0,,,2026-02-11 13:28:30,6816f79cc0a8016401c5a33be04be441,,,<p>Hello World</p>,,,3,false,false,,true,false,PRB0040033,2026-02-11 13:26:33,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,0,0,0,,,,,,,,,,software needs to be update ,,104,,problem,admin,2026-02-11 13:27:11,global,/,f6808e38c3c3b290fa6c10477d0131d5,3,,admin,2026-02-11 13:28:30,PRB0040033,,Missing detailed error logs for checksum failures,High network traffic during update window,No formal change management review for network hardware updates,"Lack of monitoring of network health
+Insufficient training on update verification","No checksum verification step before applying updates
+No fallback procedure for failed updates","Outdated network switch firmware
+Unstable network link","flowchart LR
+  Problem((""Problem: software needs to be update ""))
+
+  subgraph People[People]
+    People_0[""Lack of monitoring of network health""]
+    People_1[""Insufficient training on update verification""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""No checksum verification step before applying updates""]
+    Process_1[""No fallback procedure for failed updates""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Outdated network switch firmware""]
+    Technology_1[""Unstable network link""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""Missing detailed error logs for checksum failures""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""High network traffic during update window""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""No formal change management review for network hardware updates""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+","Five Why Suggested Fix:
+Update the network switch firmware to the latest stable version, verify network integrity, and reapply the software update.
+
+Ishikawa Suggested Fix:
+Implement a comprehensive update verification process, upgrade network hardware firmware, and establish monitoring for network integrity during updates.",The update package was not applied correctly.,The update service reported a checksum mismatch.,The network transfer of the update package was corrupted.,The network link experienced intermittent packet loss.,The network switch firmware was outdated and had a known bug causing packet loss.,,proceed,cancel,3,,,,,,,,false,,
+true,,,not requested,,,d3dbbf173b331300ad3cc9bb34efc466,,,,,,<p>Mysql is down</p>,,,,,,,,2026-01-28 10:02:33,6816f79cc0a8016401c5a33be04be441,,,,,,,Mysql DB is down,,,0,,,2026-01-28 10:04:16,6816f79cc0a8016401c5a33be04be441,,,<p>Mysql is down</p>,,,3,false,false,,true,false,PRB0000901,2019-09-23 10:00:06,6816f79cc0a8016401c5a33be04be441,,,b58c327fb70c021041c2feb0be11a90e,,5,104,0,1,0,,,,,,,,,,Mysql DB is down,,104,,problem,admin,2019-09-23 10:00:20,global,/,f72c2af1730c0010c5e4660c4cf6a76d,8,,admin,2026-01-28 10:04:16,PRB0000901,,"N/A (Database down due to process termination, not data corruption)","N/A (No evidence of hardware failure, power outage, or external dependency issue)","Culture tolerating bypassing of standard operational controls for perceived expediency
+Insufficient staffing or capacity planning leading to excessive time pressure on engineers","Operational error due to bypassing standard procedures
+Lack of awareness regarding the severity of minor config changes
+Skill gap in validating critical MySQL parameters","Inadequate enforcement of Change Management policy (lack of mandatory peer review/approval for high-risk CIs)
+Absence of automated configuration drift detection
+Incomplete runbook or lack of documented emergency rollback procedure","Absence of 'config validate' feature enforcement prior to service restart
+Configuration file loaded with invalid parameters (primary technical failure mechanism)
+Monitoring did not detect precursor warnings (e.g., high resource usage spike prior to crash, if applicable)","flowchart LR
+  Problem((""Problem: Mysql DB is down""))
+
+  subgraph People[People]
+    People_0[""Operational error due to bypassing standard procedures""]
+    People_1[""Lack of awareness regarding the severity of minor config changes""]
+    People_2[""Skill gap in validating critical MySQL parameters""]
+  end
+
+  subgraph Process[Process]
+    Process_0[""Inadequate enforcement of Change Management policy lack of mandatory peer review/approval for high-risk CIs""]
+    Process_1[""Absence of automated configuration drift detection""]
+    Process_2[""Incomplete runbook or lack of documented emergency rollback procedure""]
+  end
+
+  subgraph Technology[Technology]
+    Technology_0[""Absence of 'config validate' feature enforcement prior to service restart""]
+    Technology_1[""Configuration file loaded with invalid parameters primary technical failure mechanism""]
+    Technology_2[""Monitoring did not detect precursor warnings e.g., high resource usage spike prior to crash, if applicable""]
+  end
+
+  subgraph Data[Data]
+    Data_0[""N/A Database down due to process termination, not data corruption""]
+  end
+
+  subgraph Environment[Environment]
+    Environment_0[""N/A No evidence of hardware failure, power outage, or external dependency issue""]
+  end
+
+  subgraph Management[Management]
+    Management_0[""Culture tolerating bypassing of standard operational controls for perceived expediency""]
+    Management_1[""Insufficient staffing or capacity planning leading to excessive time pressure on engineers""]
+  end
+
+  People --> Problem
+  Process --> Problem
+  Technology --> Problem
+  Data --> Problem
+  Environment --> Problem
+  Management --> Problem
+
+  People_0 --> People
+  People_1 --> People
+  People_2 --> People
+  Process_0 --> Process
+  Process_1 --> Process
+  Process_2 --> Process
+  Technology_0 --> Technology
+  Technology_1 --> Technology
+  Technology_2 --> Technology
+  Data_0 --> Data
+  Environment_0 --> Environment
+  Management_0 --> Management
+  Management_1 --> Management
+","=== PROBLEM SUMMARY ===
+The core MySQL database service experienced an abrupt and total outage.
+
+=== ROOT CAUSE CATEGORY (5 Whys) ===
+Process and People (Failure to adhere to Change Management and Operational Discipline)
+
+=== ROOT CAUSE CATEGORY (Ishikawa) ===
+Process Failure (Lack of Change Management Automation and Enforcement)
+
+=== RECOMMENDED REMEDIATION (5 Whys Analysis) ===
+Mandatory gating of all production database configuration changes through an automated, validated CI/CD pipeline. Implement pre-commit hooks to validate syntax and logic before deployment. Retrain operations staff on critical change management protocols.
+
+=== RECOMMENDED REMEDIATION (Ishikawa Analysis) ===
+Implement immutable infrastructure patterns for critical database configurations, ensuring all changes are applied via version-controlled automation and undergo mandatory dry-run validation before being promoted to production.
+
+",The Mysql DB service process terminated unexpectedly and failed to restart.,"The service failed to restart because a recent configuration change (e.g., buffer size or file path setting) introduced an invalid or conflicting parameter into the primary configuration file (my.cnf).",The invalid configuration was deployed and applied because the standard Change Management review and pre-deployment automated validation checks were bypassed or failed to catch the syntactic error.,"Validation checks were bypassed because the deploying engineer perceived the change as minor (a 'tweak') and executed it outside of the standard CI/CD pipeline, relying solely on immediate manual post-deployment verification which was incomplete.","The engineer felt compelled to manually expedite the change due to severe time pressure and lack of clarity on the criticality of utilizing the established, slower, but safer automated deployment path.",,proceed,cancel,3,,,,,,,,false,,

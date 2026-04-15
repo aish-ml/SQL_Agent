@@ -1,0 +1,87 @@
+active,cost_center,default_assignee,description,email,exclude_manager,include_members,manager,name,parent,roles,source,sys_created_by,sys_created_on,sys_id,sys_mod_count,sys_tags,sys_updated_by,sys_updated_on,type
+true,,,Group for all people who have the Analytics Admin role,,false,false,,Analytics Settings Managers,,,,admin,2020-03-17 11:39:14,019ad92ec7230010393d265c95c260dd,0,,admin,2020-03-17 11:39:14,
+true,,,Group for all people who have the GRC Business User role.,,false,false,,GRC Business Users,,,,admin,2020-07-31 10:00:31,053cd11a5bda50106d8012300a81c721,2,,admin,2020-08-05 15:54:25,
+true,,,,,false,false,,RCM Managers,,,,admin,2021-01-27 10:33:16,05f1a854070220103a2990a30ad300a9,3,,admin,2021-01-27 11:36:15,
+true,,,,,false,false,,MIF Admins,,,,admin,2025-03-27 15:13:12,0762d92db72422103a858bbb4e11a928,0,,admin,2025-03-27 15:13:12,
+true,,,Team Develops ITSM Applications in London,,false,false,506c0f9cd7011200f2d224837e61030f,Application Development,,,,admin,2025-10-11 16:42:02,0a52d3dcd7011200f2d224837e6103f2,1,,admin,2025-10-11 16:42:02,
+true,,,,,false,false,,Major Incident Management_ATF,,,,admin,2019-08-07 15:20:41,0a92f13e73833300c5e4660c4cf6a7f4,1,,admin,2019-08-10 07:15:30,
+true,,,,,false,false,,DemoGroup1,,,,admin,2025-11-13 05:32:34,0af474ffc3c93610fa6c10477d013160,0,,admin,2025-11-13 05:32:34,
+true,,,"Group that works on analyzing and fixing problems.
+		",,false,false,,Problem Analyzers,,,,admin,2025-10-11 05:11:33,0c4e7b573b331300ad3cc9bb34efc461,0,,admin,2025-10-11 05:11:33,
+true,,,Approval group for Business Application lifecycle management service requests for Registering a new Business Application,,false,false,,Business Application Registration Approval Group,,,,maint,2020-04-06 03:47:08,0c5e2a7ce4001410f877ce457cda6b98,3,,maint,2020-07-29 04:02:26,1cb8ab9bff500200158bffffffffff62
+true,,,,,false,false,,Nimsoft desk,,,,admin,2019-10-07 07:46:48,10e39a5673500010c2e7660c4cf6a7ef,1,,admin,2019-10-07 08:52:01,
+true,,,Incident Management Group,,false,false,,Incident Management,,,,admin,2017-05-16 11:13:49,12a586cd0bb23200ecfd818393673a30,0,,admin,2017-05-16 11:13:49,
+true,,,Demo user group for Password Reset Application.,,false,false,,US Presidents Group 2,,,,admin,2013-07-25 22:21:07,1be289a1eb32010045e1a5115206fea1,0,,admin,2013-07-25 22:21:07,
+true,,,"Responsible for Return Material Authorization approvals
+			and RMA number allocations in Inventory Management",,false,false,,RMA Approvers,,,,dariusz.maint,2025-10-11 21:01:31,1c590685c0a8018b2a473a7159ff5d9a,1,,dariusz.maint,2025-10-11 21:12:50,
+true,,,Group for all people who have the Mobile Analytics Admin role,,false,false,,Mobile Analytics Settings Managers,,,,admin,2019-09-14 20:01:22,205f1e0753333300c722ddeeff7b1235,0,,admin,2019-09-14 20:01:22,
+true,,,ATF_TestGroup_ServiceDesk,,false,false,,ATF_TestGroup_ServiceDesk,,,,admin,2018-08-30 08:35:35,2156c3a80b982300cac6c08393673a7e,0,,admin,2018-08-30 08:35:35,
+true,,,"This is the group of users that need to approve a Service
+			Catalog request that is greater than $1000
+		",,false,false,,Catalog Request Approvers > $1000,,"catalog,itil",,glide.maint,2021-02-25 20:02:58,220f8e71c61122840197e57c33464f70,6,,glide.maint,2021-03-14 01:11:42,74af88c6c611227d0066386e74dc853d
+true,,,"This is a group of users that need to approve Service
+			Catalog requests from the Sales department
+		",,false,false,,Catalog Request Approvers for Sales,,"catalog,itil",,glide.maint,2021-02-25 20:05:49,22122b37c611228400f9ff91c857581d,5,,glide.maint,2021-03-14 01:11:50,74af88c6c611227d0066386e74dc853d
+true,,,,,false,false,f298d2d2c611227b0106c6be7f154bc8,Network,,,,glide.maint,2022-12-18 02:02:08,287ebd7da9fe198100f92cc8d1d2154e,0,,glide.maint,2022-12-18 02:02:08,
+true,,,,,false,false,9ee1b13dc6112271007f9d0efdb69cd0,Database,,,,glide.maint,2022-12-18 02:02:18,287ee6fea9fe198100ada7950d0b1b73,0,,glide.maint,2022-12-18 02:02:18,
+true,,,,,false,false,,Compliance Case - Team 2,,,,maint,2022-12-15 10:10:40,29095e15bd3f1110f8772573b2429c6d,0,,maint,2022-12-15 10:10:40,
+true,,,Users with role sn_risk.manager,,false,false,,Risk Managers,,,,admin,2017-09-02 21:44:33,2e6ba5d053c103003b638e56a11c0842,1,,admin,2017-09-02 21:45:09,
+true,,,The team responsible for handling compliance cases,,false,false,,Compliance case team,,,,admin,2022-04-18 06:16:05,311c1c7fc3f2c110351061ba3c40ddb1,2,,admin,2022-04-20 07:09:12,
+true,,,Group for Tableau engineering team,,false,false,,Tableau Engineering,,,,admin,2024-02-22 09:16:13,337e8dc9a3e042101509d63f26fcdac9,2,,admin,2024-02-23 06:31:53,
+true,,,Openspace approvers.,,false,false,,Openspace,,,,admin,2018-07-18 06:07:09,36c741fa731313005754660c4cf6a70d,1,,admin,2018-07-18 06:09:25,
+true,,,,,false,false,,Taxonomy Admins,,,,admin,2021-06-16 05:54:44,37b0201107f4b0106d1d78e99cd300f4,0,,admin,2021-06-16 05:54:44,
+true,,,ATF_TestGroup_Network,,false,false,,ATF_TestGroup_Network,,,,admin,2018-08-30 08:32:20,3cc3c7680b982300cac6c08393673a03,1,,admin,2018-08-30 08:35:11,
+true,,,Add the users into this group for which MFA has to be exempted.,,false,false,,MFA Exempted User Group,,,,maint,2024-08-07 15:57:10,3ccb62b67fb30210674d91fadc8665c2,0,,maint,2024-08-07 15:57:10,
+true,,,Users who can review and approve tasks related to custom application development,,false,false,,App Engine Admins,,,,admin,2021-06-28 19:12:44,477a05d153013010b846ddeeff7b1225,0,,admin,2021-06-28 19:12:44,
+true,,,,opres.user@example.com,false,false,,Opres user group,,,,admin,2026-03-08 16:45:04,4e406b96a348121051b1ab18951e61e1,3,,admin,2026-03-09 05:43:33,
+true,,,"Group to represent the CAB Managers for Network related
+			changes",,false,false,,Network CAB Managers,,,,admin,2025-10-11 08:36:33,5418973d93a0220050bef157b67ffbe6,0,,admin,2025-10-11 08:36:33,
+true,,,Users who are able to edit applications in App Engine Studio,,false,false,,App Engine Studio User Limited,,,,admin,2022-09-29 14:23:25,553032e853165110b846ddeeff7b12aa,0,,admin,2022-09-29 14:23:25,
+true,,,,,false,false,,ATF Service Level Management  Group,,,,admin,2019-07-13 16:00:26,561cc5360f6e33004fbc309c4e767eb8,1,,admin,2019-07-13 16:01:15,
+true,,,Default group for approvers of Report Access Requests,,false,false,,Report Access Request Approvers,,,,admin,2021-03-15 18:50:37,58851c2353322010a480ddeeff7b12b0,0,,admin,2021-03-15 18:50:37,
+true,,,,,false,false,,Compliance Case - Team 1,,,,maint,2022-12-15 10:09:14,5aa892d1bd3f1110f8772573b2429cb8,0,,maint,2022-12-15 10:09:14,
+true,,,"This is the default group introduced by ServiceNow that grants members the snc_required_script_writer_permission. If the administrator has not configured scripting governance, new members will be automatically added to this group through the auto-provisioning job.",,false,false,,Conditional Script Writer,,,,admin,2025-02-26 02:04:32,5ee74940b70022108d4406dd1e11a918,0,,admin,2025-02-26 02:04:32,
+true,,,,,false,false,,IT Finance CAB,,,,glide.maint,2021-08-05 21:00:17,5f63e48fc0a8010e00eeaad81cd4dd37,0,,glide.maint,2021-08-05 21:00:17,
+true,,,,,false,false,,IT Securities,,,,glide.maint,2021-08-05 21:00:41,5f6441efc0a8010e0177fcb589156352,0,,glide.maint,2021-08-05 21:00:41,
+true,,,,,false,false,,ITSM Engineering,,,,glide.maint,2021-08-05 21:15:49,5f721d93c0a8010e015533746de18bf9,0,,glide.maint,2021-08-05 21:15:49,
+true,,,Manages databases hosted in New York,,false,false,,NY DB,287ee6fea9fe198100ada7950d0b1b73,,,glide.maint,2021-08-05 21:18:22,5f74727dc0a8010e01efe33a251993f9,0,,glide.maint,2021-08-05 21:18:22,
+true,,,,,false,false,b6b364e253131300e321ddeeff7b121b,Help Desk,,,,admin,2025-10-18 09:50:32,679434f053231300e321ddeeff7b12d8,0,,admin,2025-10-18 09:50:32,
+true,,,Demo user group for Password Reset Application,,false,false,,US Presidents Group 1,,,,admin,2013-07-25 22:20:25,69928da1eb32010045e1a5115206fee8,0,,admin,2013-07-25 22:20:25,
+true,,,"Group that works on analyzing and fixing problems.
+		",,false,false,,Problem Solving,,,,admin,2025-10-11 05:10:15,6fcd3b573b331300ad3cc9bb34efc447,0,,admin,2025-10-11 05:10:15,
+true,,,Users who are able to access App Engine Studio,,false,false,,App Engine Studio Users,,,,admin,2020-04-16 16:50:35,72910dd8779050108a370870a81061a9,1,,admin,2020-04-16 16:51:20,
+true,,,,,false,false,,Field Services,,"catalog,itil",,admin,2021-03-13 21:03:56,74ad1ff3c611227d01d25feac2af603f,3,,glide.maint,2021-03-14 01:11:34,74af88c6c611227d0066386e74dc853d
+true,,,,,false,false,,IT Risk Managers,,,,admin,2020-06-01 07:41:07,7afc373a778d10102a272f589a10619a,0,,admin,2020-06-01 07:41:07,
+true,,,Provides access to the Creator Studio development experience. Users in this group will be auto-approved to create application.,,false,false,,Creator Studio Users,,,,admin,2023-12-07 23:48:42,7f73379843833110f3c394b135b8f2f9,0,,admin,2023-12-07 23:48:42,
+true,,,"Responsible for ordering catalog items, or moving them
+			from inventory that are ""In Stock""",,false,false,,Procurement,,,,glide.maint,2021-03-18 01:50:16,8a4cb6d4c61122780043b1642efcd52b,0,,glide.maint,2021-03-18 01:50:16,74af88c6c611227d0066386e74dc853d
+true,,,"IT department responsible for all software requests
+			including installation and repair",,false,false,,Software,,,,glide.maint,2021-03-18 01:51:32,8a4dde73c6112278017a6a4baf547aa7,1,,glide.maint,2021-03-18 01:53:27,
+true,,,"IT department responsible for all hardware requests
+			including installation and repair",,false,false,,Hardware,,,,glide.maint,2021-03-18 01:54:14,8a5055c9c61122780043563ef53438e3,0,,glide.maint,2021-03-18 01:54:14,
+true,,,Users who will triage the issue traige records,,false,false,,Issue Triage Team,,,,admin,2020-06-29 13:32:45,9da999045b3d94102d33bff13381c702,0,,admin,2020-06-29 13:32:45,
+true,,,,,false,false,,Hadoop admin,,,,admin,2019-08-07 15:40:30,9f37b5fe73833300c5e4660c4cf6a744,0,,admin,2019-08-07 15:40:30,
+true,,,Provides access to the Creator Studio development experience. Users in this group need to submit requests so that applications can be created on their behalf.,,false,false,,Creator Studio Restricted Users,,,,admin,2023-12-07 23:58:22,a2e5f35c43833110f3c394b135b8f201,0,,admin,2023-12-07 23:58:22,
+true,,,Change Management Group,,false,false,,Change Management,,,,admin,2015-06-10 05:32:35,a715cd759f2002002920bde8132e7018,1,,admin,2015-06-10 05:35:12,
+true,,,,,false,false,,Project Mgmt,,,,glide.maint,2024-02-14 01:38:47,aacb62e2c0a80015007f67f752c2b12c,1,,glide.maint,2024-02-14 01:42:19,74af88c6c611227d0066386e74dc853d
+true,,,,,false,false,,Capacity Mgmt,,,,glide.maint,2024-02-14 01:40:19,aaccc971c0a8001500fe1ff4302de101,0,,glide.maint,2024-02-14 01:40:19,74af88c6c611227d0066386e74dc853d
+true,,,,,false,false,,DemoGroup,,,,admin,2025-11-13 05:32:12,b0e434ffc3c93610fa6c10477d013155,0,,admin,2025-11-13 05:32:12,
+true,,,CAB approvers,,false,false,,CAB Approval,,,,admin,2011-09-30 16:30:34,b85d44954a3623120004689b2d5dd60a,0,,admin,2011-09-30 16:30:34,1cb8ab9bff500200158bffffffffff62
+true,,,eCAB Approvers,,false,false,,eCAB Approval,,,,admin,2011-09-30 08:46:44,b97e89b94a36231201676b73322a0311,0,,admin,2011-09-30 08:46:44,1cb8ab9bff500200158bffffffffff62
+true,,,,opres.admin@example.com,false,false,,Opres admin group,,,,admin,2026-03-08 16:45:56,be7023d6a348121051b1ab18951e61b5,4,,admin,2026-03-09 05:44:17,
+true,,,Group used for Agent Assist Recommendation admin users,,false,false,,Recommendation Admin,,,,admin,2019-02-15 00:39:04,c1edeb7ab7232300e64c9489de11a9e3,0,,admin,2019-02-15 00:39:04,
+true,,,"Team Develops Iteraction Applications in London
+		",,false,false,cf1ec0b4530360100999ddeeff7b129f,ITSM App-Dev,,,,admin,2021-03-19 15:33:33,c38f00f4530360100999ddeeff7b1298,0,,admin,2021-03-19 15:33:33,
+true,,,,opres.manager@example.com,false,false,,Opres manager group,,,,admin,2026-03-08 16:42:58,ca5f9b56a348121051b1ab18951e61a0,3,,admin,2026-03-09 05:43:51,
+true,,,Group for Tableau executive stakeholders,,false,false,,Tableau Executive Stakeholders,,,,admin,2024-02-21 09:19:13,cca54c38a3a802101509d63f26fcda52,2,,admin,2024-02-23 06:32:06,
+true,,,This is a group of users who have survey_creator role.,,false,false,,Survey Creators,,,,admin,2019-02-11 19:28:08,ccd9c775872323004caf66d107cb0b20,2,,admin,2019-02-11 19:36:56,2e763549d7111100828320300e61038d
+true,,,"Review, approve and/or reject the code pushed to parent instance.",,false,false,,Team Development Code Reviewers,,,,admin,2013-12-01 23:47:36,cfcbad03d711110050f5edcb9e61038f,0,,admin,2013-12-01 23:47:36,
+true,,,,service.desk@yourcompany.com,false,false,46d44a23a9fe19810012d100cca80666,Service Desk,,,,glide.maint,2025-10-11 00:14:56,d625dccec0a8016700a222a0f7900d06,0,,glide.maint,2025-10-11 00:14:56,
+true,,,Manages databases hosted in Atlanta,,false,false,,Database Atlanta,287ee6fea9fe198100ada7950d0b1b73,,,glide.maint,2024-01-04 18:46:16,db53580b0a0a0a6501aa37c294a2ba6b,1,,glide.maint,2024-01-04 18:47:18,
+true,,,Manages databases hosted in San Diego,,false,false,,Database San Diego,287ee6fea9fe198100ada7950d0b1b73,,,glide.maint,2024-01-04 18:46:37,db53a9290a0a0a650091abebccf833c6,0,,glide.maint,2024-01-04 18:46:37,
+true,,,LDAP admins group,,false,false,,LDAP Admins,,,,admin,2013-07-26 21:12:56,dc0db135c332010016194ffe5bba8f23,1,,admin,2013-07-26 21:48:47,
+true,,,This team is responsible for handling compliance requests,,false,false,,Compliance request team,,,,admin,2023-02-08 06:51:00,ddba7443a370211004685a3716fcda67,1,,admin,2023-02-08 06:53:11,
+true,,,,,false,false,,Taxonomy Users,,,,admin,2021-06-15 10:19:28,e2b3d48d07f0b0106d1d78e99cd300ca,0,,admin,2021-06-15 10:19:28,
+true,,,,majorincident.managers@example.com,false,false,,Major Incident Management,,,,admin,2017-08-09 11:21:07,e45d9ebc3b333200fe02c9bb34efc434,1,,admin,2017-08-09 11:21:28,
+true,,,Group for Tableau end-users,,false,false,,Tableau Users,,,,admin,2024-02-21 09:16:10,e57444f4a3a802101509d63f26fcdafb,1,,admin,2024-02-23 06:32:12,
+true,,,Users in charge of approving Policy Exceptions,,false,false,,Compliance Managers,,,,admin,2017-06-06 19:53:09,ea064c8cb313320039da2cac16a8dcd4,0,,admin,2017-06-06 19:53:09,

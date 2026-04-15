@@ -1,0 +1,53 @@
+services:
+  rag-db:
+    build:
+      context: .
+      dockerfile: docker/pg17-age-vector/Dockerfile
+    container_name: rag-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-rag_store}
+    ports:
+      - "${RAG_DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-rag_store}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - rag_db_data:/var/lib/postgresql/data
+
+  app-cli:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+    container_name: rag-app-cli
+    environment:
+      PIPELINE_CONFIG: ${PIPELINE_CONFIG:-configs/sources.compose.yaml}
+      DESCRIPTIONS_PATH: ${DESCRIPTIONS_PATH:-servicenow_schema_description.json}
+      INGEST_MODE: ${INGEST_MODE:-full}
+      AUTO_INGEST: ${AUTO_INGEST:-true}
+      HF_HUB_OFFLINE: 0
+      RAG_DB_HOST: rag-db
+      RAG_DB_PORT: 5432
+      HF_HOME: /cache/hf
+      SENTENCE_TRANSFORMERS_HOME: /cache/sentence-transformers
+      TRANSFORMERS_CACHE: /cache/transformers
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    depends_on:
+      rag-db:
+        condition: service_healthy
+    volumes:
+      - hf_cache:/cache/hf
+      - sentence_transformers_cache:/cache/sentence-transformers
+      - transformers_cache:/cache/transformers
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["bash", "-lc", "/app/docker/app/entrypoint_cli.sh"]
+
+volumes:
+  rag_db_data:
+  hf_cache:
+  sentence_transformers_cache:
+  transformers_cache:

@@ -1,0 +1,8 @@
+business_unit,company,cost_center,dept_head,description,head_count,id,name,parent,parent_hp1,primary_contact,sys_created_by,sys_created_on,sys_id,sys_mod_count,sys_tags,sys_updated_by,sys_updated_on
+,,,06826bf03710200044e0bfc8bcbe5d6f,Sales and Marketing,,0054,Sales,,/+|`1!,,glide.maint,2006-01-31 20:18:24,221db0edc611228401760aec06c9d929,6,,admin,2012-02-18 07:01:40
+,,,5137153cc611227c000bbd1bd8cd2005,Software Research and Development,,0024,Development,,/`+5*7,,glide.maint,2008-03-20 20:20:06,221f3db5c6112284009f4becd3039cc9,5,,admin,2012-02-18 07:01:22
+,,,5137153cc611227c000bbd1bd8cd2007,Information Technology,,0076,IT,,/&K^-~,,glide.maint,2006-01-31 20:20:21,221f79b7c6112284005d646b76ab978c,5,,admin,2012-02-18 07:01:28
+,,,8d5938070a0a0a6b00f8a5e8d3375606,Customer Support,,0023,Customer Support,,/A#RIJ,,admin,2012-02-18 02:50:13,5d7f17f03710200044e0bfc8bcbe5d43,1,,admin,2012-02-18 02:50:31
+,,,f6826bf03710200044e0bfc8bcbe5df4,Human Resources,,0009,HR,,/XIU):,,dariusz.szybowski,2011-01-17 11:18:20,93b25282c0a8000b0b55c8ab34e2f1e6,3,,admin,2012-02-18 06:55:42
+,,,0d5b61dfc0a8026601c8e80d8bb57f6e,Product Marketing,,0087,Product Management,,/-BL.(,,admin,2012-02-18 02:49:28,9a7ed3f03710200044e0bfc8bcbe5db7,2,,admin,2012-02-18 02:50:45
+,,,46c5bf6ca9fe1981010713e3ac7d3384,Finance,,0010,Finance,,/8E:HF,,admin,2012-02-18 03:01:08,a581ab703710200044e0bfc8bcbe5de8,1,,admin,2012-02-18 03:01:13

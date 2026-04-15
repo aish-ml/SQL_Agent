@@ -1,0 +1,23 @@
+rag_store_url: postgresql+psycopg://postgres:postgres@localhost:5432/rag_store
+graph_name: rag_graph
+vector_table: rag_chunks
+embedding_model: BAAI/bge-m3
+embedding_dim: 1024
+top_k: 12
+sql_model: gpt-4.1-mini
+sql_temperature: 0.0
+sql_max_tokens: 700
+sql_default_limit: 200
+sql_max_context_tables: 8
+sql_max_evidence: 20
+sql_single_source_only: true
+openai_api_key_env: OPENAI_API_KEY
+openai_base_url: https://api.openai.com/v1/responses
+
+sources:
+  - name: analytics
+    sqlalchemy_url: postgresql+psycopg://postgres:postgres@localhost:5432/analytics
+    include_schemas: [public]
+  - name: crm
+    sqlalchemy_url: postgresql+psycopg://postgres:postgres@localhost:5432/crm
+    include_schemas: [public]

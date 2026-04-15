@@ -1,0 +1,646 @@
+active,activity_due,additional_assignee_list,approval,approval_history,approval_set,assigned_to,assignment_group,backout_plan,business_duration,business_service,cab_date_time,cab_delegate,cab_recommendation,cab_required,calendar_duration,category,change_plan,chg_model,close_code,close_notes,closed_at,closed_by,cmdb_ci,comments,comments_and_work_notes,company,conflict_last_run,conflict_status,contact_type,contract,copied_from,correlation_display,correlation_id,delivery_plan,delivery_task,description,due_date,end_date,escalation,expected_start,follow_up,group_list,impact,implementation_plan,justification,knowledge,location,made_sla,number,on_hold,on_hold_reason,on_hold_task,opened_at,opened_by,order,outside_maintenance_schedule,parent,phase,phase_state,priority,production_system,reason,reassignment_count,requested_by,requested_by_date,review_comments,review_date,review_status,risk,risk_impact_analysis,route_reason,scope,service_offering,short_description,sla_due,start_date,state,std_change_producer_version,sys_class_name,sys_created_by,sys_created_on,sys_domain,sys_domain_path,sys_id,sys_mod_count,sys_tags,sys_updated_by,sys_updated_on,task_effective_number,test_plan,time_worked,type,unauthorized,universal_request,upon_approval,upon_reject,urgency,user_input,watch_list,work_end,work_notes,work_notes_list,work_start
+false,,,approved,,,,287ebd7da9fe198100f92cc8d1d2154e,"Due to the limited number of commands in the implementation plan it is not possible to backout the change.
+
+If required you are authorized to reboot the router if BGP fails to work",,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,successful,Completed without issues,2015-07-06 18:56:23,6816f79cc0a8016401c5a33be04be441,,,,,,Not Run,phone,,,,,,,"Resend the complete BGP table to neighboring routers
+
+--Both neighbors need to support soft reset route refresh capability.
+--Stores complete BGP table of you neighbor in router memory.
+--Not a good idea on a peering router with full feed, due to the memory requirements.
+",,,0,,,,3,"-- Place router into maintenance mode in the monitoring platform
+-- Logon to router through SSH
+-- Run the following command
+
+router(config-router)#router bgp 12345
+router(config-router)#neighbor {neighbor ip} soft-reconfig [inbound]
+router#clear ip bgp {neighbor ip} soft in
+
+-- Confirm the sessions have been cleared
+-- Place router back into operational mode in the monitoring platform",,false,,true,CHG0000024,false,,,2015-06-09 18:55:46,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,2,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Clear BGP sessions on a Cisco router,,,3,16c2273c47010200e90d87e8dee49006,change_request,admin,2015-07-06 18:55:46,global,/,1766f1de47410200e90d87e8dee490f6,10,,admin,2015-07-06 18:59:27,CHG0000024,--Confirm that there are no monitoring alerts for the router,,standard,false,,proceed,cancel,3,,,2015-07-06 18:56:10,,,2015-07-06 18:56:04
+false,,,approved,,,681b365ec0a80164000fb0b05854a0cd,8a4dde73c6112278017a6a4baf547aa7,,,,,,,false,,Software,,007c4001c343101035ae3f52c1d3aeb2,successful,Roll back Windows SP2 patch completed,2025-10-06 09:46:15,6816f79cc0a8016401c5a33be04be441,,,,,,,phone,,,,,,,"Please roll-back SP2 patch for all XP Users.
+        ",,2025-10-05 06:00:00,0,,,,3,,,false,,false,CHG0000003,false,,,2025-01-27 23:47:34,6816f79cc0a8016401c5a33be04be441,,false,46eaa7c9a9fe198100bbe282da0d4b7d,requested,open,1,false,,,,2025-01-19 00:00:00,,,,2,,,3,,Roll back Windows SP2 patch,,2025-10-05 01:00:00,3,,change_request,admin,2025-01-27 23:47:34,global,/,46e9b4afa9fe198101026e122b85f442,6,,admin,2035-02-03 12:30:56,CHG0000003,,,normal,false,,,,3,,,2025-10-05 06:00:00,,,2025-10-05 01:00:00
+false,,,approved,,,,287ebd7da9fe198100f92cc8d1d2154e,"-- Physically remove switch and all associated cabling
+-- Remove switch from management, monitoring and ServiceNow CMDB",,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,successful,Implemented,2015-07-06 19:12:52,6816f79cc0a8016401c5a33be04be441,,,,,,Not Run,phone,,,,,,,This standard change template describes adding a new network switch to a datacenter cabinet,,,0,,,,3,"-- Physically rack switch in top of cabinet
+-- Ensure that redundant power supply is connected to the backup power circuit in the cabinet
+-- Ensure that first GBIC fibre connector (Gi0/1) connects to primary distribution switch
+-- Ensure that second GBIC fibre connector (Gi1/1) connects to secondary distribution switch
+-- Connect console port to cabinet management console
+-- Add switch to network management console
+-- Add switch to network monitoring console
+-- Add switch to ServiceNow CMDB
+",,false,,true,CHG0000027,false,,,2015-07-06 19:12:13,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,2,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Add network switch to cabinet,,,3,a08e02ec47410200e90d87e8dee4905a,change_request,admin,2015-07-06 19:12:13,global,/,543a39de47410200e90d87e8dee4908a,8,,admin,2015-07-06 19:12:52,CHG0000027,"-- Run connectivity tests by connecting laptop to copper interface
+-- Ensure that switch is showing as healthy in network monitoring console",,standard,false,,proceed,cancel,3,,,2015-07-06 19:12:40,,,2015-07-06 19:12:32
+false,,,approved,,,,287ebd7da9fe198100f92cc8d1d2154e,Check the previous version of the switchport config in the configuration management database and revert,,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,successful,Closed successfully,2015-07-06 14:22:05,6816f79cc0a8016401c5a33be04be441,,,,,,Not Run,phone,,,,,,,Change the port of a Cisco switch to a new VLAN. This would commonly occur when moving a server from one IP network to another.,,,0,,,,3,"--Logon to the switch using SSH
+--Type the following commands
+
+switch# configure terminal
+switch(config)# interface {type slot/port | port-channel number}
+switch(config-if)# switchport access vlan vlan-id
+
+For example
+
+switch# configure terminal
+switch(config)# interface Gi1/1
+switch(config-if)# switchport access vlan 101
+
+--Save the switch config file",,false,,true,CHG0000022,false,,,2015-07-06 14:20:38,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,2,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Change VLAN on a Cisco switchport,,,3,f1c8d15147810200e90d87e8dee490f9,change_request,admin,2015-07-06 14:20:38,global,/,5d77b8da47410200e90d87e8dee49040,8,,admin,2015-07-06 14:22:05,CHG0000022,"Run the ""show vlan 101"" command to view the new configuration (changing 101 for the correct VLAN number)",,standard,false,,proceed,cancel,3,,,2015-07-06 14:21:53,,,2015-07-06 14:21:50
+false,,,approved,,,,d625dccec0a8016700a222a0f7900d06,Due to the nature of this procedure any means to back out of this after the process has begun should not be implemented. Any type of recovery from backup or any other tool could cause corruption to the Active Directory database and could cause more harm than good. Once the implementation plan has been started it will need to be carried out completely.,,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,successful,Completed successfully,2015-07-06 18:18:53,6816f79cc0a8016401c5a33be04be441,,,,,,Not Run,phone,,,,,,,"Decommission a server from use including removal from backup, systems management and monitoring systems and disposal of hardware",,,0,,,,3,"--Inform local IT of the necessary steps to change DHCP and static IP clients to use a different DC/DNS servers for name resolution
+--Use Network Monitor to check if any DNS queries are being received by the DC before demoting, reconfigure any requestors DNS before continuing
+--Notify the Operations Teams about the demotion via email
+--Place the DC in outage mode in monitoring tools
+--Run the AD DC Demotion Preparation tool in management tools
+--Logon to the DC to be removed from Active Directory--Run DCPROMO to uninstall AD and reboot
+--Uninstall DNS
+--Remove the server from the domain by joining it to a workgroup and reboot
+--Logon to a regional hub DC in the same domain as the DC that was removed
+--Delete the computer object
+--Delete any leftover DNS records
+--Locate the DNS zone for the domain and then right-click it and select properties
+--Click the name servers tab
+--Locate and delete the entry for the removed DNS server (if present)
+--Delete the server object in AD Sites and Services
+--Logon to a forest root DC
+--launch the DNS console on the forest root DC
+--locate and delete all DNS records that point to the removed DC in the _msdcs zone and in any child zones of it 
+--Also verify that no record exists in the delegated zone for the child domain zone
+--Create requests to remove device from anti-virus, endpoint management, monitoring and ServiceNow CMDB",,false,,true,CHG0000023,false,,,2015-07-06 18:17:21,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,2,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Decommission server,,,3,deb8544047810200e90d87e8dee490af,change_request,admin,2015-07-06 18:17:22,global,/,70ad699e47410200e90d87e8dee4907d,8,,admin,2015-07-06 18:18:53,CHG0000023,"--No client issues result from the removal of this DC
+--All references to this DC have been removed from Active Directory
+--All references to this DC have been removed from DNS
+--All references to this DC have been removed from anti-virus, endpoint management, monitoring and ServiceNow CMDB",,standard,false,,proceed,cancel,3,,,2015-07-06 18:18:34,,,2015-07-06 18:17:41
+false,,,approved,,,,287ebd7da9fe198100f92cc8d1d2154e,"Due to the limited number of commands in the implementation plan it is not possible to backout the change.
+
+If required you are authorized to reboot the router if BGP fails to work",,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,successful,Worked,2015-07-06 19:00:51,6816f79cc0a8016401c5a33be04be441,,,,,,Not Run,phone,,,,,,,"Resend the complete BGP table to neighboring routers
+
+--Both neighbors need to support soft reset route refresh capability.
+--Stores complete BGP table of you neighbor in router memory.
+--Not a good idea on a peering router with full feed, due to the memory requirements.
+",,,0,,,,3,"-- Place router into maintenance mode in the monitoring platform
+-- Logon to router through SSH
+-- Run the following command
+
+router(config-router)#router bgp 12345
+router(config-router)#neighbor {neighbor ip} soft-reconfig [inbound]
+router#clear ip bgp {neighbor ip} soft in
+
+-- Confirm the sessions have been cleared
+-- Place router back into operational mode in the monitoring platform",,false,,true,CHG0000026,false,,,2015-07-06 19:00:26,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,2,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Clear BGP sessions on a Cisco router,,,3,16c2273c47010200e90d87e8dee49006,change_request,admin,2015-07-06 19:00:26,global,/,7b77f5de47410200e90d87e8dee490b8,8,,admin,2015-07-06 19:00:51,CHG0000026,--Confirm that there are no monitoring alerts for the router,,standard,false,,proceed,cancel,3,,,2015-07-06 19:00:42,,,2015-07-06 19:00:37
+false,,,approved,,,,d625dccec0a8016700a222a0f7900d06,There is no backout plan for this change template,,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,successful,Server rebooted,2015-07-06 19:30:01,6816f79cc0a8016401c5a33be04be441,,,,,,Not Run,phone,,,,,,,"Reboot a Windows Server (after patching or to clear a fault) making sure that it is removed from monitoring alerts, that network attached storage is unmounted and that it restarts cleanly",,,0,,,,3,"--In the server monitoring console set the server to ""Maintenance mode"" to prevent alerts being sent
+--If the server has network attached storage (NFS or iSCSI) stop any file server applications and unmount the storage
+--Reboot the server4. Check the Windows system log for any error messages
+--In the server monitoring console set the server back to ""Operational"" mode",,false,,true,CHG0000028,false,,,2015-07-06 19:29:28,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,2,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Reboot Windows Server,,,3,923504cc47410200e90d87e8dee490e2,change_request,admin,2015-07-06 19:29:28,global,/,892eb11247810200e90d87e8dee4908f,8,,admin,2015-07-06 19:30:01,CHG0000028,Ensure that the monitoring console is all green for this server before closing change request,,standard,false,,proceed,cancel,3,,,2015-07-06 19:29:48,,,2015-07-06 19:29:44
+false,,,not requested,,,681b365ec0a80164000fb0b05854a0cd,8a5055c9c61122780043563ef53438e3,,,,,,,false,,Telecom,,007c4001c343101035ae3f52c1d3aeb2,,,2025-10-06 09:46:18,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,,,,,"Sales has their own private dialing prefix now so they'll always have an open outside line even if the PBX is full.
+        ",,2025-09-29 19:30:00,1,,,,3,,,false,,false,CHG0000002,false,,,2023-08-16 22:40:25,5136503cc611227c0183e96598c4f706,,false,,-1,,4,false,,,,2023-09-05 00:00:00,,,,2,,,-1,,"Switch Sales over to the new 555 prefix
+        ",,2025-09-29 19:00:00,4,,change_request,pat,2023-08-16 22:40:25,global,/,9d41c061c611228700edc88b231ec47c,7,,admin,2025-10-06 09:46:18,CHG0000002,,,normal,false,,,,3,,,,,,
+false,,,approved,,,f298d2d2c611227b0106c6be7f154bc8,287ebd7da9fe198100f92cc8d1d2154e,Check the previous version of the switchport config in the configuration management database and revert,,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,successful,Change completed successfully,2015-07-03 14:18:32,6816f79cc0a8016401c5a33be04be441,,,,,,Not Run,phone,,,,,,,Change the port of a Cisco switch to a new VLAN. This would commonly occur when moving a server from one IP network to another.,,,0,,,,3,"--Logon to the switch using SSH
+--Type the following commands
+
+switch# configure terminal
+switch(config)# interface {type slot/port | port-channel number}
+switch(config-if)# switchport access vlan vlan-id
+
+For example
+
+switch# configure terminal
+switch(config)# interface Gi1/1
+switch(config-if)# switchport access vlan 101
+
+--Save the switch config file",,false,,true,CHG0000021,false,,,2015-07-03 14:17:49,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,1,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Change VLAN on a Cisco switchport,,,3,f1c8d15147810200e90d87e8dee490f9,change_request,admin,2015-07-03 14:17:50,global,/,aa0ad55147810200e90d87e8dee490e1,5,,admin,2015-07-03 14:18:43,CHG0000021,"Run the ""show vlan 101"" command to view the new configuration (changing 101 for the correct VLAN number)",,standard,false,,proceed,cancel,3,,,2015-07-03 14:18:18,,,2015-07-03 14:18:11
+false,,,approved,,,,287ebd7da9fe198100f92cc8d1d2154e,Check the previous version of the switchport config in the configuration management database and revert,,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,unsuccessful,The switch crashed whilst applying this change.,2015-07-03 14:40:14,6816f79cc0a8016401c5a33be04be441,,,,,,Not Run,phone,,,,,,,Change the port of a Cisco switch to a new VLAN. This would commonly occur when moving a server from one IP network to another.,,,0,,,,3,"--Logon to the switch using SSH
+--Type the following commands
+
+switch# configure terminal
+switch(config)# interface {type slot/port | port-channel number}
+switch(config-if)# switchport access vlan vlan-id
+
+For example
+
+switch# configure terminal
+switch(config)# interface Gi1/1
+switch(config-if)# switchport access vlan 101
+
+--Save the switch config file",,false,,true,CHG0000020,false,,,2015-07-03 14:12:47,9ee1b13dc6112271007f9d0efdb69cd0,,false,,requested,open,4,false,,1,9ee1b13dc6112271007f9d0efdb69cd0,,,,,3,,,3,,Change VLAN on a Cisco switchport,,,3,f1c8d15147810200e90d87e8dee490f9,change_request,don.goodliffe,2015-07-03 14:12:47,global,/,b0e8555147810200e90d87e8dee4902c,4,,admin,2015-07-03 14:40:14,CHG0000020,"Run the ""show vlan 101"" command to view the new configuration (changing 101 for the correct VLAN number)",,standard,false,,proceed,cancel,3,,,2015-07-03 14:39:53,,,2015-07-03 14:39:48
+false,,,approved,,,,287ebd7da9fe198100f92cc8d1d2154e,"Due to the limited number of commands in the implementation plan it is not possible to backout the change.
+
+If required you are authorized to reboot the router if BGP fails to work",,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,successful,No issues,2015-07-06 18:58:27,6816f79cc0a8016401c5a33be04be441,,,,,,Not Run,phone,,,,,,,"Resend the complete BGP table to neighboring routers
+
+--Both neighbors need to support soft reset route refresh capability.
+--Stores complete BGP table of you neighbor in router memory.
+--Not a good idea on a peering router with full feed, due to the memory requirements.
+",,,0,,,,3,"-- Place router into maintenance mode in the monitoring platform
+-- Logon to router through SSH
+-- Run the following command
+
+router(config-router)#router bgp 12345
+router(config-router)#neighbor {neighbor ip} soft-reconfig [inbound]
+router#clear ip bgp {neighbor ip} soft in
+
+-- Confirm the sessions have been cleared
+-- Place router back into operational mode in the monitoring platform",,false,,true,CHG0000025,false,,,2015-07-06 18:58:03,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,2,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Clear BGP sessions on a Cisco router,,,3,16c2273c47010200e90d87e8dee49006,change_request,admin,2015-07-06 18:58:03,global,/,b4f675de47410200e90d87e8dee490cc,8,,admin,2015-07-06 18:58:27,CHG0000025,--Confirm that there are no monitoring alerts for the router,,standard,false,,proceed,cancel,3,,,2015-07-06 18:58:16,,,2015-07-06 18:58:12
+true,,,approved,,,,5f721d93c0a8010e015533746de18bf9,,,,,,,false,,Server Reboot,,62d10fa1c303101035ae3f52c1d3aec1,,,,,b0ccabf1c0a80009001f14fd151d8df0,,,,,Not Run,,,,,,,,,,,0,,,,3,,,false,,true,CHG0040003,false,,,2016-08-10 16:10:41,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,broken,0,6816f79cc0a8016401c5a33be04be441,2016-08-10 16:10:33,,,,3,,,3,,Please reboot ApplicationServerHelpdesk,,,-5,,change_request,admin,2016-08-10 16:10:41,global,/,0126961347c12200e0ef563dbb9a717e,0,,admin,2016-08-10 16:10:41,CHG0040003,,,emergency,false,,proceed,cancel,3,,,,,,
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"revert to default gateway 192.168.1.100
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53979c53c0a801640116ad2044643fb2,,,,2025-10-11 08:46:46,Conflict,,,,,,,,,,2025-12-07 15:00:00,0,,,,3,"login to unix 201 as root
+append ipaddress 192.168.1.254
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,false,,true,CHG0000076,false,,,2025-10-08 08:21:35,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Change default router on unix201,,2025-12-07 14:30:00,-3,,change_request,admin,2025-10-08 08:21:35,global,/,02cd7552db252200a6a2b31be0b8f5e0,24,,admin,2025-10-11 08:46:46,CHG0000076,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53958ff0c0a801640171ec76aa0c8f86,,,,2025-10-11 08:48:24,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-12-21 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000081,false,,,2025-10-08 08:21:36,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-12-21 02:30:00,-3,,change_request,admin,2025-10-08 08:21:36,global,/,06cdb552db252200a6a2b31be0b8f53e,25,,admin,2025-10-11 08:48:24,CHG0000081,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ebd7da9fe198100f92cc8d1d2154e,"Power down switch
+Reprovision existing Cisco 2900 switch
+Validate connectivity from all private networks",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,161441257f701200bee45f19befa91c2,,,,2025-10-11 08:02:55,Conflict,,,,,,,,The existing Cisco 2900 is being decommissioned and replaced with a Cisco 4500 that supports additional services and is still supported by Cisco.,,2025-10-26 16:30:00,0,,,,2,"Move new Cisco 4500 from test network to production network
+Provision production configuration to switch
+Test connectivity from all existing private networks
+Remove existing Cisco 2900 from network",,false,,true,CHG0000039,false,,,2025-10-08 08:21:31,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Deploy new Cisco Catalyst 4500,,2025-10-26 14:30:00,-3,,change_request,admin,2025-10-08 08:21:31,global,/,0dcdb152db252200a6a2b31be0b8f54f,16,,admin,2025-10-11 08:02:55,CHG0000039,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:23
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a290cc60a0a0bb400000bdb386af1cf,,,,2025-10-11 08:03:14,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-10-26 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000043,false,,,2025-10-08 08:21:32,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-10-26 02:30:00,-3,,change_request,admin,2025-10-08 08:21:32,global,/,0dcdb152db252200a6a2b31be0b8f58f,18,,admin,2025-10-11 08:03:14,CHG0000043,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:23
+true,,,not requested,,,,,,,,,,,false,,Other,,007c4001c343101035ae3f52c1d3aeb2,,,,,2216daf0d7820200c1ed0fbc5e6103ca,,,,,Not Run,phone,,,,,,,,,,0,,,,3,,,false,,true,CHG0000036,false,,,2015-08-17 20:39:53,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Perform maintenance on database server - bond_trading_uk,,,-5,,change_request,admin,2015-08-17 20:40:08,global,/,0e01e67737310200f212cc028e41f1a8,1,,admin,2015-08-17 20:42:10,CHG0000036,,,normal,false,,proceed,cancel,3,,,2015-08-03 22:24:52,,,2015-08-03 22:22:52
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,,,,,,Not Run,,,,,,,,01:00.0 RAID bus controller: Adaptec AAC-RAID has failed on PSORA1 and needs to be replaced immediately.,,2025-12-21 14:30:00,0,,,,2,"Fail PSORA1 to DR system
+Shutdown System
+Remove failed RAID card
+Install new RAID card
+Boot system
+Configure RAID card
+Bring system online
+Validate access to disk structures
+Failback from DR to PSORA1",,false,,true,CHG0000077,false,,,2025-10-08 08:21:35,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,A failed RAID controller card needs to be replaced on PSORA1,,2025-12-21 10:30:00,-3,,change_request,admin,2025-10-08 08:21:35,global,/,0ecd7552db252200a6a2b31be0b8f5e6,12,,admin,2026-03-02 10:39:38,CHG0000077,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,0c43d5e2c61122750182c132a8b9e2d9,,,,2025-10-11 08:48:19,Conflict,,,,,,,,The default support group for all Oracle CI's is being transitioned to the Database group,,2025-12-21 03:40:00,0,,,,3,"Use Mass Update CI plugin to propose changes to relevant CMDB records
+Click ""Apply Proposed Change"" UI action from change request form","Database group taking over all 
+Oracle database support activities",false,,true,CHG0000080,false,,,2025-10-08 08:21:36,6816f79cc0a8016401c5a33be04be441,,false,,,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update default support group on all Oracle CI's to Database group,,2025-12-21 03:30:00,-3,,change_request,admin,2025-10-08 08:21:36,global,/,0ecdb552db252200a6a2b31be0b8f537,25,,admin,2025-10-11 08:48:19,CHG0000080,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"re-image OWA-SD-01
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,27e3a47cc0a8000b001d28ab291fa65b,,,,2025-10-11 08:48:07,Conflict,,,,,,,,,,2025-12-21 18:29:59,0,,,,2,"Fail OWA-SD-01 to DR system
+Image OWA-SD-01
+Upgrade system to MS Server 2016
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,false,,true,CHG0000085,false,,,2025-10-08 08:21:36,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Upgrade OWA-SD-01 to MS Windows Server 2016,,2025-12-21 14:30:00,-3,,change_request,admin,2025-10-08 08:21:36,global,/,12cdb552db252200a6a2b31be0b8f58a,24,,admin,2025-10-11 08:48:07,CHG0000085,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,not requested,,,,,,,,,,,false,,Other,,007c4001c343101035ae3f52c1d3aeb2,,,,,2216daf0d7820200c1ed0fbc5e6103ca,,,,,Not Run,phone,,,,,,,,,,0,,,,3,,,false,,true,CHG0000034,false,,,2015-08-11 22:26:51,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Scheduled maintenance on database server - bond_trading_uk,,,-5,,change_request,admin,2015-08-11 22:27:19,global,/,12ffff7137310200f212cc028e41f175,0,,admin,2015-08-11 22:27:19,CHG0000034,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,rollback to existing db_block_buffer setting,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a72d947c0a8ce0100a7a64397fdcd53,,,,2025-10-11 08:48:11,Conflict,,,,,,,,The database size has increased and the cache hit rate is at the low end of an acceptable rate. The Database team needss to increase the amount of memory allocated to the Oracle SGA to increase the cache hit rate.,,2025-12-21 13:00:00,0,,,,2,"vi initSAPORA01.ora
+yank and put existing db_block_buffers line
+Comment out existing db_block_buffers setting
+Set new db_block_buffers line to 7500
+Restart SAPORA01 database instance",,false,,true,CHG0000084,false,,,2025-10-08 08:21:36,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Increase db_block_buffers from 5000 to 7500,,2025-12-21 12:30:00,-3,,change_request,admin,2025-10-08 08:21:36,global,/,1acdb552db252200a6a2b31be0b8f583,25,,admin,2025-10-11 08:48:11,CHG0000084,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,approved,,,,b85d44954a3623120004689b2d5dd60a,"-- Physically remove switch and all associated cabling
+            -- Remove switch from management, monitoring and ServiceNow CMDB",,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,,,,,,,,,,Not Run,,,,,,,,"This standard change template describes adding a new network switch to a datacenter
+            cabinet",,,0,,,,3,"-- Physically rack switch in top of cabinet
+            -- Ensure that redundant power supply is connected to the backup power circuit in the
+            cabinet
+            -- Ensure that first GBIC fibre connector (Gi0/1) connects to primary distribution switch
+            -- Ensure that second GBIC fibre connector (Gi1/1) connects to secondary distribution switch
+            -- Connect console port to cabinet management console
+            -- Add switch to network management console
+            -- Add switch to network monitoring console
+            -- Add switch to ServiceNow CMDB
+        ",,false,,true,CHG0040005,false,,,2016-08-10 16:16:31,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,1,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Add network switch to cabinet,,,-2,"
+            a08e02ec47410200e90",change_request,admin,2016-08-10 16:16:31,global,/,1c87925347c12200e0ef563dbb9a7177,1,,admin,2016-08-10 16:16:52,CHG0040005,"-- Run connectivity tests by connecting laptop to copper interface
+            -- Ensure that switch is showing as healthy in network monitoring console",,standard,false,,proceed,cancel,3,,,,,,
+true,,,not requested,,,,,,,,,,,false,,Other,,007c4001c343101035ae3f52c1d3aeb2,,,,,27d3f35cc0a8000b001df42d019a418f,,,,,Not Run,phone,,,,,,,,,,0,,,,3,,,false,,true,CHG0000030,false,,,2015-08-06 19:03:20,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,New version of Blackberry service,,,-5,,change_request,admin,2015-08-06 19:03:36,global,/,2071a5d037310200f212cc028e41f107,1,,admin,2015-08-11 23:21:25,CHG0000030,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,not requested,,,,,,,,,,,false,,Other,,62d10fa1c303101035ae3f52c1d3aec1,,,,,1069b472c61122750103c520ed8d9dd6,,,,,Not Run,,,,,,,,Please upgrade the Tomcat server version to 3.x to 4.0,,,0,,,,3,,,false,,true,CHG0002001,false,,,2018-08-30 08:02:31,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,3988a3ca732023002728660c4cf6a757,,,,,3,,,3,,Upgrade Tomcat server to 4.0,,,-5,,change_request,admin,2018-08-30 08:02:53,global,/,20de36ec73d423002728660c4cf6a7d6,2,,admin,2018-12-14 03:25:45,CHG0002001,,,emergency,false,,proceed,cancel,3,,,,,,
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ebd7da9fe198100f92cc8d1d2154e,"Power down switch
+Reprovision existing Cisco 2900 switch
+Validate connectivity from all private networks",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,161441257f701200bee45f19befa91c2,,,,2025-10-11 08:45:35,Conflict,,,,,,,,The existing Cisco 2900 is being decommissioned and replaced with a Cisco 4500 that supports additional services and is still supported by Cisco.,,2025-11-23 16:30:00,0,,,,2,"Move new Cisco 4500 from test network to production network
+Provision production configuration to switch
+Test connectivity from all existing private networks
+Remove existing Cisco 2900 from network",,false,,true,CHG0000059,false,,,2025-10-08 08:21:34,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Deploy new Cisco Catalyst 4500,,2025-11-23 14:30:00,-3,,change_request,admin,2025-10-08 08:21:34,global,/,21cd3552db252200a6a2b31be0b8f522,24,,admin,2025-10-11 08:45:35,CHG0000059,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,rollback to existing db_block_buffer setting,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a72d947c0a8ce0100a7a64397fdcd53,,,,2025-10-11 08:43:21,Conflict,,,,,,,,The database size has increased and the cache hit rate is at the low end of an acceptable rate. The Database team needss to increase the amount of memory allocated to the Oracle SGA to increase the cache hit rate.,,2025-11-09 13:00:00,0,,,,2,"vi initSAPORA01.ora
+yank and put existing db_block_buffers line
+Comment out existing db_block_buffers setting
+Set new db_block_buffers line to 7500
+Restart SAPORA01 database instance",,false,,true,CHG0000054,false,,,2025-10-08 08:21:33,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Increase db_block_buffers from 5000 to 7500,,2025-11-09 12:30:00,-3,,change_request,admin,2025-10-08 08:21:33,global,/,21cdf152db252200a6a2b31be0b8f592,22,,admin,2025-10-11 08:43:21,CHG0000054,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"re-image OWA-SD-01
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,27e3a47cc0a8000b001d28ab291fa65b,,,,2025-10-11 08:43:14,Conflict,,,,,,,,,,2025-11-09 18:29:59,0,,,,2,"Fail OWA-SD-01 to DR system
+Image OWA-SD-01
+Upgrade system to MS Server 2016
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,false,,true,CHG0000055,false,,,2025-10-08 08:21:33,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Upgrade OWA-SD-01 to MS Windows Server 2016,,2025-11-09 14:30:00,-3,,change_request,admin,2025-10-08 08:21:33,global,/,25cdf152db252200a6a2b31be0b8f5ca,21,,admin,2025-10-11 08:43:14,CHG0000055,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,0c43d5e2c61122750182c132a8b9e2d9,,,,2025-10-11 08:45:21,Conflict,,,,,,,,The default support group for all Oracle CI's is being transitioned to the Database group,,2025-11-23 03:40:00,0,,,,3,"Use Mass Update CI plugin to propose changes to relevant CMDB records
+Click ""Apply Proposed Change"" UI action from change request form","Database group taking over all 
+Oracle database support activities",false,,true,CHG0000060,false,,,2025-10-08 08:21:34,6816f79cc0a8016401c5a33be04be441,,false,,,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update default support group on all Oracle CI's to Database group,,2025-11-23 03:30:00,-3,,change_request,admin,2025-10-08 08:21:34,global,/,29cd3552db252200a6a2b31be0b8f528,25,,admin,2025-10-11 08:45:21,CHG0000060,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a290cc60a0a0bb400000bdb386af1cf,,,,2025-10-11 08:43:40,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-11-09 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000053,false,,,2025-10-08 08:21:33,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-11-09 02:30:00,-3,,change_request,admin,2025-10-08 08:21:33,global,/,29cdf152db252200a6a2b31be0b8f58b,23,,admin,2025-10-11 08:43:40,CHG0000053,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"revert to default gateway 192.168.1.100
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53979c53c0a801640116ad2044643fb2,,,,2025-10-11 08:43:10,Conflict,,,,,,,,,,2025-11-09 15:00:00,0,,,,3,"login to unix 201 as root
+append ipaddress 192.168.1.254
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,false,,true,CHG0000056,false,,,2025-10-08 08:21:33,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Change default router on unix201,,2025-11-09 14:30:00,-3,,change_request,admin,2025-10-08 08:21:33,global,/,2dcdf152db252200a6a2b31be0b8f5d0,32,,admin,2025-10-11 08:43:10,CHG0000056,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,approved,,,,,"-- Physically remove switch and all associated cabling
+            -- Remove switch from management, monitoring and ServiceNow CMDB",,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,,,,,,,,,,Not Run,,,,,,,,"This standard change template describes adding a new network switch to a datacenter
+            cabinet",,,0,,,,3,"-- Physically rack switch in top of cabinet
+            -- Ensure that redundant power supply is connected to the backup power circuit in the
+            cabinet
+            -- Ensure that first GBIC fibre connector (Gi0/1) connects to primary distribution switch
+            -- Ensure that second GBIC fibre connector (Gi1/1) connects to secondary distribution switch
+            -- Connect console port to cabinet management console
+            -- Add switch to network management console
+            -- Add switch to network monitoring console
+            -- Add switch to ServiceNow CMDB
+        ",,false,,true,CHG0040001,false,,,2016-08-10 16:09:29,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Add network switch to cabinet,,,-5,"
+            a08e02ec47410200e90",change_request,admin,2016-08-10 16:09:29,global,/,2de5121347c12200e0ef563dbb9a71eb,0,,admin,2016-08-10 16:09:29,CHG0040001,"-- Run connectivity tests by connecting laptop to copper interface
+            -- Ensure that switch is showing as healthy in network monitoring console",,standard,false,,proceed,cancel,3,,,,,,
+true,,,not requested,,,,,,,,,,,false,,Other,,007c4001c343101035ae3f52c1d3aeb2,,,,,27d3f35cc0a8000b001df42d019a418f,,,,,Not Run,phone,,,,,,,,,,0,,,,3,,,false,,true,CHG0000031,false,,,2015-08-06 19:04:43,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update ownership of Blackberry service,,,-5,,change_request,admin,2015-08-06 19:04:51,global,/,30c1e5d037310200f212cc028e41f158,1,,admin,2015-08-11 23:21:20,CHG0000031,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53958ff0c0a801640171ec76aa0c8f86,,,,2025-10-11 08:47:08,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-12-07 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000071,false,,,2025-10-08 08:21:35,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-12-07 02:30:00,-3,,change_request,admin,2025-10-08 08:21:35,global,/,31cd7552db252200a6a2b31be0b8f55c,24,,admin,2025-10-11 08:47:08,CHG0000071,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"re-image OWA-SD-01
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,27e3a47cc0a8000b001d28ab291fa65b,,,,2025-10-11 08:45:33,Conflict,,,,,,,,,,2025-11-23 18:29:59,0,,,,2,"Fail OWA-SD-01 to DR system
+Image OWA-SD-01
+Upgrade system to MS Server 2016
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,false,,true,CHG0000065,false,,,2025-10-08 08:21:34,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Upgrade OWA-SD-01 to MS Windows Server 2016,,2025-11-23 14:30:00,-3,,change_request,admin,2025-10-08 08:21:34,global,/,35cd3552db252200a6a2b31be0b8f5de,24,,admin,2025-10-11 08:45:33,CHG0000065,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,,,,,,Not Run,,,,,,,,01:00.0 RAID bus controller: Adaptec AAC-RAID has failed on PSORA1 and needs to be replaced immediately.,,2025-12-07 14:30:00,0,,,,2,"Fail PSORA1 to DR system
+Shutdown System
+Remove failed RAID card
+Install new RAID card
+Boot system
+Configure RAID card
+Bring system online
+Validate access to disk structures
+Failback from DR to PSORA1",,false,,true,CHG0000067,false,,,2025-10-08 08:21:34,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,A failed RAID controller card needs to be replaced on PSORA1,,2025-12-07 10:30:00,-3,,change_request,admin,2025-10-08 08:21:34,global,/,35cd7552db252200a6a2b31be0b8f51d,11,,admin,2025-10-11 08:47:00,CHG0000067,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,0c43d5e2c61122750182c132a8b9e2d9,,,,2025-10-11 08:47:06,Conflict,,,,,,,,The default support group for all Oracle CI's is being transitioned to the Database group,,2025-12-07 03:40:00,0,,,,3,"Use Mass Update CI plugin to propose changes to relevant CMDB records
+Click ""Apply Proposed Change"" UI action from change request form","Database group taking over all 
+Oracle database support activities",false,,true,CHG0000070,false,,,2025-10-08 08:21:35,6816f79cc0a8016401c5a33be04be441,,false,,,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update default support group on all Oracle CI's to Database group,,2025-12-07 03:30:00,-3,,change_request,admin,2025-10-08 08:21:35,global,/,39cd7552db252200a6a2b31be0b8f555,24,,admin,2025-10-11 08:47:06,CHG0000070,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"revert to default gateway 192.168.1.100
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53979c53c0a801640116ad2044643fb2,,,,2025-10-11 08:45:30,Conflict,,,,,,,,,,2025-11-23 15:00:00,0,,,,3,"login to unix 201 as root
+append ipaddress 192.168.1.254
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,false,,true,CHG0000066,false,,,2025-10-08 08:21:34,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Change default router on unix201,,2025-11-23 14:30:00,-3,,change_request,admin,2025-10-08 08:21:34,global,/,3dcd3552db252200a6a2b31be0b8f5e4,27,,admin,2025-10-11 08:45:30,CHG0000066,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,,,,,,Not Run,,,,,,,,01:00.0 RAID bus controller: Adaptec AAC-RAID has failed on PSORA1 and needs to be replaced immediately.,,2025-10-26 14:30:00,0,,,,2,"Fail PSORA1 to DR system
+Shutdown System
+Remove failed RAID card
+Install new RAID card
+Boot system
+Configure RAID card
+Bring system online
+Validate access to disk structures
+Failback from DR to PSORA1",,false,,true,CHG0000037,false,,,2025-10-08 08:21:31,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,A failed RAID controller card needs to be replaced on PSORA1,,2025-10-26 10:30:00,-3,,change_request,admin,2025-10-08 08:21:31,global,/,41cdb152db252200a6a2b31be0b8f527,11,,admin,2025-10-11 08:03:08,CHG0000037,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:23
+true,,,requested,,,681b365ec0a80164000fb0b05854a0cd,8a5055c9c61122780043563ef53438e3,,,,,,,false,,Hardware,,007c4001c343101035ae3f52c1d3aeb2,,,,,,,,,,Not Run,phone,,,,,,,"Please install new Cat. 6500 in Data center 01
+        ",,2025-10-05 00:30:00,0,,,,3,,,false,,false,CHG0000008,false,,,2025-01-27 23:14:14,glide.maint,,false,,requested,open,1,false,,,,2025-01-21 00:00:00,,,,3,,,3,,Install new Cisco,,2025-10-04 19:30:00,-4,,change_request,glide.maint,2025-01-27 23:14:14,global,/,46cb2f54a9fe198101cf6814a2754606,8,,admin,2026-03-02 11:42:04,CHG0000008,,,normal,false,,,,3,,,,,,
+true,,,approved,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,,,,,,,false,,Telecom,,007c4001c343101035ae3f52c1d3aeb2,,,2025-10-06 09:46:07,6816f79cc0a8016401c5a33be04be441,10884798c61122750108b095e21e4080,,,,,,phone,,,,,,,,,2025-10-05 23:46:31,0,,,,3,,,false,,false,CHG0000005,false,,,2025-01-27 23:15:36,glide.maint,,false,,requested,open,4,false,,,5137153cc611227c000bbd1bd8cd2005,2025-01-14 00:00:00,,,,3,,,3,,Install new PBX,,2025-10-02 07:00:00,-1,,change_request,glide.maint,2025-01-27 23:15:36,global,/,46cc713aa9fe1981008a95d213681c65,6,,admin,2025-10-06 09:46:07,CHG0000005,,,normal,false,,,,3,,,,,,
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2005,287ebd7da9fe198100f92cc8d1d2154e,"Restore Oracle 11g binaries
+Restore Oracle 11g data files
+Enable Oracle Listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,5f97fe23c0a8010e01ef3cb03c20c7f5,,,,2025-10-11 08:03:05,Conflict,,,,,,,,NY RAC instance needs to be upgraded from Oracle 11g to Oracle 12c,,2025-10-26 12:30:00,0,,,,3,"Shutdown databases
+Backup /app/ora/11g
+Run Oracle 12c oinstall
+Install Database software
+Upgrade existing database data files
+Enable Oracle listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,false,,true,CHG0000038,false,,,2025-10-08 08:21:31,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Upgrade NY RAC to Oracle 12c,,2025-10-26 10:30:00,-3,,change_request,admin,2025-10-08 08:21:31,global,/,49cdb152db252200a6a2b31be0b8f548,18,,admin,2025-10-11 08:03:05,CHG0000038,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:23
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53958ff0c0a801640171ec76aa0c8f86,,,,2025-10-11 08:03:19,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-10-26 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000041,false,,,2025-10-08 08:21:32,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-10-26 02:30:00,-3,,change_request,admin,2025-10-08 08:21:32,global,/,49cdb152db252200a6a2b31be0b8f569,20,,admin,2025-10-11 08:03:19,CHG0000041,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:23
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"revert to default gateway 192.168.1.100
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53979c53c0a801640116ad2044643fb2,,,,2025-10-11 08:03:00,Conflict,,,,,,,,,,2025-10-26 15:00:00,0,,,,3,"login to unix 201 as root
+append ipaddress 192.168.1.254
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,false,,true,CHG0000046,false,,,2025-10-08 08:21:32,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Change default router on unix201,,2025-10-26 14:30:00,-3,,change_request,admin,2025-10-08 08:21:32,global,/,55cdb152db252200a6a2b31be0b8f5ee,16,,admin,2025-10-11 08:03:00,CHG0000046,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53958ff0c0a801640171ec76aa0c8f86,,,,2025-10-11 08:43:50,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-11-09 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000051,false,,,2025-10-08 08:21:33,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-11-09 02:30:00,-3,,change_request,admin,2025-10-08 08:21:33,global,/,55cdf152db252200a6a2b31be0b8f540,23,,admin,2025-10-11 08:43:50,CHG0000051,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,,,,,,Not Run,,,,,,,,01:00.0 RAID bus controller: Adaptec AAC-RAID has failed on PSORA1 and needs to be replaced immediately.,,2026-01-05 14:30:00,0,,,,2,"Fail PSORA1 to DR system
+Shutdown System
+Remove failed RAID card
+Install new RAID card
+Boot system
+Configure RAID card
+Bring system online
+Validate access to disk structures
+Failback from DR to PSORA1",,false,,true,CHG0000087,false,,,2025-10-08 08:21:36,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,A failed RAID controller card needs to be replaced on PSORA1,,2026-01-05 10:30:00,-3,,change_request,admin,2025-10-08 08:21:36,global,/,5acdb552db252200a6a2b31be0b8f5bc,11,,admin,2025-10-11 08:54:06,CHG0000087,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,539747cac0a801640163e60735fbbf6e,,,,2025-10-11 08:43:44,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-11-09 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000052,false,,,2025-10-08 08:21:33,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-11-09 02:30:00,-3,,change_request,admin,2025-10-08 08:21:33,global,/,5dcdf152db252200a6a2b31be0b8f546,23,,admin,2025-10-11 08:43:44,CHG0000052,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"revert to default gateway 192.168.1.100
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53979c53c0a801640116ad2044643fb2,,,,2025-10-11 08:48:04,Conflict,,,,,,,,,,2025-12-21 15:00:00,0,,,,3,"login to unix 201 as root
+append ipaddress 192.168.1.254
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,false,,true,CHG0000086,false,,,2025-10-08 08:21:36,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Change default router on unix201,,2025-12-21 14:30:00,-3,,change_request,admin,2025-10-08 08:21:36,global,/,5ecdb552db252200a6a2b31be0b8f5b5,26,,admin,2025-10-11 08:48:04,CHG0000086,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,not requested,,,,,,,,,,,false,,Other,,,,,,,,,,,,Not Run,,,,,,,,Please reboot payroll server,,,0,,,,3,,,false,,true,CHG0000902,false,,,2019-09-23 10:01:44,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Please reboot payroll server,,,-5,,change_request,admin,2019-09-23 10:01:53,global,/,638c6635730c0010c5e4660c4cf6a72e,3,,admin,2019-09-23 10:42:53,CHG0000902,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,not requested,,,,,,,,,,,false,,Other,,,,,,,,,,,,Not Run,,,,,,,,,,,0,,,,3,,,false,,true,CHG0000901,false,,,2019-09-23 10:00:50,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Please reboot Email server,,,-5,,change_request,admin,2019-09-23 10:01:19,global,/,665c2235730c0010c5e4660c4cf6a78b,3,,admin,2019-09-23 10:42:47,CHG0000901,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,rollback to existing db_block_buffer setting,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a72d947c0a8ce0100a7a64397fdcd53,,,,2025-10-11 08:54:03,Conflict,,,,,,,,The database size has increased and the cache hit rate is at the low end of an acceptable rate. The Database team needss to increase the amount of memory allocated to the Oracle SGA to increase the cache hit rate.,,2026-01-05 13:00:00,0,,,,2,"vi initSAPORA01.ora
+yank and put existing db_block_buffers line
+Comment out existing db_block_buffers setting
+Set new db_block_buffers line to 7500
+Restart SAPORA01 database instance",,false,,true,CHG0000094,false,,,2025-10-08 08:21:37,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Increase db_block_buffers from 5000 to 7500,,2026-01-05 12:30:00,-3,,change_request,admin,2025-10-08 08:21:37,global,/,66cdf552db252200a6a2b31be0b8f559,23,,admin,2025-10-11 08:54:03,CHG0000094,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:27
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,,,,,,Not Run,,,,,,,,01:00.0 RAID bus controller: Adaptec AAC-RAID has failed on PSORA1 and needs to be replaced immediately.,,2025-11-23 14:30:00,0,,,,2,"Fail PSORA1 to DR system
+Shutdown System
+Remove failed RAID card
+Install new RAID card
+Boot system
+Configure RAID card
+Bring system online
+Validate access to disk structures
+Failback from DR to PSORA1",,false,,true,CHG0000057,false,,,2025-10-08 08:21:33,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,A failed RAID controller card needs to be replaced on PSORA1,,2025-11-23 10:30:00,-3,,change_request,admin,2025-10-08 08:21:33,global,/,6dcdf152db252200a6a2b31be0b8f5fc,11,,admin,2025-10-11 08:45:26,CHG0000057,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,539747cac0a801640163e60735fbbf6e,,,,2025-10-11 08:03:16,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-10-26 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000042,false,,,2025-10-08 08:21:32,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-10-26 02:30:00,-3,,change_request,admin,2025-10-08 08:21:32,global,/,81cdb152db252200a6a2b31be0b8f589,18,,admin,2025-10-11 08:03:16,CHG0000042,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:23
+true,,,approved,,,9ee1b13dc6112271007f9d0efdb69cd0,,,,,,,,false,,Other,,,,,,,82992eb60ad337024fbb6d06a866c636,,,,,Conflict,phone,,,,,,,,,2022-07-20 15:00:00,0,,,,3,,,false,,true,CHG0000010,false,,,2023-05-14 09:52:34,felix.bait,,true,,requested,open,4,false,,,46d44a23a9fe19810012d100cca80666,,,,,3,,,3,,Java Application Server change,,2022-07-20 10:00:00,-5,,change_request,felix.bait,2023-05-14 09:55:23,global,/,8799385b0a0a2c3e14c041a7f5414266,4,,admin,2022-07-04 12:39:39,CHG0000010,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,approved,,,5137153cc611227c000bbd1bd8cd2007,,,,,,,,false,,Other,,,,,,,82992eb60ad337024fbb6d06a866c636,,,,,Conflict,phone,,,,,,,,,2023-02-03 13:00:00,0,,,,3,,,false,,true,CHG0000011,false,,,2023-11-26 10:01:21,felix.bait,,true,,requested,open,4,false,,,46d44a23a9fe19810012d100cca80666,,,,,3,,,3,,"Another Java Application Server change
+    ",,2023-02-02 10:00:00,-5,,change_request,felix.bait,2023-11-26 10:02:32,global,/,87a143900a0a2c3e386e50e022df4c99,9,,admin,2022-07-04 12:39:43,CHG0000011,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,approved,,,46b87022a9fe198101a78787e40d7547,,,,,,,,false,,Other,,,,,,,82992eb60ad337024fbb6d06a866c636,,,,,No Conflict,phone,,,,,,,,,2023-01-26 03:00:00,0,,,,3,,,false,,true,CHG0000012,false,,,2023-11-26 10:04:21,felix.bait,,true,,requested,open,4,false,,,46d44a23a9fe19810012d100cca80666,,,,,3,,,3,,Java App Server,,2023-01-26 01:00:00,-5,,change_request,felix.bait,2023-11-26 10:06:30,global,/,87a4037a0a0a2c3e4f9c822ac29cb2ed,5,,admin,2022-07-04 12:39:47,CHG0000012,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,approved,,,5137153cc611227c000bbd1bd8cd2005,,,,,,,,false,,Other,,007c4001c343101035ae3f52c1d3aeb2,,,,,82967cdd0ad3370236092104ce988d76,,,,,No Conflict,phone,,,,,,,,,2026-05-13 21:00:00,0,,,,3,,,false,,true,CHG0000013,false,,,2027-03-05 10:15:40,felix.bait,,true,,requested,open,4,false,,,46d44a23a9fe19810012d100cca80666,,,,,3,,,3,,"Oracle FLX (Java App Dependency)
+        ",,2026-05-13 19:00:00,-5,,change_request,felix.bait,2027-03-05 10:18:39,global,/,87ae5e900a0a2c3e263e8304e727c646,3,,admin,2025-10-11 12:39:52,CHG0000013,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,approved,,,97000fcc0a0a0a6e0104ca999f619e5b,,,,,,,,false,,Other,,,,,,,829e953a0ad3370200af63483498b1ea,,,,,Conflict,phone,,,,,,,,,2023-02-05 09:59:59,0,,,,3,,,false,,true,CHG0000014,false,,,2023-11-26 10:18:59,felix.bait,,true,,requested,open,4,false,,,46d44a23a9fe19810012d100cca80666,,,,,3,,,3,,"CMS App FLX (depends on Java Apps FLX)
+    ",,2023-02-05 08:00:00,-5,,change_request,felix.bait,2023-11-26 10:21:44,global,/,87b1682a0a0a2c3e75af785bd9073d70,11,,admin,2022-07-04 12:39:56,CHG0000014,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,approved,,,46c6f9efa9fe198101ddf5eed9adf6e7,,,,,,,,false,,Hardware,,007c4001c343101035ae3f52c1d3aeb2,,,,,5397819bc0a8016400e2f02aa9444989,,,,,Conflict,phone,,,,,,,,,2026-05-09 06:00:00,0,,,,3,,,false,,true,CHG0000015,false,,,2026-04-24 11:25:04,felix.bait,,false,,requested,open,4,false,,,518b1a8f0a0a2c3e619587e5f996b110,,,,,3,,,3,,Unix update,,2026-05-09 00:00:00,-5,,change_request,felix.bait,2026-04-24 11:29:26,global,/,8857dba437501000bff8e0f6177334fc,4,,admin,2025-10-11 12:39:59,CHG0000015,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,0c43d5e2c61122750182c132a8b9e2d9,,,,2025-10-11 08:03:11,Conflict,,,,,,,,The default support group for all Oracle CI's is being transitioned to the Database group,,2025-10-26 03:40:00,0,,,,3,"Use Mass Update CI plugin to propose changes to relevant CMDB records
+Click ""Apply Proposed Change"" UI action from change request form","Database group taking over all 
+Oracle database support activities",false,,true,CHG0000040,false,,,2025-10-08 08:21:31,6816f79cc0a8016401c5a33be04be441,,false,,,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Update default support group on all Oracle CI's to Database group,,2025-10-26 03:30:00,-3,,change_request,admin,2025-10-08 08:21:31,global,/,8dcdb152db252200a6a2b31be0b8f562,18,,admin,2025-10-11 08:03:11,CHG0000040,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:23
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a290cc60a0a0bb400000bdb386af1cf,,,,2025-10-11 08:47:15,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-12-07 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000073,false,,,2025-10-08 08:21:35,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-12-07 02:30:00,-3,,change_request,admin,2025-10-08 08:21:35,global,/,8ecd7552db252200a6a2b31be0b8f581,24,,admin,2025-10-11 08:47:15,CHG0000073,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,,,,,,Not Run,,,,,,,,01:00.0 RAID bus controller: Adaptec AAC-RAID has failed on PSORA1 and needs to be replaced immediately.,,2025-11-09 14:30:00,0,,,,2,"Fail PSORA1 to DR system
+Shutdown System
+Remove failed RAID card
+Install new RAID card
+Boot system
+Configure RAID card
+Bring system online
+Validate access to disk structures
+Failback from DR to PSORA1",,false,,true,CHG0000047,false,,,2025-10-08 08:21:32,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,A failed RAID controller card needs to be replaced on PSORA1,,2025-11-09 10:30:00,-3,,change_request,admin,2025-10-08 08:21:32,global,/,91cdf152db252200a6a2b31be0b8f50e,11,,admin,2025-10-11 08:43:31,CHG0000047,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a290cc60a0a0bb400000bdb386af1cf,,,,2025-10-11 08:48:21,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-12-21 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000083,false,,,2025-10-08 08:21:36,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-12-21 02:30:00,-3,,change_request,admin,2025-10-08 08:21:36,global,/,92cdb552db252200a6a2b31be0b8f564,25,,admin,2025-10-11 08:48:21,CHG0000083,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,0c43d5e2c61122750182c132a8b9e2d9,,,,2025-10-11 08:54:12,Conflict,,,,,,,,The default support group for all Oracle CI's is being transitioned to the Database group,,2026-01-05 03:40:00,0,,,,3,"Use Mass Update CI plugin to propose changes to relevant CMDB records
+Click ""Apply Proposed Change"" UI action from change request form","Database group taking over all 
+Oracle database support activities",false,,true,CHG0000090,false,,,2025-10-08 08:21:37,6816f79cc0a8016401c5a33be04be441,,false,,,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update default support group on all Oracle CI's to Database group,,2026-01-05 03:30:00,-3,,change_request,admin,2025-10-08 08:21:37,global,/,92cdf552db252200a6a2b31be0b8f501,23,,admin,2025-10-11 08:54:12,CHG0000090,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,287ee6fea9fe198100ada7950d0b1b73,,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,0c43d5e2c61122750182c132a8b9e2d9,,,,2025-10-11 08:43:35,Conflict,,,,,,,,The default support group for all Oracle CI's is being transitioned to the Database group,,2025-11-09 03:40:00,0,,,,3,"Use Mass Update CI plugin to propose changes to relevant CMDB records
+Click ""Apply Proposed Change"" UI action from change request form","Database group taking over all 
+Oracle database support activities",false,,true,CHG0000050,false,,,2025-10-08 08:21:33,6816f79cc0a8016401c5a33be04be441,,false,,,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update default support group on all Oracle CI's to Database group,,2025-11-09 03:30:00,-3,,change_request,admin,2025-10-08 08:21:33,global,/,95cdf152db252200a6a2b31be0b8f52d,23,,admin,2025-10-11 08:43:35,CHG0000050,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"re-image OWA-SD-01
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,27e3a47cc0a8000b001d28ab291fa65b,,,,2025-10-11 08:02:58,Conflict,,,,,,,,,,2025-10-26 18:29:59,0,,,,2,"Fail OWA-SD-01 to DR system
+Image OWA-SD-01
+Upgrade system to MS Server 2016
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,false,,true,CHG0000045,false,,,2025-10-08 08:21:32,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Upgrade OWA-SD-01 to MS Windows Server 2016,,2025-10-26 14:30:00,-3,,change_request,admin,2025-10-08 08:21:32,global,/,99cdb152db252200a6a2b31be0b8f5e7,16,,admin,2025-10-11 08:02:58,CHG0000045,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,539747cac0a801640163e60735fbbf6e,,,,2025-10-11 08:48:26,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-12-21 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000082,false,,,2025-10-08 08:21:36,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-12-21 02:30:00,-3,,change_request,admin,2025-10-08 08:21:36,global,/,9acdb552db252200a6a2b31be0b8f55d,25,,admin,2025-10-11 08:48:26,CHG0000082,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53958ff0c0a801640171ec76aa0c8f86,,,,2025-10-11 08:54:14,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2026-01-05 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000091,false,,,2025-10-08 08:21:37,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2026-01-05 02:30:00,-3,,change_request,admin,2025-10-08 08:21:37,global,/,9acdf552db252200a6a2b31be0b8f507,23,,admin,2025-10-11 08:54:14,CHG0000091,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,approved,,,681b365ec0a80164000fb0b05854a0cd,8a5055c9c61122780043563ef53438e3,,,,,,,false,,Hardware,,007c4001c343101035ae3f52c1d3aeb2,,,2025-10-06 09:46:02,6816f79cc0a8016401c5a33be04be441,b0c25d1bc0a800090168be1bfcdcd759,,,,,,,,,,,,,"We're going to put another 100 GB drive on the floor 2 server.
+Needs a 100 GB SCSI II Ultra Drive.
+        ",,2025-10-07 06:45:00,0,,,,3,,,false,,false,CHG0000006,false,,,2023-08-16 22:37:58,5136503cc611227c0183e96598c4f706,,false,,-1,,3,false,,,,2023-08-21 00:00:00,,,,3,,,-1,,Put another 100 Gb drive on the 2nd Floor Server,,2025-10-07 06:00:00,-2,,change_request,pat,2023-08-16 22:37:58,global,/,9d3f823bc611228700376cc3b4b5b87b,11,,admin,2025-10-11 12:41:02,CHG0000006,,,normal,false,,,,3,,,,,,
+true,,,requested,,,681b365ec0a80164000fb0b05854a0cd,d625dccec0a8016700a222a0f7900d06,,,,,,,false,,Other,,007c4001c343101035ae3f52c1d3aeb2,,,2025-10-06 09:45:55,6816f79cc0a8016401c5a33be04be441,,,,,,,,,,,,,,"The new VP of R&D is thinking of switching the
+engineers over to Linux desktops and wants to know what it'd take on
+our end to support them, what it would cost to install them, and how
+fast the whole thing could happen.
+        ",,2025-10-08 03:00:00,0,,,,3,,,false,,false,CHG0000007,false,,,2023-08-16 22:44:30,681b365ec0a80164000fb0b05854a0cd,,false,,-1,,4,false,,,,,,,,3,,,-1,,"R&D wants to know what it'd cost to switch them over to Linux desktops
+        ",,2025-10-07 23:00:00,-3,,change_request,pat,2023-08-16 22:44:30,global,/,9d457fbac6112287007379b57c6b2e60,13,,admin,2025-10-11 12:40:42,CHG0000007,,,normal,false,,,,3,,,,,,
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ebd7da9fe198100f92cc8d1d2154e,"Power down switch
+Reprovision existing Cisco 2900 switch
+Validate connectivity from all private networks",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,161441257f701200bee45f19befa91c2,,,,2025-10-11 08:43:18,Conflict,,,,,,,,The existing Cisco 2900 is being decommissioned and replaced with a Cisco 4500 that supports additional services and is still supported by Cisco.,,2025-11-09 16:30:00,0,,,,2,"Move new Cisco 4500 from test network to production network
+Provision production configuration to switch
+Test connectivity from all existing private networks
+Remove existing Cisco 2900 from network",,false,,true,CHG0000049,false,,,2025-10-08 08:21:32,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Deploy new Cisco Catalyst 4500,,2025-11-09 14:30:00,-3,,change_request,admin,2025-10-08 08:21:32,global,/,9dcdf152db252200a6a2b31be0b8f526,21,,admin,2025-10-11 08:43:18,CHG0000049,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,not requested,,,,,,,,,,,false,,Other,,007c4001c343101035ae3f52c1d3aeb2,,,,,27d3f35cc0a8000b001df42d019a418f,,,,,Not Run,phone,,,,,,,,,,0,,,,3,,,false,,true,CHG0000032,false,,,2015-08-06 22:28:41,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update location of Blackberry service,,,-5,,change_request,admin,2015-08-06 22:28:47,global,/,a0701a1037310200f212cc028e41f14d,1,,admin,2015-08-11 23:21:14,CHG0000032,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,not requested,,,,,,,,,,,false,,Other,,007c4001c343101035ae3f52c1d3aeb2,,,,,2216daf0d7820200c1ed0fbc5e6103ca,,,,,Not Run,phone,,,,,,,,,,0,,,,3,,,false,,true,CHG0000033,false,,,2015-08-11 22:24:29,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Upgrade database server - bond_trading_uk to Postgres SQL,,,-5,,change_request,admin,2015-08-11 22:24:36,global,/,a36ffb7137310200f212cc028e41f13d,1,,admin,2015-08-11 22:33:02,CHG0000033,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2005,287ebd7da9fe198100f92cc8d1d2154e,"Restore Oracle 11g binaries
+Restore Oracle 11g data files
+Enable Oracle Listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,5f97fe23c0a8010e01ef3cb03c20c7f5,,,,2025-10-11 08:45:24,Conflict,,,,,,,,NY RAC instance needs to be upgraded from Oracle 11g to Oracle 12c,,2025-11-23 12:30:00,0,,,,3,"Shutdown databases
+Backup /app/ora/11g
+Run Oracle 12c oinstall
+Install Database software
+Upgrade existing database data files
+Enable Oracle listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,false,,true,CHG0000058,false,,,2025-10-08 08:21:33,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Upgrade NY RAC to Oracle 12c,,2025-11-23 10:30:00,-3,,change_request,admin,2025-10-08 08:21:33,global,/,a9cd3552db252200a6a2b31be0b8f502,24,,admin,2025-10-11 08:45:24,CHG0000058,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53958ff0c0a801640171ec76aa0c8f86,,,,2025-10-11 08:45:19,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-11-23 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000061,false,,,2025-10-08 08:21:34,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-11-23 02:30:00,-3,,change_request,admin,2025-10-08 08:21:34,global,/,a9cd3552db252200a6a2b31be0b8f579,25,,admin,2025-10-11 08:45:19,CHG0000061,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,681b365ec0a80164000fb0b05854a0cd,,Current prod environment to be snapshotted with VmWare prior to change.,,,,,,false,,Software,"Backup dataset, image current system, reinstall previous release, test",007c4001c343101035ae3f52c1d3aeb2,,,2025-10-06 09:46:25,6816f79cc0a8016401c5a33be04be441,a9c0c8d2c6112276018f7705562f9cb0,,,,,,phone,,,,,,,"Performance of the Siebel SFA software has been severely degraded since the upgrade performed this weekend.
+
+We moved to an unsupported Oracle DB version. Need to rollback the Oracle Instance to a supported version.
+        ",,2025-09-29 01:00:00,0,,,,3,,,false,,false,CHG0000001,false,,,2025-04-06 22:12:50,6816f79cc0a8016401c5a33be04be441,,false,a9e4890bc6112276003d7a5a5c774a74,requested,open,3,false,,,5137153cc611227c000bbd1bd8cd2007,2025-04-13 00:00:00,,,,2,,,3,,Rollback Oracle Version,,2025-09-28 23:00:00,-5,,change_request,admin,2025-04-06 22:12:50,global,/,a9e9c33dc61122760072455df62663d2,21,,admin,2025-10-11 12:42:23,CHG0000001,Multi-User testing on Sunday night,,normal,false,,,,3,,,,,,
+true,,,approved,,,,b85d44954a3623120004689b2d5dd60a,"-- Physically remove switch and all associated cabling
+            -- Remove switch from management, monitoring and ServiceNow CMDB",,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,,,,,,,,,,Not Run,,,,,,,,"This standard change template describes adding a new network switch to a datacenter
+            cabinet",,,0,,,,3,"-- Physically rack switch in top of cabinet
+            -- Ensure that redundant power supply is connected to the backup power circuit in the
+            cabinet
+            -- Ensure that first GBIC fibre connector (Gi0/1) connects to primary distribution switch
+            -- Ensure that second GBIC fibre connector (Gi1/1) connects to secondary distribution switch
+            -- Connect console port to cabinet management console
+            -- Add switch to network management console
+            -- Add switch to network monitoring console
+            -- Add switch to ServiceNow CMDB
+        ",,false,,true,CHG0040006,false,,,2016-08-10 16:35:23,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,1,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Add network switch to cabinet,,,-2,"
+            a08e02ec47410200e90",change_request,admin,2016-08-10 16:35:23,global,/,b0dbda5347c12200e0ef563dbb9a718f,1,,admin,2016-08-10 16:35:59,CHG0040006,"-- Run connectivity tests by connecting laptop to copper interface
+            -- Ensure that switch is showing as healthy in network monitoring console",,standard,false,,proceed,cancel,3,,,,,,
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,539747cac0a801640163e60735fbbf6e,,,,2025-10-11 08:45:17,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-11-23 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000062,false,,,2025-10-08 08:21:34,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-11-23 02:30:00,-3,,change_request,admin,2025-10-08 08:21:34,global,/,b1cd3552db252200a6a2b31be0b8f580,25,,admin,2025-10-11 08:45:17,CHG0000062,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ebd7da9fe198100f92cc8d1d2154e,"Power down switch
+Reprovision existing Cisco 2900 switch
+Validate connectivity from all private networks",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,161441257f701200bee45f19befa91c2,,,,2025-10-11 08:46:53,Conflict,,,,,,,,The existing Cisco 2900 is being decommissioned and replaced with a Cisco 4500 that supports additional services and is still supported by Cisco.,,2025-12-07 16:30:00,0,,,,2,"Move new Cisco 4500 from test network to production network
+Provision production configuration to switch
+Test connectivity from all existing private networks
+Remove existing Cisco 2900 from network",,false,,true,CHG0000069,false,,,2025-10-08 08:21:35,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Deploy new Cisco Catalyst 4500,,2025-12-07 14:30:00,-3,,change_request,admin,2025-10-08 08:21:35,global,/,b1cd7552db252200a6a2b31be0b8f536,23,,admin,2025-10-11 08:46:53,CHG0000069,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,539747cac0a801640163e60735fbbf6e,,,,2025-10-11 08:47:12,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-12-07 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000072,false,,,2025-10-08 08:21:35,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-12-07 02:30:00,-3,,change_request,admin,2025-10-08 08:21:35,global,/,b5cd7552db252200a6a2b31be0b8f57b,24,,admin,2025-10-11 08:47:12,CHG0000072,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,not requested,,,,,,,,,,,false,,Other,,007c4001c343101035ae3f52c1d3aeb2,,,,,2216daf0d7820200c1ed0fbc5e6103ca,,,,,Not Run,phone,,,,,,,,,,0,,,,3,,,false,,true,CHG0000035,false,,,2015-08-11 22:34:16,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Update ownership information of database server - bond_trading_uk,,,-5,,change_request,admin,2015-08-11 22:34:25,global,/,baa1088237310200f212cc028e41f15c,0,,admin,2015-08-11 22:34:25,CHG0000035,,,normal,false,,proceed,cancel,3,,,,,,
+true,,,approved,,,,5f721d93c0a8010e015533746de18bf9,,,,,,,false,,Server Reboot,,62d10fa1c303101035ae3f52c1d3aec1,,,,,3a63d606c611222500487ae00a5bf3b8,,,,,Not Run,,,,,,,,,,,0,,,,3,,,false,,true,CHG0040004,false,,,2016-08-10 16:13:54,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,broken,0,6816f79cc0a8016401c5a33be04be441,2016-08-10 16:12:16,,,,3,,,3,,Please reboot AS400,,,-5,,change_request,admin,2016-08-10 16:13:54,global,/,c286d61347c12200e0ef563dbb9a71df,0,,admin,2016-08-10 16:13:54,CHG0040004,,,emergency,false,,proceed,cancel,3,,,,,,
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"re-image OWA-SD-01
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,27e3a47cc0a8000b001d28ab291fa65b,,,,2025-10-11 08:46:50,Conflict,,,,,,,,,,2025-12-07 18:29:59,0,,,,2,"Fail OWA-SD-01 to DR system
+Image OWA-SD-01
+Upgrade system to MS Server 2016
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,false,,true,CHG0000075,false,,,2025-10-08 08:21:35,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Upgrade OWA-SD-01 to MS Windows Server 2016,,2025-12-07 14:30:00,-3,,change_request,admin,2025-10-08 08:21:35,global,/,c2cd7552db252200a6a2b31be0b8f5b4,23,,admin,2025-10-11 08:46:50,CHG0000075,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2005,287ebd7da9fe198100f92cc8d1d2154e,"Restore Oracle 11g binaries
+Restore Oracle 11g data files
+Enable Oracle Listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,5f97fe23c0a8010e01ef3cb03c20c7f5,,,,2025-10-11 08:48:17,Conflict,,,,,,,,NY RAC instance needs to be upgraded from Oracle 11g to Oracle 12c,,2025-12-21 12:30:00,0,,,,3,"Shutdown databases
+Backup /app/ora/11g
+Run Oracle 12c oinstall
+Install Database software
+Upgrade existing database data files
+Enable Oracle listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,false,,true,CHG0000078,false,,,2025-10-08 08:21:36,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Upgrade NY RAC to Oracle 12c,,2025-12-21 10:30:00,-3,,change_request,admin,2025-10-08 08:21:36,global,/,c6cdb552db252200a6a2b31be0b8f505,24,,admin,2025-10-11 08:48:17,CHG0000078,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,requested,,,,5f721d93c0a8010e015533746de18bf9,,,,,,,true,,Server Reboot,,62d10fa1c303101035ae3f52c1d3aec1,,,,,b0cb50c3c0a8000900893e69d3c5885e,,,,2026-02-26 10:04:56,No Conflict,,,,,,,,Please reboot ApplicationServerPeopleSoft,,2026-03-03 10:04:37,0,,,,3,,,false,,true,CHG0040007,false,,,2016-08-10 16:37:13,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,broken,0,6816f79cc0a8016401c5a33be04be441,2016-08-10 16:36:58,,,,3,,,3,,Please reboot ApplicationServerPeopleSoft,,2026-02-26 10:04:13,-3,,change_request,admin,2016-08-10 16:37:13,global,/,c83c5e5347c12200e0ef563dbb9a7190,13,,system,2026-02-26 10:04:56,CHG0040007,,,emergency,false,,proceed,cancel,3,,,,,,
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,rollback to existing db_block_buffer setting,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a72d947c0a8ce0100a7a64397fdcd53,,,,2025-10-11 08:03:02,Conflict,,,,,,,,The database size has increased and the cache hit rate is at the low end of an acceptable rate. The Database team needss to increase the amount of memory allocated to the Oracle SGA to increase the cache hit rate.,,2025-10-26 13:00:00,0,,,,2,"vi initSAPORA01.ora
+yank and put existing db_block_buffers line
+Comment out existing db_block_buffers setting
+Set new db_block_buffers line to 7500
+Restart SAPORA01 database instance",,false,,true,CHG0000044,false,,,2025-10-08 08:21:32,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Increase db_block_buffers from 5000 to 7500,,2025-10-26 12:30:00,-3,,change_request,admin,2025-10-08 08:21:32,global,/,c9cdb152db252200a6a2b31be0b8f5bb,18,,admin,2025-10-11 08:03:03,CHG0000044,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,rollback to existing db_block_buffer setting,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a72d947c0a8ce0100a7a64397fdcd53,,,,2025-10-11 08:46:57,Conflict,,,,,,,,The database size has increased and the cache hit rate is at the low end of an acceptable rate. The Database team needss to increase the amount of memory allocated to the Oracle SGA to increase the cache hit rate.,,2025-12-07 13:00:00,0,,,,2,"vi initSAPORA01.ora
+yank and put existing db_block_buffers line
+Comment out existing db_block_buffers setting
+Set new db_block_buffers line to 7500
+Restart SAPORA01 database instance",,false,,true,CHG0000074,false,,,2025-10-08 08:21:35,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Increase db_block_buffers from 5000 to 7500,,2025-12-07 12:30:00,-3,,change_request,admin,2025-10-08 08:21:35,global,/,cacd7552db252200a6a2b31be0b8f5ad,24,,admin,2025-10-11 08:46:57,CHG0000074,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ebd7da9fe198100f92cc8d1d2154e,"Power down switch
+Reprovision existing Cisco 2900 switch
+Validate connectivity from all private networks",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,161441257f701200bee45f19befa91c2,,,,2025-10-11 08:48:09,Conflict,,,,,,,,The existing Cisco 2900 is being decommissioned and replaced with a Cisco 4500 that supports additional services and is still supported by Cisco.,,2025-12-21 16:30:00,0,,,,2,"Move new Cisco 4500 from test network to production network
+Provision production configuration to switch
+Test connectivity from all existing private networks
+Remove existing Cisco 2900 from network",,false,,true,CHG0000079,false,,,2025-10-08 08:21:36,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Deploy new Cisco Catalyst 4500,,2025-12-21 14:30:00,-3,,change_request,admin,2025-10-08 08:21:36,global,/,cecdb552db252200a6a2b31be0b8f50b,24,,admin,2025-10-11 08:48:09,CHG0000079,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,287ebd7da9fe198100f92cc8d1d2154e,"Power down switch
+Reprovision existing Cisco 2900 switch
+Validate connectivity from all private networks",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,161441257f701200bee45f19befa91c2,,,,2025-10-11 08:53:59,Conflict,,,,,,,,The existing Cisco 2900 is being decommissioned and replaced with a Cisco 4500 that supports additional services and is still supported by Cisco.,,2026-01-05 16:30:00,0,,,,2,"Move new Cisco 4500 from test network to production network
+Provision production configuration to switch
+Test connectivity from all existing private networks
+Remove existing Cisco 2900 from network",,false,,true,CHG0000089,false,,,2025-10-08 08:21:37,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Deploy new Cisco Catalyst 4500,,2026-01-05 14:30:00,-3,,change_request,admin,2025-10-08 08:21:37,global,/,d2cdb552db252200a6a2b31be0b8f5ee,22,,admin,2025-10-11 08:53:59,CHG0000089,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,not requested,,,,,,,,,,,false,,Other,,62d10fa1c303101035ae3f52c1d3aec1,,,,,10a5ce9ec611227500782dc66143c5d3,,,,,Not Run,,,,,,,,Please upgrade existing MySql 5.6 to 5.7,,,0,,,,3,,,false,,true,CHG0002000,false,,,2018-08-30 07:59:51,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,3988a3ca732023002728660c4cf6a757,,,,,3,,,3,,Upgrade MySql 5.6 to 5.7,,,-5,,change_request,admin,2018-08-30 08:00:12,global,/,d53e72ec73d423002728660c4cf6a78d,2,,admin,2018-12-14 03:25:18,CHG0002000,,,emergency,false,,proceed,cancel,3,,,,,,
+true,,,approved,,2025-10-05 05:20:03,f298d2d2c611227b0106c6be7f154bc8,,"* Shut down the database
+        * Change Oracle Home to the old one
+        * Start the database
+        ",,,,,,false,,Software,"* Download the patch from Metalink.
+        * Unzip it on the database server.
+        * Shut down all databases using the Oracle9i home.
+        * Apply the patchset to the Oracle binaries.
+        * Start up all databases using the Oracle9i home and run required SQL scripts within each database.
+        ",007c4001c343101035ae3f52c1d3aeb2,,,,,3a72d947c0a8ce0100a7a64397fdcd53,,,,,,phone,,,,,,,"Need to apply the follow security patches from oracle - 10.2.0.1 to 10.2.0.3.
+        ",,2025-10-02 15:00:15,0,,,,3,,,false,,true,CHG0000009,false,,,2025-10-05 05:07:53,681b365ec0a80164000fb0b05854a0cd,,false,,requested,open,1,false,,,5137153cc611227c000bbd1bd8cd2005,2025-10-05 07:12:27,,,,2,,,3,,"Apply patches 10.2.0.1 to 10.2.0.3
+        ",,2025-10-02 10:00:00,-5,,change_request,itil,2025-10-05 05:16:25,global,/,d7323e9dc0a8016700538974c2efb7f1,16,,pat.casey,2025-10-05 21:58:35,CHG0000009,Read through the README file included with the patch and test applying the patch or patchset in a non-production environment prior to applying it in production.,,normal,false,,proceed,cancel,3,,,2025-10-04 20:17:04,,,2025-10-04 16:17:01
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2005,287ebd7da9fe198100f92cc8d1d2154e,"Restore Oracle 11g binaries
+Restore Oracle 11g data files
+Enable Oracle Listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,5f97fe23c0a8010e01ef3cb03c20c7f5,,,,2025-10-11 08:54:09,Conflict,,,,,,,,NY RAC instance needs to be upgraded from Oracle 11g to Oracle 12c,,2026-01-05 12:30:00,0,,,,3,"Shutdown databases
+Backup /app/ora/11g
+Run Oracle 12c oinstall
+Install Database software
+Upgrade existing database data files
+Enable Oracle listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,false,,true,CHG0000088,false,,,2025-10-08 08:21:37,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Upgrade NY RAC to Oracle 12c,,2026-01-05 10:30:00,-3,,change_request,admin,2025-10-08 08:21:37,global,/,dacdb552db252200a6a2b31be0b8f5e7,22,,admin,2025-10-11 08:54:09,CHG0000088,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2005,287ebd7da9fe198100f92cc8d1d2154e,"Restore Oracle 11g binaries
+Restore Oracle 11g data files
+Enable Oracle Listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,5f97fe23c0a8010e01ef3cb03c20c7f5,,,,2025-10-11 08:43:27,Conflict,,,,,,,,NY RAC instance needs to be upgraded from Oracle 11g to Oracle 12c,,2025-11-09 12:30:00,0,,,,3,"Shutdown databases
+Backup /app/ora/11g
+Run Oracle 12c oinstall
+Install Database software
+Upgrade existing database data files
+Enable Oracle listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,false,,true,CHG0000048,false,,,2025-10-08 08:21:32,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Upgrade NY RAC to Oracle 12c,,2025-11-09 10:30:00,-3,,change_request,admin,2025-10-08 08:21:32,global,/,ddcdf152db252200a6a2b31be0b8f513,21,,admin,2025-10-11 08:43:27,CHG0000048,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:24
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"revert to default gateway 192.168.1.100
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,53979c53c0a801640116ad2044643fb2,,,,2025-10-11 08:49:47,Conflict,,,,,,,,,,2026-01-05 15:00:00,0,,,,3,"login to unix 201 as root
+append ipaddress 192.168.1.254
+Restart network with /etc/init.d/network restart
+test network connectivity using ping 192.168.1.254
+test network connectivity using ping 10.10.100.10",,false,,true,CHG0000096,false,,,2025-10-08 08:21:37,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Change default router on unix201,,2026-01-05 14:30:00,-3,,change_request,admin,2025-10-08 08:21:37,global,/,e2cdf552db252200a6a2b31be0b8f57f,22,,admin,2025-10-11 08:49:47,CHG0000096,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:27
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,539747cac0a801640163e60735fbbf6e,,,,2025-10-11 08:54:17,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2026-01-05 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000092,false,,,2025-10-08 08:21:37,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2026-01-05 02:30:00,-3,,change_request,admin,2025-10-08 08:21:37,global,/,e6cdf552db252200a6a2b31be0b8f533,23,,admin,2025-10-11 08:54:17,CHG0000092,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,approved,,,681b365ec0a80164000fb0b05854a0cd,8a4dde73c6112278017a6a4baf547aa7,,,,,,,false,,Software,,007c4001c343101035ae3f52c1d3aeb2,,,,,,,,,,,,,,,,,,,,2025-09-29 13:00:00,0,,,,3,,,false,,false,CHG0000004,false,,,2023-08-31 15:31:06,6816f79cc0a8016401c5a33be04be441,,false,,-1,,4,false,,,,2025-01-14 00:00:00,,,,3,,,-1,,Upgrade to Oracle 11i,,2025-09-29 07:00:00,0,,change_request,admin,2023-08-31 15:31:06,global,/,e8f816d5c0a801640131b8101100744c,5,,admin,2025-10-06 09:46:11,CHG0000004,,,normal,false,,,,3,,,,,,
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,"re-image OWA-SD-01
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,27e3a47cc0a8000b001d28ab291fa65b,,,,2025-10-11 08:53:56,Conflict,,,,,,,,,,2026-01-05 18:29:59,0,,,,2,"Fail OWA-SD-01 to DR system
+Image OWA-SD-01
+Upgrade system to MS Server 2016
+Verify network connectivity
+Validate OWA access using owa_test1 and owa_test2 test users
+Fail from DR system back to OWA-SD-01",,false,,true,CHG0000095,false,,,2025-10-08 08:21:37,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Upgrade OWA-SD-01 to MS Windows Server 2016,,2026-01-05 14:30:00,-3,,change_request,admin,2025-10-08 08:21:37,global,/,eacdf552db252200a6a2b31be0b8f578,22,,admin,2025-10-11 08:53:56,CHG0000095,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:27
+true,,,approved,,,,,"-- Physically remove switch and all associated cabling
+            -- Remove switch from management, monitoring and ServiceNow CMDB",,,,,,false,,Other,,e55d0bfec343101035ae3f52c1d3ae49,,,,,,,,,,Not Run,,,,,,,,"This standard change template describes adding a new network switch to a datacenter
+            cabinet",,,0,,,,3,"-- Physically rack switch in top of cabinet
+            -- Ensure that redundant power supply is connected to the backup power circuit in the
+            cabinet
+            -- Ensure that first GBIC fibre connector (Gi0/1) connects to primary distribution switch
+            -- Ensure that second GBIC fibre connector (Gi1/1) connects to secondary distribution switch
+            -- Connect console port to cabinet management console
+            -- Add switch to network management console
+            -- Add switch to network monitoring console
+            -- Add switch to ServiceNow CMDB
+        ",,false,,true,CHG0040002,false,,,2016-08-10 16:09:51,6816f79cc0a8016401c5a33be04be441,,false,,requested,open,4,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,3,,,3,,Add network switch to cabinet,,,-5,"
+            a08e02ec47410200e90",change_request,admin,2016-08-10 16:09:51,global,/,eaf5d21347c12200e0ef563dbb9a7109,0,,admin,2016-08-10 16:09:51,CHG0040002,"-- Run connectivity tests by connecting laptop to copper interface
+            -- Ensure that switch is showing as healthy in network monitoring console",,standard,false,,proceed,cancel,3,,,,,,
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a290cc60a0a0bb400000bdb386af1cf,,,,2025-10-11 08:54:20,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2026-01-05 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000093,false,,,2025-10-08 08:21:37,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2026-01-05 02:30:00,-3,,change_request,admin,2025-10-08 08:21:37,global,/,eecdf552db252200a6a2b31be0b8f539,23,,admin,2025-10-11 08:54:20,CHG0000093,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:26
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2005,287ebd7da9fe198100f92cc8d1d2154e,"Restore Oracle 11g binaries
+Restore Oracle 11g data files
+Enable Oracle Listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,5f97fe23c0a8010e01ef3cb03c20c7f5,,,,2025-10-11 08:47:03,Conflict,,,,,,,,NY RAC instance needs to be upgraded from Oracle 11g to Oracle 12c,,2025-12-07 12:30:00,0,,,,3,"Shutdown databases
+Backup /app/ora/11g
+Run Oracle 12c oinstall
+Install Database software
+Upgrade existing database data files
+Enable Oracle listener
+Test connectivity from PS LinuxApp01
+Test connectivity from PS LinuxApp02",,false,,true,CHG0000068,false,,,2025-10-08 08:21:35,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Upgrade NY RAC to Oracle 12c,,2025-12-07 10:30:00,-3,,change_request,admin,2025-10-08 08:21:35,global,/,f1cd7552db252200a6a2b31be0b8f523,23,,admin,2025-10-11 08:47:03,CHG0000068,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,5137153cc611227c000bbd1bd8cd2007,8a5055c9c61122780043563ef53438e3,rollback to existing db_block_buffer setting,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a72d947c0a8ce0100a7a64397fdcd53,,,,2025-10-11 08:45:28,Conflict,,,,,,,,The database size has increased and the cache hit rate is at the low end of an acceptable rate. The Database team needss to increase the amount of memory allocated to the Oracle SGA to increase the cache hit rate.,,2025-11-23 13:00:00,0,,,,2,"vi initSAPORA01.ora
+yank and put existing db_block_buffers line
+Comment out existing db_block_buffers setting
+Set new db_block_buffers line to 7500
+Restart SAPORA01 database instance",,false,,true,CHG0000064,false,,,2025-10-08 08:21:34,6816f79cc0a8016401c5a33be04be441,,false,,,open,2,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Increase db_block_buffers from 5000 to 7500,,2025-11-23 12:30:00,-3,,change_request,admin,2025-10-08 08:21:34,global,/,f5cd3552db252200a6a2b31be0b8f5b2,25,,admin,2025-10-11 08:45:28,CHG0000064,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25
+true,,,requested,,,f298d2d2c611227b0106c6be7f154bc8,8a5055c9c61122780043563ef53438e3,Comment out new line in /etc/network/interfaces,,,,,,false,,Network,,007c4001c343101035ae3f52c1d3aeb2,,,,,3a290cc60a0a0bb400000bdb386af1cf,,,,2025-10-11 08:45:14,Conflict,,,,,,,,"We need to add additional redundant name servers to lnux100, lnux101 and PS LinuxApp01",,2025-11-23 02:45:00,0,,,,2,"vi /etc/network/interfaces
+insert line:
+dns-nameservers 8.8.8.8 8.8.4.4
+:wq
+test name resolution using command: host www.google.com",,false,,true,CHG0000063,false,,,2025-10-08 08:21:34,6816f79cc0a8016401c5a33be04be441,,false,,,open,3,false,,0,6816f79cc0a8016401c5a33be04be441,,,,,2,,,3,,Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4,,2025-11-23 02:30:00,-3,,change_request,admin,2025-10-08 08:21:34,global,/,fdcd3552db252200a6a2b31be0b8f5ab,25,,admin,2025-10-11 08:45:14,CHG0000063,,,normal,false,,proceed,cancel,3,,,,,,2025-10-10 09:48:25

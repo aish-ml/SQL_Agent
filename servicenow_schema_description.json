@@ -1,0 +1,3796 @@
+{
+  "schema_metadata": {
+    "source": "Incidents",
+    "description": "Schema documentation for core tables synced to PostgreSQL. These tables represent IT Service Management (ITSM) entities including incidents, tasks, users, groups, SLA tracking, and configuration items.",
+    "generated_at": "2026-03-26",
+    "tables": [
+      "incident",
+      "task",
+      "sys_user",
+      "sys_user_group",
+      "task_sla",
+      "cmdb_ci",
+      "problem",
+      "change_request",
+      "sc_request",
+      "sc_req_item",
+      "sc_task",
+      "sys_user_grmember",
+      "metric_instance",
+      "cmdb_rel_ci",
+      "sys_journal_field",
+      "cmn_department",
+      "cmn_location"
+    ]
+  },
+  "tables": {
+    "incident": {
+      "description": "Stores all IT incident records raised. An incident represents an unplanned interruption or degradation of an IT service. Extends the 'task' table \u2014 every incident is also a task. Supports major incident tracking, root cause analysis, and resolution workflows.",
+      "purpose": "Track and manage IT service disruptions from creation through resolution, including escalation, categorization, severity assignment, and post-incident review.",
+      "primary_key": "sys_id",
+      "extends": "task",
+      "foreign_keys": [
+        {
+          "column": "promoted_by",
+          "references": "sys_user.sys_id",
+          "description": "User who promoted this to a major incident"
+        },
+        {
+          "column": "reopened_by",
+          "references": "sys_user.sys_id",
+          "description": "User who reopened the incident after resolution"
+        },
+        {
+          "column": "resolved_by",
+          "references": "sys_user.sys_id",
+          "description": "User who resolved the incident"
+        },
+        {
+          "column": "trigger_rule",
+          "references": "major_incident_trigger_rule.sys_id",
+          "description": "Rule that triggered major incident promotion"
+        },
+        {
+          "column": "rfc",
+          "references": "change_request.sys_id",
+          "description": "Associated Request for Change (RFC) linked to this incident"
+        },
+        {
+          "column": "proposed_by",
+          "references": "sys_user.sys_id",
+          "description": "User who proposed the major incident classification"
+        },
+        {
+          "column": "caused_by",
+          "references": "change_request.sys_id",
+          "description": "Change request that caused this incident"
+        },
+        {
+          "column": "parent_incident",
+          "references": "incident.sys_id",
+          "description": "Parent incident if this is a child/related incident (self-referential)"
+        },
+        {
+          "column": "u_cc",
+          "references": "sys_user.sys_id",
+          "description": "Custom field: CC'd user to be notified on incident updates"
+        },
+        {
+          "column": "problem_id",
+          "references": "problem.sys_id",
+          "description": "Associated problem record if root cause has been identified"
+        },
+        {
+          "column": "caller_id",
+          "references": "sys_user.sys_id",
+          "description": "User who reported or is affected by the incident"
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "sys_user",
+          "change_request",
+          "major_incident_trigger_rule",
+          "problem"
+        ],
+        "child_tables": [
+          "incident (self \u2014 parent_incident)"
+        ],
+        "sibling_tables": [
+          "task (incident extends task)"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique identifier for each incident record. Generated as a 32-character GUID."
+        },
+        "major_incident_state": {
+          "type": "TEXT",
+          "description": "Tracks the lifecycle state of a major incident. Typical values: 'proposed', 'accepted', 'rejected', 'resolved'. Only populated when the incident is flagged as a major incident."
+        },
+        "incident_state": {
+          "type": "INT",
+          "description": "Numeric code representing the current state of the incident. Common values: 1=New, 2=In Progress, 3=On Hold, 4=Resolved, 5=Closed, 6=Cancelled."
+        },
+        "severity": {
+          "type": "INT",
+          "description": "Severity level of the incident. Typical values: 1=Critical, 2=Major, 3=Minor. Drives response priority and escalation rules."
+        },
+        "hold_reason": {
+          "type": "INT",
+          "description": "Reason code for why the incident is on hold. Values may include: 1=Awaiting Caller, 2=Awaiting Change, 3=Awaiting Problem, 4=Awaiting Vendor."
+        },
+        "notify": {
+          "type": "INT",
+          "description": "Notification preference for the incident. Controls who and how stakeholders are notified of updates."
+        },
+        "reopen_count": {
+          "type": "INT",
+          "description": "Number of times the incident has been reopened after being resolved or closed. A high reopen count may indicate a quality issue with the resolution."
+        },
+        "child_incidents": {
+          "type": "INT",
+          "description": "Count of child incidents linked to this parent incident. Useful for tracking mass outage scenarios."
+        },
+        "category": {
+          "type": "TEXT",
+          "description": "High-level classification of the incident type (e.g., 'Hardware', 'Software', 'Network', 'Database'). Used for reporting and routing."
+        },
+        "subcategory": {
+          "type": "TEXT",
+          "description": "More granular classification within the category (e.g., under 'Software', subcategories might be 'Email', 'OS', 'Application')."
+        },
+        "close_code": {
+          "type": "TEXT",
+          "description": "Resolution code applied when the incident is closed. Indicates how the incident was resolved (e.g., 'Solved (Permanently)', 'Not Solved (Not Reproducible)')."
+        },
+        "cause": {
+          "type": "TEXT",
+          "description": "Free-text or structured description of the root cause of the incident. Often populated during or after resolution."
+        },
+        "overview": {
+          "type": "TEXT",
+          "description": "Executive-level summary of the incident, primarily used for major incidents to communicate impact and status to stakeholders."
+        },
+        "business_impact": {
+          "type": "TEXT",
+          "description": "Description of the business impact resulting from this incident. Used in major incident reporting and post-incident reviews."
+        },
+        "lessons_learned": {
+          "type": "TEXT",
+          "description": "Documentation of insights gathered after incident resolution. Typically filled during post-incident review for major incidents."
+        },
+        "actions_taken": {
+          "type": "TEXT",
+          "description": "List of corrective or remediation actions performed during the incident lifecycle."
+        },
+        "timeline": {
+          "type": "TEXT",
+          "description": "Chronological log or summary of key events during the incident lifecycle (e.g., detection, escalation, mitigation, resolution)."
+        },
+        "resolved_at": {
+          "type": "TIMESTAMP",
+          "description": "Date and time when the incident was marked as resolved."
+        },
+        "reopened_time": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of the most recent reopening of the incident."
+        },
+        "promoted_on": {
+          "type": "TIMESTAMP",
+          "description": "Date and time when the incident was promoted to major incident status."
+        },
+        "proposed_on": {
+          "type": "TIMESTAMP",
+          "description": "Date and time when major incident promotion was proposed."
+        },
+        "origin_table": {
+          "type": "TEXT",
+          "description": "The table from which this incident originated (e.g., if created from an alert or event)."
+        },
+        "origin_id": {
+          "type": "TEXT",
+          "description": "The sys_id of the originating record in the origin_table. Together with origin_table, identifies the source record."
+        },
+        "business_stc": {
+          "type": "INT",
+          "description": "Business STC (Service Time to Close) \u2014 time in business hours taken to close the incident."
+        },
+        "calendar_stc": {
+          "type": "INT",
+          "description": "Calendar STC \u2014 total elapsed calendar time in seconds from open to close."
+        },
+        "caller_id": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Reference to the user who reported the incident or is primarily affected by it."
+        },
+        "problem_id": {
+          "type": "TEXT",
+          "foreign_key": "problem.sys_id",
+          "description": "Links the incident to a problem record when a systemic root cause has been identified."
+        },
+        "rfc": {
+          "type": "TEXT",
+          "foreign_key": "change_request.sys_id",
+          "description": "Links the incident to a related change request (RFC), often used to track changes associated with or caused by the incident."
+        },
+        "caused_by": {
+          "type": "TEXT",
+          "foreign_key": "change_request.sys_id",
+          "description": "Identifies the change request that directly caused this incident."
+        },
+        "parent_incident": {
+          "type": "TEXT",
+          "foreign_key": "incident.sys_id",
+          "description": "Self-referential FK to a parent incident. Used to group related child incidents under a single parent during widespread outages."
+        },
+        "resolved_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "The user who resolved the incident."
+        },
+        "reopened_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "The user who last reopened the incident."
+        },
+        "promoted_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "The user who promoted the incident to major incident status."
+        },
+        "proposed_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "The user who proposed major incident promotion."
+        },
+        "trigger_rule": {
+          "type": "TEXT",
+          "foreign_key": "major_incident_trigger_rule.sys_id",
+          "description": "The rule that automatically or manually triggered major incident promotion."
+        },
+        "u_cc": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Custom field: A user to be CC'd on communications related to this incident."
+        },
+        "u_test2": {
+          "type": "BOOLEAN",
+          "description": "Custom boolean field (u_test2) \u2014 purpose defined by the organization's customization."
+        },
+        "u_test3": {
+          "type": "TEXT",
+          "description": "Custom text field (u_test3) \u2014 purpose defined by the organization's customization."
+        },
+        "u_test4": {
+          "type": "TEXT",
+          "description": "Custom text field (u_test4) \u2014 purpose defined by the organization's customization."
+        },
+        "u_test5": {
+          "type": "TEXT",
+          "description": "Custom text field (u_test5) \u2014 purpose defined by the organization's customization."
+        },
+        "service_offering": {
+          "type": "TEXT",
+          "foreign_key": "service_offering.sys_id",
+          "description": "The specific IT service offering this incident is related to. Links to the service catalog's service offering definitions. Inherited from parent task table."
+        }
+      }
+    },
+    "task": {
+      "description": "The base table for all work items. Nearly every actionable record (incidents, problems, change requests, service catalog tasks) extends this table. It provides shared fields for assignment, state management, SLA tracking, approvals, and audit history.",
+      "purpose": "Serve as the foundational parent table for all task-type records across ITSM processes, ensuring consistent fields for routing, tracking, and reporting across Incident, Change, Problem, and Service Request workflows.",
+      "primary_key": "sys_id",
+      "extended_by": [
+        "incident",
+        "change_request",
+        "problem",
+        "sc_task",
+        "sc_req_item"
+      ],
+      "foreign_keys": [
+        {
+          "column": "assigned_to",
+          "references": "sys_user.sys_id",
+          "description": "User currently responsible for working the task"
+        },
+        {
+          "column": "opened_by",
+          "references": "sys_user.sys_id",
+          "description": "User who created/opened the task"
+        },
+        {
+          "column": "closed_by",
+          "references": "sys_user.sys_id",
+          "description": "User who closed the task"
+        },
+        {
+          "column": "watch_list",
+          "references": "sys_user.sys_id",
+          "description": "Users watching/subscribed to updates on this task"
+        },
+        {
+          "column": "additional_assignee_list",
+          "references": "sys_user.sys_id",
+          "description": "Additional users assigned to help with this task"
+        },
+        {
+          "column": "work_notes_list",
+          "references": "sys_user.sys_id",
+          "description": "Users who receive work note notifications"
+        },
+        {
+          "column": "assignment_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Group responsible for resolving the task"
+        },
+        {
+          "column": "group_list",
+          "references": "sys_user_group.sys_id",
+          "description": "Additional groups associated with the task"
+        },
+        {
+          "column": "cmdb_ci",
+          "references": "cmdb_ci.sys_id",
+          "description": "Configuration item (CI) affected by or related to this task"
+        },
+        {
+          "column": "company",
+          "references": "core_company.sys_id",
+          "description": "Company associated with the task"
+        },
+        {
+          "column": "location",
+          "references": "cmn_location.sys_id",
+          "description": "Physical location relevant to the task"
+        },
+        {
+          "column": "business_service",
+          "references": "cmdb_ci_service.sys_id",
+          "description": "Business service impacted by this task"
+        },
+        {
+          "column": "parent",
+          "references": "task.sys_id",
+          "description": "Parent task (self-referential, for task hierarchies)"
+        },
+        {
+          "column": "rejection_goto",
+          "references": "task.sys_id",
+          "description": "Task to route to if this task is rejected"
+        },
+        {
+          "column": "universal_request",
+          "references": "task.sys_id",
+          "description": "Universal request record grouping related tasks"
+        },
+        {
+          "column": "service_offering",
+          "references": "service_offering.sys_id",
+          "description": "Specific service offering this task relates to"
+        },
+        {
+          "column": "delivery_plan",
+          "references": "sc_cat_item_delivery_plan.sys_id",
+          "description": "Service catalog delivery plan associated with the task"
+        },
+        {
+          "column": "delivery_task",
+          "references": "sc_cat_item_delivery_task.sys_id",
+          "description": "Specific delivery task from the service catalog"
+        },
+        {
+          "column": "contract",
+          "references": "ast_contract.sys_id",
+          "description": "Contract associated with this task"
+        },
+        {
+          "column": "wf_activity",
+          "references": "wf_activity.sys_id",
+          "description": "Workflow activity that generated or is managing this task"
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "sys_user",
+          "sys_user_group",
+          "cmdb_ci",
+          "core_company",
+          "cmn_location"
+        ],
+        "child_tables": [
+          "incident",
+          "change_request",
+          "problem",
+          "sc_task"
+        ],
+        "self_referential": [
+          "parent",
+          "rejection_goto",
+          "universal_request"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-char GUID identifying this task record."
+        },
+        "number": {
+          "type": "TEXT",
+          "description": "Human-readable task number (e.g., INC0001234, CHG0000001). Auto-generated and unique per table."
+        },
+        "state": {
+          "type": "INT",
+          "description": "Current lifecycle state of the task. Values vary by table: 1=New/Open, 2=In Progress, 3=On Hold, 4=Resolved/Completed, 5=Closed, 6=Cancelled."
+        },
+        "active": {
+          "type": "BOOLEAN",
+          "description": "Whether the task is currently active (true) or closed/cancelled (false)."
+        },
+        "priority": {
+          "type": "INT",
+          "description": "Computed priority: 1=Critical, 2=High, 3=Moderate, 4=Low, 5=Planning. Derived from Impact \u00d7 Urgency matrix."
+        },
+        "impact": {
+          "type": "INT",
+          "description": "Extent of disruption to business. 1=High, 2=Medium, 3=Low."
+        },
+        "urgency": {
+          "type": "INT",
+          "description": "Speed at which the task needs resolution. 1=High, 2=Medium, 3=Low."
+        },
+        "escalation": {
+          "type": "INT",
+          "description": "Escalation level indicator: 0=Normal, 1=Moderate, 2=High, 3=Critical. Auto-set based on SLA breach thresholds."
+        },
+        "short_description": {
+          "type": "TEXT",
+          "description": "Brief one-line summary of the task. Displayed in list views and notifications."
+        },
+        "description": {
+          "type": "TEXT",
+          "description": "Detailed multi-line description of the task, including context and background."
+        },
+        "close_notes": {
+          "type": "TEXT",
+          "description": "Notes entered when the task is closed, explaining the resolution or outcome."
+        },
+        "comments": {
+          "type": "TEXT",
+          "description": "Customer-visible comments thread on the task. Visible to end users."
+        },
+        "work_notes": {
+          "type": "TEXT",
+          "description": "Internal work notes visible only to IT staff. Not visible to end users."
+        },
+        "comments_and_work_notes": {
+          "type": "TEXT",
+          "description": "Combined view of both comments and work notes for audit/history purposes."
+        },
+        "approval": {
+          "type": "TEXT",
+          "description": "Current approval status. Values: 'not requested', 'requested', 'approved', 'rejected'."
+        },
+        "approval_history": {
+          "type": "TEXT",
+          "description": "JSON or serialized log of all approval actions taken on this task."
+        },
+        "approval_set": {
+          "type": "TIMESTAMP",
+          "description": "Date/time when the approval request was initiated."
+        },
+        "upon_approval": {
+          "type": "TEXT",
+          "description": "Action to take when the task is approved (e.g., proceed to next state, start workflow)."
+        },
+        "upon_reject": {
+          "type": "TEXT",
+          "description": "Action to take if the task is rejected."
+        },
+        "made_sla": {
+          "type": "BOOLEAN",
+          "description": "Whether the task was resolved within its SLA target. true=met SLA, false=breached."
+        },
+        "sla_due": {
+          "type": "TEXT",
+          "description": "Calculated SLA due date/time. May be stored as text in some versions."
+        },
+        "knowledge": {
+          "type": "BOOLEAN",
+          "description": "Whether a knowledge article was used or created for resolving this task."
+        },
+        "reassignment_count": {
+          "type": "INT",
+          "description": "Number of times the task has been reassigned to different groups or individuals."
+        },
+        "contact_type": {
+          "type": "TEXT",
+          "description": "Channel through which the task was submitted. E.g., 'phone', 'email', 'self-service', 'chat'."
+        },
+        "route_reason": {
+          "type": "INT",
+          "description": "Reason code for why the task was routed to the current assignment group."
+        },
+        "correlation_id": {
+          "type": "TEXT",
+          "description": "External system correlation identifier, used for integrations (e.g., linking to an external ticket or monitoring alert ID)."
+        },
+        "correlation_display": {
+          "type": "TEXT",
+          "description": "Human-readable label for the correlated external record."
+        },
+        "task_effective_number": {
+          "type": "TEXT",
+          "description": "Effective display number for the task, which may differ from 'number' in some workflow contexts."
+        },
+        "sys_class_name": {
+          "type": "TEXT",
+          "description": "The actual table/class this record belongs to (e.g., 'incident', 'change_request'). Used for polymorphic references."
+        },
+        "sys_domain": {
+          "type": "TEXT",
+          "description": "Domain this task belongs to. Used in multi-domain configurations."
+        },
+        "sys_domain_path": {
+          "type": "TEXT",
+          "description": "Full domain path for hierarchical domain support."
+        },
+        "opened_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the task was first created/opened."
+        },
+        "closed_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the task was closed."
+        },
+        "work_start": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when active work on the task began."
+        },
+        "work_end": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when active work on the task ended."
+        },
+        "expected_start": {
+          "type": "TIMESTAMP",
+          "description": "Planned start time for the task work."
+        },
+        "due_date": {
+          "type": "TIMESTAMP",
+          "description": "Target completion date for the task."
+        },
+        "follow_up": {
+          "type": "TIMESTAMP",
+          "description": "Scheduled follow-up date after task resolution."
+        },
+        "time_worked": {
+          "type": "TEXT",
+          "description": "Total time spent working on this task, often stored in duration format (hh:mm:ss)."
+        },
+        "business_duration": {
+          "type": "TEXT",
+          "description": "Duration of the task in business hours (excluding non-working time)."
+        },
+        "calendar_duration": {
+          "type": "TEXT",
+          "description": "Total elapsed duration in calendar time from open to close."
+        },
+        "order": {
+          "type": "INT",
+          "description": "Display order for tasks in a list or workflow sequence."
+        },
+        "activity_due": {
+          "type": "TEXT",
+          "description": "Due time for the next required activity or action on this task."
+        },
+        "user_input": {
+          "type": "TEXT",
+          "description": "Additional input provided by the requesting user during the task workflow."
+        },
+        "variables": {
+          "type": "TEXT",
+          "description": "Serialized service catalog variables attached to this task (for catalog-derived tasks)."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username of the person or system that created this record."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username of the person or system that last modified this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Exact timestamp when this record was created."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Exact timestamp of the most recent modification to this record."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Number of times this record has been modified since creation. Useful for change auditing."
+        },
+        "assigned_to": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "The individual user currently assigned to work the task."
+        },
+        "opened_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who originally created the task."
+        },
+        "closed_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who closed the task."
+        },
+        "watch_list": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Comma-separated list of users watching this task for notifications."
+        },
+        "additional_assignee_list": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Additional users helping on the task beyond the primary assigned_to."
+        },
+        "work_notes_list": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Users who receive notifications when work notes are added."
+        },
+        "assignment_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "The team/group responsible for resolving this task."
+        },
+        "group_list": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Other groups associated with or aware of this task."
+        },
+        "cmdb_ci": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_ci.sys_id",
+          "description": "The Configuration Item (CI) affected by or related to this task."
+        },
+        "business_service": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_ci_service.sys_id",
+          "description": "Business service that is impacted by this task."
+        },
+        "company": {
+          "type": "TEXT",
+          "foreign_key": "core_company.sys_id",
+          "description": "Company or organization the task belongs to."
+        },
+        "location": {
+          "type": "TEXT",
+          "foreign_key": "cmn_location.sys_id",
+          "description": "Physical location associated with this task."
+        },
+        "parent": {
+          "type": "TEXT",
+          "foreign_key": "task.sys_id",
+          "description": "Self-referential FK to a parent task for hierarchical grouping."
+        },
+        "rejection_goto": {
+          "type": "TEXT",
+          "foreign_key": "task.sys_id",
+          "description": "Task to route to upon rejection in an approval workflow."
+        },
+        "universal_request": {
+          "type": "TEXT",
+          "foreign_key": "task.sys_id",
+          "description": "Groups multiple tasks under a single universal request umbrella."
+        },
+        "service_offering": {
+          "type": "TEXT",
+          "foreign_key": "service_offering.sys_id",
+          "description": "The specific IT service offering this task addresses."
+        },
+        "delivery_plan": {
+          "type": "TEXT",
+          "foreign_key": "sc_cat_item_delivery_plan.sys_id",
+          "description": "The service catalog delivery plan for fulfillment tasks."
+        },
+        "delivery_task": {
+          "type": "TEXT",
+          "foreign_key": "sc_cat_item_delivery_task.sys_id",
+          "description": "Specific delivery step from a service catalog delivery plan."
+        },
+        "contract": {
+          "type": "TEXT",
+          "foreign_key": "ast_contract.sys_id",
+          "description": "Contract record associated with this task (e.g., for vendor tasks)."
+        },
+        "wf_activity": {
+          "type": "TEXT",
+          "foreign_key": "wf_activity.sys_id",
+          "description": "The workflow activity node that spawned or is managing this task."
+        }
+      }
+    },
+    "sys_user": {
+      "description": "The central user directory. Stores all user profiles including IT staff, end users, service accounts, and external identities. Used across virtually every table as a reference for who created, assigned, or is affected by records.",
+      "purpose": "Serve as the single source of truth for user identity, contact information, role membership, and authentication details across all processes.",
+      "primary_key": "sys_id",
+      "foreign_keys": [
+        {
+          "column": "manager",
+          "references": "sys_user.sys_id",
+          "description": "Self-referential FK to the user's direct manager"
+        },
+        {
+          "column": "location",
+          "references": "cmn_location.sys_id",
+          "description": "Physical office or site where the user is based"
+        },
+        {
+          "column": "department",
+          "references": "cmn_department.sys_id",
+          "description": "Organizational department the user belongs to"
+        },
+        {
+          "column": "company",
+          "references": "core_company.sys_id",
+          "description": "Company this user is associated with"
+        },
+        {
+          "column": "cost_center",
+          "references": "cmn_cost_center.sys_id",
+          "description": "Cost center for financial allocation"
+        },
+        {
+          "column": "building",
+          "references": "cmn_building.sys_id",
+          "description": "Physical building within a location where the user works"
+        },
+        {
+          "column": "ldap_server",
+          "references": "ldap_server_config.sys_id",
+          "description": "LDAP server used for directory sync for this user"
+        },
+        {
+          "column": "schedule",
+          "references": "cmn_schedule.sys_id",
+          "description": "Work schedule assigned to this user"
+        },
+        {
+          "column": "default_perspective",
+          "references": "sys_perspective.sys_id",
+          "description": "Default UI perspective (view) shown to the user on login"
+        },
+        {
+          "column": "sys_domain",
+          "references": "sys_user_group.sys_id",
+          "description": "Domain context for multi-domain deployments"
+        }
+      ],
+      "relationships": {
+        "referenced_by": [
+          "task (assigned_to, opened_by, closed_by, etc.)",
+          "incident (caller_id, resolved_by, etc.)",
+          "cmdb_ci (assigned_to, owned_by, etc.)",
+          "sys_user_group (manager, default_assignee)"
+        ],
+        "self_referential": [
+          "manager"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-char GUID for this user record."
+        },
+        "user_name": {
+          "type": "TEXT",
+          "description": "Login username. Must be unique across the instance. Used for authentication."
+        },
+        "name": {
+          "type": "TEXT",
+          "description": "Full display name of the user (typically 'First Last')."
+        },
+        "first_name": {
+          "type": "TEXT",
+          "description": "User's first/given name."
+        },
+        "last_name": {
+          "type": "TEXT",
+          "description": "User's last/family name."
+        },
+        "middle_name": {
+          "type": "TEXT",
+          "description": "User's middle name, if provided."
+        },
+        "title": {
+          "type": "TEXT",
+          "description": "Professional title or honorific (e.g., 'Mr.', 'Dr.', 'Sr. Engineer')."
+        },
+        "email": {
+          "type": "TEXT",
+          "description": "Primary email address. Used for notifications and as a contact identifier."
+        },
+        "phone": {
+          "type": "TEXT",
+          "description": "Primary office phone number."
+        },
+        "mobile_phone": {
+          "type": "TEXT",
+          "description": "Mobile or cell phone number."
+        },
+        "home_phone": {
+          "type": "TEXT",
+          "description": "Home phone number."
+        },
+        "fax": {
+          "type": "TEXT",
+          "description": "Fax number for the user (legacy field)."
+        },
+        "employee_number": {
+          "type": "TEXT",
+          "description": "HR employee ID. Used to link users to HR systems."
+        },
+        "gender": {
+          "type": "TEXT",
+          "description": "User's gender, if provided. Optional demographic field."
+        },
+        "city": {
+          "type": "TEXT",
+          "description": "City where the user is located."
+        },
+        "state": {
+          "type": "TEXT",
+          "description": "State or province of the user's location."
+        },
+        "zip": {
+          "type": "TEXT",
+          "description": "Postal/ZIP code for the user's address."
+        },
+        "street": {
+          "type": "TEXT",
+          "description": "Street address for the user."
+        },
+        "country": {
+          "type": "TEXT",
+          "description": "Country where the user is based."
+        },
+        "time_zone": {
+          "type": "TEXT",
+          "description": "User's preferred time zone (e.g., 'America/New_York'). Used for displaying dates/times correctly."
+        },
+        "date_format": {
+          "type": "TEXT",
+          "description": "User's preferred date display format (e.g., 'MM/dd/yyyy')."
+        },
+        "time_format": {
+          "type": "TEXT",
+          "description": "User's preferred time display format (12-hour or 24-hour)."
+        },
+        "preferred_language": {
+          "type": "TEXT",
+          "description": "User's preferred UI language for localization."
+        },
+        "active": {
+          "type": "BOOLEAN",
+          "description": "Whether this user account is active. Inactive users cannot log in but records are preserved."
+        },
+        "locked_out": {
+          "type": "BOOLEAN",
+          "description": "Whether the user account is locked due to failed login attempts."
+        },
+        "password_needs_reset": {
+          "type": "BOOLEAN",
+          "description": "Flag indicating the user must change their password on next login."
+        },
+        "web_service_access_only": {
+          "type": "BOOLEAN",
+          "description": "If true, user can only access application via API, not the UI."
+        },
+        "internal_integration_user": {
+          "type": "BOOLEAN",
+          "description": "Marks accounts used for internal system integrations/service accounts."
+        },
+        "vip": {
+          "type": "BOOLEAN",
+          "description": "Marks the user as a VIP, which may trigger priority handling for their incidents."
+        },
+        "enable_multifactor_authn": {
+          "type": "BOOLEAN",
+          "description": "Whether multi-factor authentication is enabled for this user."
+        },
+        "roles": {
+          "type": "TEXT",
+          "description": "Comma-separated list of roles assigned to the user (e.g., 'itil', 'admin', 'catalog')."
+        },
+        "accumulated_roles": {
+          "type": "TEXT",
+          "description": "All roles the user has including inherited roles from groups."
+        },
+        "edu_status": {
+          "type": "TEXT",
+          "description": "Educational or training status field. Custom or optional depending on org configuration."
+        },
+        "notification": {
+          "type": "INT",
+          "description": "User's overall notification preference setting. Controls how/whether they receive system notifications."
+        },
+        "calendar_integration": {
+          "type": "INT",
+          "description": "Type of calendar integration enabled for the user (e.g., Google Calendar, Outlook)."
+        },
+        "identity_type": {
+          "type": "TEXT",
+          "description": "Type of identity used for authentication (e.g., 'local', 'saml', 'ldap', 'oauth')."
+        },
+        "federated_id": {
+          "type": "TEXT",
+          "description": "External identity provider ID for federated/SSO users."
+        },
+        "hashed_user_id": {
+          "type": "TEXT",
+          "description": "Hashed version of the user's ID for use in anonymized or secure contexts."
+        },
+        "source": {
+          "type": "TEXT",
+          "description": "Source system from which this user was imported (e.g., 'LDAP', 'HR feed', 'manual')."
+        },
+        "failed_attempts": {
+          "type": "INT",
+          "description": "Number of consecutive failed login attempts. Used for lockout policy."
+        },
+        "last_login": {
+          "type": "TEXT",
+          "description": "Date of the user's last login (may be stored as formatted text)."
+        },
+        "last_login_time": {
+          "type": "TIMESTAMP",
+          "description": "Exact timestamp of the user's last successful login."
+        },
+        "last_login_device": {
+          "type": "TEXT",
+          "description": "Device or browser used during the user's last login session."
+        },
+        "last_password": {
+          "type": "TEXT",
+          "description": "Hashed previous password (used to enforce password history policies)."
+        },
+        "user_password": {
+          "type": "TEXT",
+          "description": "Hashed current password. Never stored in plain text."
+        },
+        "avatar": {
+          "type": "TEXT",
+          "description": "Reference or URL to the user's avatar image."
+        },
+        "photo": {
+          "type": "TEXT",
+          "description": "Reference to the user's profile photo attachment."
+        },
+        "introduction": {
+          "type": "TEXT",
+          "description": "Optional bio or introduction text for the user's profile."
+        },
+        "sys_class_name": {
+          "type": "TEXT",
+          "description": "The class name for this record (typically 'sys_user')."
+        },
+        "sys_domain": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Domain for multi-domain configurations."
+        },
+        "sys_domain_path": {
+          "type": "TEXT",
+          "description": "Full hierarchical path of the user's domain."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username of who created this record."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username of who last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "When this record was created."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "When this record was last updated."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total number of modifications made to this record."
+        },
+        "manager": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Self-referential FK to the user's manager record."
+        },
+        "department": {
+          "type": "TEXT",
+          "foreign_key": "cmn_department.sys_id",
+          "description": "Department the user belongs to."
+        },
+        "company": {
+          "type": "TEXT",
+          "foreign_key": "core_company.sys_id",
+          "description": "Company or organization this user is part of."
+        },
+        "location": {
+          "type": "TEXT",
+          "foreign_key": "cmn_location.sys_id",
+          "description": "Primary work location for this user."
+        },
+        "cost_center": {
+          "type": "TEXT",
+          "foreign_key": "cmn_cost_center.sys_id",
+          "description": "Cost center for financial charge-back purposes."
+        },
+        "building": {
+          "type": "TEXT",
+          "foreign_key": "cmn_building.sys_id",
+          "description": "Building within the location where the user works."
+        },
+        "ldap_server": {
+          "type": "TEXT",
+          "foreign_key": "ldap_server_config.sys_id",
+          "description": "LDAP server this user is synchronized from."
+        },
+        "schedule": {
+          "type": "TEXT",
+          "foreign_key": "cmn_schedule.sys_id",
+          "description": "Work schedule (e.g., weekday 8-5) used for SLA and on-call calculations."
+        },
+        "default_perspective": {
+          "type": "TEXT",
+          "foreign_key": "sys_perspective.sys_id",
+          "description": "Default homepage perspective/view when user logs in."
+        },
+        "manager_hp1": {
+          "type": "TEXT",
+          "description": "Custom field for manager's phone number or hierarchy level 1 manager info."
+        }
+      }
+    },
+    "sys_user_group": {
+      "description": "Represents teams, functional groups, and organizational units. Groups are used for task assignment routing, approval workflows, on-call scheduling, and access control. Users can belong to multiple groups.",
+      "purpose": "Define and manage collections of users that serve as assignment targets for tasks, approval groups, or notification recipients across ITSM workflows.",
+      "primary_key": "sys_id",
+      "foreign_keys": [
+        {
+          "column": "manager",
+          "references": "sys_user.sys_id",
+          "description": "User who manages or leads this group"
+        },
+        {
+          "column": "default_assignee",
+          "references": "sys_user.sys_id",
+          "description": "Default user assigned tasks when no specific agent is selected"
+        },
+        {
+          "column": "parent",
+          "references": "sys_user_group.sys_id",
+          "description": "Parent group for hierarchical group structures (self-referential)"
+        },
+        {
+          "column": "cost_center",
+          "references": "cmn_cost_center.sys_id",
+          "description": "Cost center associated with this group"
+        },
+        {
+          "column": "type",
+          "references": "sys_user_group_type.sys_id",
+          "description": "Type classification of the group (e.g., IT, HR, Vendor)"
+        }
+      ],
+      "relationships": {
+        "referenced_by": [
+          "task (assignment_group, group_list)",
+          "incident (via task)",
+          "cmdb_ci (assignment_group, support_group, etc.)"
+        ],
+        "self_referential": [
+          "parent"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique GUID for this group record."
+        },
+        "name": {
+          "type": "TEXT",
+          "description": "Display name of the group (e.g., 'Network Operations', 'Service Desk Tier 1')."
+        },
+        "description": {
+          "type": "TEXT",
+          "description": "Detailed description of the group's purpose and responsibilities."
+        },
+        "email": {
+          "type": "TEXT",
+          "description": "Group email address used for notifications sent to the entire group."
+        },
+        "active": {
+          "type": "BOOLEAN",
+          "description": "Whether the group is currently active and available for assignment."
+        },
+        "roles": {
+          "type": "TEXT",
+          "description": "Roles granted to all members of this group."
+        },
+        "exclude_manager": {
+          "type": "BOOLEAN",
+          "description": "If true, the group's manager is excluded from receiving member-level assignments or notifications."
+        },
+        "include_members": {
+          "type": "BOOLEAN",
+          "description": "Whether to include group members when sending notifications to the group."
+        },
+        "source": {
+          "type": "TEXT",
+          "description": "Source system from which this group was imported (e.g., LDAP, AD)."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username of who created this group record."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username of who last modified this group record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this group was created."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of the last modification."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total number of changes made to this group record."
+        },
+        "manager": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "The team lead or manager responsible for this group."
+        },
+        "default_assignee": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Default user auto-assigned tasks routed to this group when no one is specified."
+        },
+        "parent": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Parent group for org hierarchy (e.g., 'Tier 1 Support' under 'IT Support')."
+        },
+        "cost_center": {
+          "type": "TEXT",
+          "foreign_key": "cmn_cost_center.sys_id",
+          "description": "Financial cost center for this group's work."
+        },
+        "type": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group_type.sys_id",
+          "description": "Categorical type of the group (e.g., 'itil', 'vendor', 'change_management')."
+        }
+      }
+    },
+    "task_sla": {
+      "description": "Stores SLA (Service Level Agreement) tracking records attached to tasks (incidents, requests, changes, problems). Each task_sla record represents one SLA contract applied to one task at a specific point in time. Tracks breach, warning, and compliance status. Multiple SLAs can apply to a single task (e.g., response SLA and resolution SLA).",
+      "purpose": "Monitor SLA compliance for all tasks across ITSM processes. Records whether SLA targets (response time, resolution time) are met, breached, or paused. Used for SLA reporting, breach notifications, escalations, and ITSM KPI dashboards.",
+      "primary_key": "sys_id",
+      "extends": null,
+      "foreign_keys": [
+        {
+          "column": "task",
+          "references": "task.sys_id",
+          "description": "The task (incident, problem, change, request) this SLA is tracking."
+        },
+        {
+          "column": "sla",
+          "references": "contract_sla.sys_id",
+          "description": "The SLA definition (contract_sla) that sets the targets for this record."
+        },
+        {
+          "column": "schedule",
+          "references": "cmn_schedule.sys_id",
+          "description": "The business hours schedule used to calculate SLA elapsed time."
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "task",
+          "contract_sla",
+          "cmn_schedule"
+        ],
+        "child_tables": [],
+        "sibling_tables": [],
+        "notes": "Joins to task (and by extension incident, problem, change_request) to provide SLA compliance data per record. A single task can have multiple task_sla records for different SLA definitions."
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID for this SLA tracking record."
+        },
+        "task": {
+          "type": "TEXT",
+          "foreign_key": "task.sys_id",
+          "description": "The task this SLA instance is attached to. Can reference any task subtype (incident, change, problem, sc_req_item, etc.)."
+        },
+        "sla": {
+          "type": "TEXT",
+          "foreign_key": "contract_sla.sys_id",
+          "description": "The SLA definition record specifying targets, schedules, and conditions."
+        },
+        "schedule": {
+          "type": "TEXT",
+          "foreign_key": "cmn_schedule.sys_id",
+          "description": "Business hours schedule used to compute elapsed time against the SLA target."
+        },
+        "stage": {
+          "type": "TEXT",
+          "description": "Current SLA stage. Values: 'In Progress', 'Paused', 'Completed', 'Breached'. Drives notifications and escalations."
+        },
+        "has_breached": {
+          "type": "BOOLEAN",
+          "description": "Whether this SLA has been breached. True if the task was not resolved within the target duration."
+        },
+        "paused": {
+          "type": "BOOLEAN",
+          "description": "Whether the SLA timer is currently paused (e.g., task is on hold awaiting caller)."
+        },
+        "active": {
+          "type": "BOOLEAN",
+          "description": "Whether this SLA instance is currently active (not yet completed or cancelled)."
+        },
+        "percentage": {
+          "type": "TEXT",
+          "description": "Percentage of total calendar SLA time elapsed. Values over 100 indicate breach."
+        },
+        "business_percentage": {
+          "type": "TEXT",
+          "description": "Percentage of business time elapsed toward the SLA target (excludes non-working hours). Values over 100 indicate breach."
+        },
+        "business_elapsed_time": {
+          "type": "INT",
+          "description": "Elapsed business time in seconds since the SLA started, excluding paused periods."
+        },
+        "business_elapsed_percentage": {
+          "type": "DECIMAL",
+          "description": "Percentage of the SLA target duration consumed so far. Values 0-100. Values over 100 indicate a breach."
+        },
+        "elapsed_time": {
+          "type": "INT",
+          "description": "Actual wall-clock elapsed time in seconds since SLA start, including non-business hours."
+        },
+        "business_duration": {
+          "type": "INT",
+          "description": "Total SLA target duration in business seconds as defined by the SLA definition."
+        },
+        "duration": {
+          "type": "INT",
+          "description": "Total SLA target duration in calendar seconds."
+        },
+        "business_time_left": {
+          "type": "INT",
+          "description": "Remaining business seconds before the SLA is breached. Negative values indicate overdue."
+        },
+        "time_left": {
+          "type": "INT",
+          "description": "Remaining calendar seconds before breach. Negative values indicate overdue."
+        },
+        "start_time": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this SLA instance started (typically when the task was created or met the SLA start condition)."
+        },
+        "end_time": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the SLA ended (either met, breached, or closed)."
+        },
+        "planned_end_time": {
+          "type": "TIMESTAMP",
+          "description": "Calculated timestamp by which the task must be resolved to meet the SLA target."
+        },
+        "original_breach_time": {
+          "type": "TIMESTAMP",
+          "description": "The original breach time before any pauses or adjustments were applied."
+        },
+        "pause_time": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the SLA was most recently paused."
+        },
+        "resume_time": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the SLA was most recently resumed after a pause."
+        },
+        "business_pause_duration": {
+          "type": "INT",
+          "description": "Total business seconds spent in paused state, excluded from elapsed time calculations."
+        },
+        "pause_duration": {
+          "type": "INT",
+          "description": "Total calendar seconds spent in paused state."
+        },
+        "timezone": {
+          "type": "TEXT",
+          "description": "Timezone used for SLA time calculations."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Who/what created this SLA record (typically 'system' or automated process)."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Who last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of record creation."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of last update."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total modification count."
+        }
+      }
+    },
+    "cmdb_ci": {
+      "description": "The Configuration Management Database (CMDB) base CI (Configuration Item) table. Stores all managed IT assets and infrastructure components including servers, applications, network devices, and cloud resources. Acts as the central inventory of all IT components and their attributes.",
+      "purpose": "Maintain an authoritative record of all IT assets and configuration items, their properties, relationships, ownership, lifecycle status, and supporting contacts. Used to understand the IT environment and assess the impact of incidents and changes.",
+      "primary_key": "sys_id",
+      "foreign_keys": [
+        {
+          "column": "assigned_to",
+          "references": "sys_user.sys_id",
+          "description": "User responsible for this CI"
+        },
+        {
+          "column": "owned_by",
+          "references": "sys_user.sys_id",
+          "description": "Business or technical owner of the CI"
+        },
+        {
+          "column": "managed_by",
+          "references": "sys_user.sys_id",
+          "description": "User who manages day-to-day operations of the CI"
+        },
+        {
+          "column": "supported_by",
+          "references": "sys_user.sys_id",
+          "description": "User providing technical support for the CI"
+        },
+        {
+          "column": "attested_by",
+          "references": "sys_user.sys_id",
+          "description": "User who last verified/attested the CI data accuracy"
+        },
+        {
+          "column": "assignment_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Group responsible for this CI"
+        },
+        {
+          "column": "support_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Support team for this CI"
+        },
+        {
+          "column": "change_control",
+          "references": "sys_user_group.sys_id",
+          "description": "Group responsible for approving changes to this CI"
+        },
+        {
+          "column": "managed_by_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Group managing this CI"
+        },
+        {
+          "column": "department",
+          "references": "cmn_department.sys_id",
+          "description": "Department that owns or uses this CI"
+        },
+        {
+          "column": "location",
+          "references": "cmn_location.sys_id",
+          "description": "Physical or logical location of the CI"
+        },
+        {
+          "column": "company",
+          "references": "core_company.sys_id",
+          "description": "Company that owns this CI"
+        },
+        {
+          "column": "manufacturer",
+          "references": "core_company.sys_id",
+          "description": "Manufacturer/vendor of the CI hardware or software"
+        },
+        {
+          "column": "vendor",
+          "references": "core_company.sys_id",
+          "description": "Vendor from whom the CI was procured"
+        },
+        {
+          "column": "cost_center",
+          "references": "cmn_cost_center.sys_id",
+          "description": "Cost center for financial tracking of this CI"
+        },
+        {
+          "column": "model_id",
+          "references": "cmdb_model.sys_id",
+          "description": "Product model definition for this CI"
+        },
+        {
+          "column": "asset",
+          "references": "alm_asset.sys_id",
+          "description": "Linked asset record in the asset management module"
+        },
+        {
+          "column": "duplicate_of",
+          "references": "cmdb_ci.sys_id",
+          "description": "Self-referential: points to the canonical CI if this is a duplicate"
+        },
+        {
+          "column": "maintenance_schedule",
+          "references": "cmn_schedule.sys_id",
+          "description": "Schedule defining when maintenance windows apply to this CI"
+        },
+        {
+          "column": "schedule",
+          "references": "cmn_schedule.sys_id",
+          "description": "Operational schedule for this CI"
+        },
+        {
+          "column": "business_unit",
+          "references": "business_unit.sys_id",
+          "description": "Business unit that owns or uses this CI"
+        },
+        {
+          "column": "life_cycle_stage",
+          "references": "life_cycle_stage.sys_id",
+          "description": "Current stage in the CI's lifecycle (e.g., Design, Build, Operate, Retire)"
+        },
+        {
+          "column": "life_cycle_stage_status",
+          "references": "life_cycle_stage_status.sys_id",
+          "description": "Status within the current lifecycle stage"
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "sys_user",
+          "sys_user_group",
+          "core_company",
+          "cmn_location",
+          "cmn_department"
+        ],
+        "referenced_by": [
+          "task (cmdb_ci)",
+          "incident (via task.cmdb_ci)"
+        ],
+        "self_referential": [
+          "duplicate_of"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique GUID for this configuration item."
+        },
+        "name": {
+          "type": "TEXT",
+          "description": "Display name of the CI (e.g., hostname, application name, device name)."
+        },
+        "sys_class_name": {
+          "type": "TEXT",
+          "description": "Specific CI subclass (e.g., 'cmdb_ci_server', 'cmdb_ci_app_server', 'cmdb_ci_network_adapter')."
+        },
+        "sys_class_path": {
+          "type": "TEXT",
+          "description": "Full class hierarchy path for this CI type."
+        },
+        "category": {
+          "type": "TEXT",
+          "description": "High-level category of the CI (e.g., 'Hardware', 'Software', 'Network')."
+        },
+        "subcategory": {
+          "type": "TEXT",
+          "description": "Sub-classification within the category."
+        },
+        "short_description": {
+          "type": "TEXT",
+          "description": "Brief description of this CI's purpose or function."
+        },
+        "comments": {
+          "type": "TEXT",
+          "description": "General notes or comments about this CI."
+        },
+        "attributes": {
+          "type": "TEXT",
+          "description": "Additional key-value attributes in serialized form for CI-specific metadata."
+        },
+        "serial_number": {
+          "type": "TEXT",
+          "description": "Hardware serial number for physical CIs."
+        },
+        "asset_tag": {
+          "type": "TEXT",
+          "description": "Organization's internal asset tag or barcode number."
+        },
+        "model_number": {
+          "type": "TEXT",
+          "description": "Model number from the manufacturer."
+        },
+        "po_number": {
+          "type": "TEXT",
+          "description": "Purchase order number associated with this CI's acquisition."
+        },
+        "invoice_number": {
+          "type": "TEXT",
+          "description": "Invoice number from the vendor for this CI."
+        },
+        "lease_id": {
+          "type": "TEXT",
+          "description": "Lease contract identifier if this CI is leased rather than owned."
+        },
+        "gl_account": {
+          "type": "TEXT",
+          "description": "General ledger account code for financial tracking."
+        },
+        "cost": {
+          "type": "TEXT",
+          "description": "Acquisition or current estimated cost of the CI."
+        },
+        "cost_cc": {
+          "type": "TEXT",
+          "description": "Currency code for the cost value (e.g., 'USD', 'EUR')."
+        },
+        "warranty_expiration": {
+          "type": "TEXT",
+          "description": "Warranty expiry date for this CI."
+        },
+        "install_status": {
+          "type": "INT",
+          "description": "Installation/deployment status. Values: 1=Installed, 2=On Order, 3=In Maintenance, 4=Pending Install, 5=Retired, etc."
+        },
+        "operational_status": {
+          "type": "INT",
+          "description": "Operational availability of the CI. 1=Operational, 2=Non-Operational, 3=Repair in Progress, etc."
+        },
+        "environment": {
+          "type": "TEXT",
+          "description": "Deployment environment: 'Production', 'Development', 'Test', 'Staging', 'DR'."
+        },
+        "ip_address": {
+          "type": "TEXT",
+          "description": "Primary IP address of the CI (for network-connected devices/servers)."
+        },
+        "fqdn": {
+          "type": "TEXT",
+          "description": "Fully Qualified Domain Name of the CI."
+        },
+        "dns_domain": {
+          "type": "TEXT",
+          "description": "DNS domain the CI belongs to."
+        },
+        "mac_address": {
+          "type": "TEXT",
+          "description": "MAC address of the network interface."
+        },
+        "unverified": {
+          "type": "BOOLEAN",
+          "description": "Whether this CI's data has been verified/confirmed. Unverified CIs may have stale or inaccurate data."
+        },
+        "skip_sync": {
+          "type": "BOOLEAN",
+          "description": "If true, this CI is excluded from discovery synchronization updates."
+        },
+        "monitor": {
+          "type": "BOOLEAN",
+          "description": "Whether this CI is being actively monitored by a monitoring tool."
+        },
+        "can_print": {
+          "type": "BOOLEAN",
+          "description": "Whether this CI has print capability (relevant for network devices, workstations)."
+        },
+        "attested": {
+          "type": "BOOLEAN",
+          "description": "Whether this CI's data has been attested/verified by an owner."
+        },
+        "attestation_status": {
+          "type": "TEXT",
+          "description": "Current attestation status: 'Certified', 'Unverified', 'Attention Required'."
+        },
+        "attestation_score": {
+          "type": "INT",
+          "description": "Numeric score indicating data completeness/accuracy of this CI record."
+        },
+        "fault_count": {
+          "type": "INT",
+          "description": "Number of faults or errors currently recorded against this CI."
+        },
+        "discovery_source": {
+          "type": "TEXT",
+          "description": "Tool or method that discovered this CI (e.g., 'SCCM', 'AWS', 'Nmap', 'Discovery')."
+        },
+        "correlation_id": {
+          "type": "TEXT",
+          "description": "External system identifier for integration/correlation purposes."
+        },
+        "product_instance_id": {
+          "type": "TEXT",
+          "description": "Product instance or license ID for software CIs."
+        },
+        "purchase_date": {
+          "type": "TEXT",
+          "description": "Date when this CI was purchased."
+        },
+        "install_date": {
+          "type": "TIMESTAMP",
+          "description": "Date when this CI was installed or deployed."
+        },
+        "order_date": {
+          "type": "TIMESTAMP",
+          "description": "Date when this CI was ordered."
+        },
+        "delivery_date": {
+          "type": "TIMESTAMP",
+          "description": "Date when this CI was delivered."
+        },
+        "start_date": {
+          "type": "TIMESTAMP",
+          "description": "Start date for the CI's operational use."
+        },
+        "checked_in": {
+          "type": "TIMESTAMP",
+          "description": "Most recent check-in date (for loaned or mobile equipment)."
+        },
+        "checked_out": {
+          "type": "TIMESTAMP",
+          "description": "Current or most recent check-out date."
+        },
+        "due": {
+          "type": "TIMESTAMP",
+          "description": "Due date for return of checked-out CIs."
+        },
+        "due_in": {
+          "type": "TEXT",
+          "description": "Relative time until the CI is due (e.g., '3 days')."
+        },
+        "assigned": {
+          "type": "TIMESTAMP",
+          "description": "Date when the CI was assigned to the current user."
+        },
+        "last_discovered": {
+          "type": "TIMESTAMP",
+          "description": "Most recent time an automated discovery tool found/updated this CI."
+        },
+        "first_discovered": {
+          "type": "TIMESTAMP",
+          "description": "First time this CI was found by an automated discovery process."
+        },
+        "attested_date": {
+          "type": "TIMESTAMP",
+          "description": "When the most recent attestation was completed."
+        },
+        "justification": {
+          "type": "TEXT",
+          "description": "Business justification for the existence or configuration of this CI."
+        },
+        "sys_domain": {
+          "type": "TEXT",
+          "description": "Domain this CI belongs to in multi-domain setups."
+        },
+        "sys_domain_path": {
+          "type": "TEXT",
+          "description": "Full domain path for hierarchical domain support."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username of who created this CI record."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username of who last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "When this CI record was created."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "When this record was last updated."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total modification count for this record."
+        },
+        "assigned_to": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User currently assigned as responsible for this CI."
+        },
+        "owned_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Business owner accountable for this CI."
+        },
+        "managed_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who manages operations of this CI."
+        },
+        "supported_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Technical support contact for this CI."
+        },
+        "attested_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who last attested to the accuracy of this CI's data."
+        },
+        "assignment_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group owning or responsible for this CI."
+        },
+        "support_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group providing support for this CI."
+        },
+        "change_control": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group that must approve changes to this CI."
+        },
+        "managed_by_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group responsible for managing this CI."
+        },
+        "location": {
+          "type": "TEXT",
+          "foreign_key": "cmn_location.sys_id",
+          "description": "Physical or logical location of this CI."
+        },
+        "department": {
+          "type": "TEXT",
+          "foreign_key": "cmn_department.sys_id",
+          "description": "Department that owns or uses this CI."
+        },
+        "company": {
+          "type": "TEXT",
+          "foreign_key": "core_company.sys_id",
+          "description": "Company owning this CI."
+        },
+        "manufacturer": {
+          "type": "TEXT",
+          "foreign_key": "core_company.sys_id",
+          "description": "Manufacturer of this CI."
+        },
+        "vendor": {
+          "type": "TEXT",
+          "foreign_key": "core_company.sys_id",
+          "description": "Vendor from whom the CI was procured."
+        },
+        "cost_center": {
+          "type": "TEXT",
+          "foreign_key": "cmn_cost_center.sys_id",
+          "description": "Cost center for financial reporting."
+        },
+        "model_id": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_model.sys_id",
+          "description": "Product model definition for standardized attributes."
+        },
+        "asset": {
+          "type": "TEXT",
+          "foreign_key": "alm_asset.sys_id",
+          "description": "Linked asset management record."
+        },
+        "duplicate_of": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_ci.sys_id",
+          "description": "Self-referential FK to the authoritative CI if this is a duplicate."
+        },
+        "maintenance_schedule": {
+          "type": "TEXT",
+          "foreign_key": "cmn_schedule.sys_id",
+          "description": "Maintenance window schedule for this CI."
+        },
+        "schedule": {
+          "type": "TEXT",
+          "foreign_key": "cmn_schedule.sys_id",
+          "description": "Operational hours schedule for this CI."
+        },
+        "business_unit": {
+          "type": "TEXT",
+          "foreign_key": "business_unit.sys_id",
+          "description": "Business unit that owns or uses this CI."
+        },
+        "life_cycle_stage": {
+          "type": "TEXT",
+          "foreign_key": "life_cycle_stage.sys_id",
+          "description": "Current lifecycle stage (Plan, Design, Build, Operate, Retire)."
+        },
+        "life_cycle_stage_status": {
+          "type": "TEXT",
+          "foreign_key": "life_cycle_stage_status.sys_id",
+          "description": "Status within the current lifecycle stage."
+        }
+      }
+    },
+    "problem": {
+      "description": "Stores problem records representing the root cause of one or more incidents. A problem is a cause of, or a potential cause of, one or more incidents. Extends the 'task' table. Supports root cause analysis (RCA), known error tracking, and workaround documentation. Problems are often raised from recurring incidents or major incidents.",
+      "purpose": "Identify, investigate, and eliminate root causes of recurring or major incidents. Tracks problem lifecycle from logging through root cause analysis to permanent fix and closure. Linked to incidents, change requests, and known errors.",
+      "primary_key": "sys_id",
+      "extends": "task",
+      "foreign_keys": [
+        {
+          "column": "opened_by",
+          "references": "sys_user.sys_id",
+          "description": "User who logged the problem record."
+        },
+        {
+          "column": "assigned_to",
+          "references": "sys_user.sys_id",
+          "description": "User currently responsible for investigating and resolving the problem."
+        },
+        {
+          "column": "resolved_by",
+          "references": "sys_user.sys_id",
+          "description": "User who marked the problem as resolved."
+        },
+        {
+          "column": "closed_by",
+          "references": "sys_user.sys_id",
+          "description": "User who closed the problem record."
+        },
+        {
+          "column": "assignment_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Group responsible for resolving the problem."
+        },
+        {
+          "column": "fix_by",
+          "references": "sys_user.sys_id",
+          "description": "User assigned to implement the permanent fix."
+        },
+        {
+          "column": "cause_ci",
+          "references": "cmdb_ci.sys_id",
+          "description": "Configuration item identified as the root cause of the problem."
+        },
+        {
+          "column": "rfc",
+          "references": "change_request.sys_id",
+          "description": "Change request raised to implement the permanent fix for this problem."
+        },
+        {
+          "column": "duplicate_of",
+          "references": "problem.sys_id",
+          "description": "Self-referential FK used when this problem is a duplicate of another."
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "sys_user",
+          "sys_user_group",
+          "cmdb_ci",
+          "change_request"
+        ],
+        "child_tables": [
+          "incident (via problem_id)",
+          "problem (self \u2014 duplicate_of)"
+        ],
+        "sibling_tables": [
+          "task (problem extends task)"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID identifier for the problem record."
+        },
+        "number": {
+          "type": "TEXT",
+          "description": "Human-readable problem number. Format: 'PRB' followed by digits (e.g., PRB0001234). Unique and auto-generated."
+        },
+        "state": {
+          "type": "INT",
+          "description": "Current lifecycle state of the problem. Common values: 1=Open, 2=Known Error, 3=Pending Change, 4=Closed/Resolved, 7=Pending Review."
+        },
+        "problem_state": {
+          "type": "INT",
+          "description": "Extended state field mirroring or refining the 'state' field for problem-specific workflow stages. May include values for RCA in-progress, fix confirmed, etc."
+        },
+        "known_error": {
+          "type": "BOOLEAN",
+          "description": "Indicates whether this problem has been classified as a Known Error \u2014 i.e., root cause is identified but no permanent fix exists yet. Known errors are eligible for workaround documentation."
+        },
+        "major_problem": {
+          "type": "BOOLEAN",
+          "description": "Flags this problem as a major problem, typically linked to a major incident or critical service impact. Triggers enhanced visibility and escalation."
+        },
+        "confirmed_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the problem was confirmed as a known error."
+        },
+        "fix_at": {
+          "type": "TIMESTAMP",
+          "description": "Planned date/time by which the permanent fix should be implemented."
+        },
+        "resolved_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the problem was resolved (root cause fixed)."
+        },
+        "closed_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the problem record was closed after validation."
+        },
+        "reopened_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the problem was last reopened after resolution."
+        },
+        "opened_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the problem was first logged."
+        },
+        "short_description": {
+          "type": "TEXT",
+          "description": "Brief one-line summary of the problem. Used in list views and notifications."
+        },
+        "description": {
+          "type": "TEXT",
+          "description": "Detailed description of the problem, symptoms observed, and environment details."
+        },
+        "workaround": {
+          "type": "TEXT",
+          "description": "Temporary workaround steps that can be used until a permanent fix is available. Populated when known_error=true."
+        },
+        "workaround_applied": {
+          "type": "BOOLEAN",
+          "description": "Whether the workaround has been applied to affected users or systems."
+        },
+        "workaround_communicated": {
+          "type": "BOOLEAN",
+          "description": "Whether the workaround has been communicated to relevant stakeholders."
+        },
+        "fix_notes": {
+          "type": "TEXT",
+          "description": "Notes describing the permanent fix that was implemented."
+        },
+        "close_notes": {
+          "type": "TEXT",
+          "description": "Notes added during problem closure, typically summarising resolution and lessons learned."
+        },
+        "cause_notes": {
+          "type": "TEXT",
+          "description": "Root cause analysis notes explaining why the problem occurred."
+        },
+        "priority": {
+          "type": "INT",
+          "description": "Priority of the problem. Values: 1=Critical, 2=High, 3=Moderate, 4=Low. Calculated from impact and urgency."
+        },
+        "impact": {
+          "type": "INT",
+          "description": "Scope of business impact. Values: 1=Extensive/Widespread, 2=Significant/Large, 3=Moderate/Limited."
+        },
+        "urgency": {
+          "type": "INT",
+          "description": "How quickly the problem needs to be resolved. Values: 1=Critical, 2=High, 3=Medium, 4=Low."
+        },
+        "category": {
+          "type": "TEXT",
+          "description": "High-level classification of the problem (e.g., 'Hardware', 'Software', 'Network')."
+        },
+        "subcategory": {
+          "type": "TEXT",
+          "description": "More granular classification within the category."
+        },
+        "related_incidents": {
+          "type": "INT",
+          "description": "Count of incident records linked to this problem. Helps gauge the problem's breadth of impact."
+        },
+        "cause_ci": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_ci.sys_id",
+          "description": "The configuration item identified as the root cause of this problem."
+        },
+        "rfc": {
+          "type": "TEXT",
+          "foreign_key": "change_request.sys_id",
+          "description": "Change request raised to implement the permanent fix."
+        },
+        "duplicate_of": {
+          "type": "TEXT",
+          "foreign_key": "problem.sys_id",
+          "description": "If this problem is a duplicate, references the authoritative problem record."
+        },
+        "assigned_to": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User assigned to investigate and resolve the problem."
+        },
+        "assignment_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group responsible for the problem resolution effort."
+        },
+        "opened_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who created the problem record."
+        },
+        "resolved_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who resolved the problem."
+        },
+        "closed_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who closed the problem record."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username of who created this record."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username of who last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the problem record was created in the system."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of the most recent update to this record."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total number of modifications made to this record."
+        }
+      }
+    },
+    "change_request": {
+      "description": "Stores change request records that represent any addition, modification, or removal of IT infrastructure or services. Extends the 'task' table. Supports standard, normal, and emergency change workflows, CAB (Change Advisory Board) approval, risk assessment, conflict detection, and post-implementation review.",
+      "purpose": "Manage the controlled lifecycle of IT changes to minimise risk and disruption. Tracks change planning, approvals, scheduling, implementation, and post-implementation review. Linked to incidents, problems, service catalog items, and CMDB CIs.",
+      "primary_key": "sys_id",
+      "extends": "task",
+      "foreign_keys": [
+        {
+          "column": "opened_by",
+          "references": "sys_user.sys_id",
+          "description": "User who submitted the change request."
+        },
+        {
+          "column": "assigned_to",
+          "references": "sys_user.sys_id",
+          "description": "User responsible for implementing the change."
+        },
+        {
+          "column": "closed_by",
+          "references": "sys_user.sys_id",
+          "description": "User who closed the change record."
+        },
+        {
+          "column": "assignment_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Group responsible for implementing the change."
+        },
+        {
+          "column": "requested_by",
+          "references": "sys_user.sys_id",
+          "description": "Business user who requested the change."
+        },
+        {
+          "column": "cab_delegate",
+          "references": "sys_user.sys_id",
+          "description": "Delegate representing the CAB for this change."
+        },
+        {
+          "column": "category",
+          "references": null,
+          "description": "Category of the change (e.g., Software, Hardware, Network)."
+        },
+        {
+          "column": "std_change_producer_version",
+          "references": "std_change_producer_version.sys_id",
+          "description": "Standard change template version used if this is a standard change."
+        },
+        {
+          "column": "cmdb_ci",
+          "references": "cmdb_ci.sys_id",
+          "description": "Primary configuration item affected by this change."
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "sys_user",
+          "sys_user_group",
+          "cmdb_ci",
+          "std_change_producer_version"
+        ],
+        "child_tables": [
+          "incident (via caused_by/rfc)",
+          "problem (via rfc)",
+          "sc_req_item (via change requests)",
+          "change_task"
+        ],
+        "sibling_tables": [
+          "task (change_request extends task)"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID for this change request."
+        },
+        "number": {
+          "type": "TEXT",
+          "description": "Auto-generated human-readable change number. Format: 'CHG' followed by digits (e.g., CHG0012345). Unique per record."
+        },
+        "state": {
+          "type": "INT",
+          "description": "Current lifecycle state. Common values: -5=New, -4=Assess, -3=Authorize, -2=Scheduled, -1=Implement, 0=Review, 3=Closed, 4=Cancelled."
+        },
+        "type": {
+          "type": "TEXT",
+          "description": "Type of change. Values: 'standard' (pre-approved, low risk), 'normal' (full CAB review required), 'emergency' (urgent, expedited approval path)."
+        },
+        "phase": {
+          "type": "TEXT",
+          "description": "Current phase of the change workflow (e.g., 'Request', 'Review', 'Authorize', 'Scheduled', 'Implement', 'Review', 'Closed')."
+        },
+        "phase_state": {
+          "type": "TEXT",
+          "description": "State within the current phase (e.g., 'Open', 'Waiting for Approval', 'Approved', 'Rejected')."
+        },
+        "risk": {
+          "type": "INT",
+          "description": "Risk level of the change. Values: 1=Critical, 2=High, 3=Moderate, 4=Low. May be auto-calculated by the risk calculator."
+        },
+        "impact": {
+          "type": "INT",
+          "description": "Business impact of the change. Values: 1=Extensive, 2=Significant, 3=Moderate."
+        },
+        "priority": {
+          "type": "INT",
+          "description": "Priority of implementing the change. Values: 1=Critical, 2=High, 3=Moderate, 4=Low, 5=Planning."
+        },
+        "risk_impact_analysis": {
+          "type": "TEXT",
+          "description": "Free-text field for documenting the detailed risk and impact assessment narrative."
+        },
+        "justification": {
+          "type": "TEXT",
+          "description": "Business justification for why the change is needed. Required for normal and emergency changes."
+        },
+        "implementation_plan": {
+          "type": "TEXT",
+          "description": "Step-by-step plan for implementing the change, including who does what and when."
+        },
+        "backout_plan": {
+          "type": "TEXT",
+          "description": "Rollback or backout procedure if the change fails or causes unintended impact."
+        },
+        "test_plan": {
+          "type": "TEXT",
+          "description": "Test cases and validation steps to confirm successful change implementation."
+        },
+        "review_comments": {
+          "type": "TEXT",
+          "description": "Comments added during the post-implementation review phase."
+        },
+        "close_code": {
+          "type": "TEXT",
+          "description": "Outcome code at closure. Values include 'Successful', 'Successful with Issues', 'Unsuccessful', 'Cancelled'."
+        },
+        "close_notes": {
+          "type": "TEXT",
+          "description": "Notes summarising the outcome of the change at closure."
+        },
+        "short_description": {
+          "type": "TEXT",
+          "description": "Brief one-line summary of the change. Visible in list views and notifications."
+        },
+        "description": {
+          "type": "TEXT",
+          "description": "Full narrative description of what the change involves."
+        },
+        "category": {
+          "type": "TEXT",
+          "description": "Category of change (e.g., 'Software', 'Hardware', 'Network', 'Database')."
+        },
+        "subcategory": {
+          "type": "TEXT",
+          "description": "Sub-classification within the category."
+        },
+        "cab_required": {
+          "type": "BOOLEAN",
+          "description": "Whether CAB approval is required for this change. Usually true for normal changes."
+        },
+        "cab_date": {
+          "type": "TIMESTAMP",
+          "description": "Scheduled CAB meeting date at which this change will be reviewed."
+        },
+        "cab_recommendation": {
+          "type": "TEXT",
+          "description": "CAB's recommendation or decision regarding this change."
+        },
+        "start_date": {
+          "type": "TIMESTAMP",
+          "description": "Planned start date and time for change implementation."
+        },
+        "end_date": {
+          "type": "TIMESTAMP",
+          "description": "Planned end date and time for change implementation."
+        },
+        "opened_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the change request was submitted."
+        },
+        "closed_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the change was closed."
+        },
+        "work_start": {
+          "type": "TIMESTAMP",
+          "description": "Actual start time of change implementation work."
+        },
+        "work_end": {
+          "type": "TIMESTAMP",
+          "description": "Actual end time of change implementation work."
+        },
+        "on_hold": {
+          "type": "BOOLEAN",
+          "description": "Whether the change is currently on hold."
+        },
+        "on_hold_reason": {
+          "type": "TEXT",
+          "description": "Reason the change has been placed on hold."
+        },
+        "conflict_status": {
+          "type": "TEXT",
+          "description": "Status of conflict detection (e.g., 'Not Run', 'No Conflicts', 'Conflicts Detected'). Checks for scheduling or CI conflicts with other changes."
+        },
+        "conflict_last_run": {
+          "type": "TIMESTAMP",
+          "description": "Last time the conflict detection engine was run for this change."
+        },
+        "unauthorized": {
+          "type": "BOOLEAN",
+          "description": "Flags the change as unauthorized if implemented without proper approval."
+        },
+        "outside_maintenance_schedule": {
+          "type": "BOOLEAN",
+          "description": "Whether the change is scheduled outside of standard maintenance windows."
+        },
+        "cmdb_ci": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_ci.sys_id",
+          "description": "Primary configuration item affected by this change."
+        },
+        "assigned_to": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User responsible for implementing the change."
+        },
+        "assignment_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group responsible for implementing the change."
+        },
+        "requested_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who requested the change."
+        },
+        "opened_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who created the change request."
+        },
+        "closed_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who closed the change."
+        },
+        "cab_delegate": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "CAB delegate for this change."
+        },
+        "std_change_producer_version": {
+          "type": "TEXT",
+          "foreign_key": "std_change_producer_version.sys_id",
+          "description": "Template version if this is a standard change."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username who created this record."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username who last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of record creation."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of last update."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total modification count for this record."
+        },
+        "production_system": {
+          "type": "BOOLEAN",
+          "description": "Whether this change affects a production system. If true, the change may require additional approvals and risk assessment."
+        },
+        "chg_model": {
+          "type": "TEXT",
+          "description": "Change model that defines the workflow for this change request (e.g., 'Standard', 'Normal', 'Emergency'). References change model definitions."
+        },
+        "scope": {
+          "type": "INT",
+          "description": "Scope of the change. Values: 1=Enterprise, 2=Department, 3=Service, 4=Application. Determines the breadth of impact assessment."
+        },
+        "review_status": {
+          "type": "INT",
+          "description": "Post-implementation review status. Tracks whether the change outcome has been reviewed and assessed."
+        }
+      }
+    },
+    "sc_request": {
+      "description": "Stores service catalog request records. An sc_request is the top-level container for one or more catalog item orders placed by a user. Extends the 'task' table. When a user submits a catalog order, one sc_request is created, which may contain multiple sc_req_item records (one per catalog item ordered). Think of sc_request as the 'shopping cart checkout'.",
+      "purpose": "Act as the parent container for all service catalog orders. Tracks who requested, on whose behalf, and the overall status of the entire request. Aggregates requested items (sc_req_item) and their fulfillment tasks (sc_task) under a single request record.",
+      "primary_key": "sys_id",
+      "extends": "task",
+      "foreign_keys": [
+        {
+          "column": "requested_for",
+          "references": "sys_user.sys_id",
+          "description": "The user on whose behalf the catalog items were requested."
+        },
+        {
+          "column": "opened_by",
+          "references": "sys_user.sys_id",
+          "description": "User who submitted the request."
+        },
+        {
+          "column": "assigned_to",
+          "references": "sys_user.sys_id",
+          "description": "User assigned to manage or fulfil the overall request."
+        },
+        {
+          "column": "assignment_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Group assigned to manage the request."
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "sys_user",
+          "sys_user_group"
+        ],
+        "child_tables": [
+          "sc_req_item (via request field)",
+          "sc_task (indirectly via sc_req_item)"
+        ],
+        "sibling_tables": [
+          "task (sc_request extends task)"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID for this service request."
+        },
+        "number": {
+          "type": "TEXT",
+          "description": "Auto-generated request number. Format: 'REQ' followed by digits (e.g., REQ0012345). Unique and user-visible."
+        },
+        "state": {
+          "type": "INT",
+          "description": "Overall state of the request. Values: 1=Open, 2=Work in Progress, 3=Closed Complete, 4=Closed Incomplete, 7=Cancelled."
+        },
+        "request_state": {
+          "type": "TEXT",
+          "description": "Human-readable state label for the request (e.g., 'Pending Approval', 'Approved', 'In Fulfillment', 'Completed', 'Cancelled')."
+        },
+        "approval": {
+          "type": "TEXT",
+          "description": "Approval status for the overall request. Values: 'not requested', 'requested', 'approved', 'rejected'."
+        },
+        "short_description": {
+          "type": "TEXT",
+          "description": "Brief description of what was requested. May be auto-populated from catalog items."
+        },
+        "description": {
+          "type": "TEXT",
+          "description": "Detailed description of the overall request."
+        },
+        "priority": {
+          "type": "INT",
+          "description": "Priority of the request. Values: 1=Critical, 2=High, 3=Moderate, 4=Low."
+        },
+        "impact": {
+          "type": "INT",
+          "description": "Business impact of the request. Values: 1=Extensive, 2=Significant, 3=Moderate."
+        },
+        "urgency": {
+          "type": "INT",
+          "description": "Urgency of the request. Values: 1=Critical, 2=High, 3=Medium, 4=Low."
+        },
+        "price": {
+          "type": "DECIMAL",
+          "description": "Total aggregated price of all items in this request."
+        },
+        "delivery_address": {
+          "type": "TEXT",
+          "description": "Delivery address for physical items ordered via the service catalog."
+        },
+        "special_instructions": {
+          "type": "TEXT",
+          "description": "Any special handling or delivery instructions provided by the requester."
+        },
+        "opened_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the request was submitted."
+        },
+        "closed_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the request was closed."
+        },
+        "due_date": {
+          "type": "TIMESTAMP",
+          "description": "Expected fulfillment date for the overall request."
+        },
+        "on_hold": {
+          "type": "BOOLEAN",
+          "description": "Whether the request is currently on hold."
+        },
+        "on_hold_reason": {
+          "type": "TEXT",
+          "description": "Reason the request is on hold."
+        },
+        "requested_for": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "The user for whom the items are being requested (may differ from opened_by)."
+        },
+        "opened_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who submitted the request."
+        },
+        "assigned_to": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User managing the overall request."
+        },
+        "assignment_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group managing the request."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username who created this record."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username who last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of record creation."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of last update."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total modification count."
+        }
+      }
+    },
+    "sc_req_item": {
+      "description": "Stores individual requested catalog item records. Each sc_req_item represents a single catalog item (product or service) within a parent sc_request. Extends the 'task' table. For example, if a user orders a laptop and a software license in one request, two sc_req_item records are created under the same sc_request. Tracks item-level approvals, quantity, pricing, and fulfillment status.",
+      "purpose": "Represent and track each individual catalog item ordered within a service request. Manages item-level state, approval, pricing, and association with the fulfillment workflow tasks (sc_task). Acts as the link between the user's order (sc_request) and the catalog item definition (sc_cat_item).",
+      "primary_key": "sys_id",
+      "extends": "task",
+      "foreign_keys": [
+        {
+          "column": "request",
+          "references": "sc_request.sys_id",
+          "description": "Parent service request that contains this item."
+        },
+        {
+          "column": "cat_item",
+          "references": "sc_cat_item.sys_id",
+          "description": "The catalog item definition that was ordered."
+        },
+        {
+          "column": "requested_for",
+          "references": "sys_user.sys_id",
+          "description": "User for whom this item is being fulfilled."
+        },
+        {
+          "column": "opened_by",
+          "references": "sys_user.sys_id",
+          "description": "User who placed the order for this item."
+        },
+        {
+          "column": "assigned_to",
+          "references": "sys_user.sys_id",
+          "description": "User assigned to fulfil this item."
+        },
+        {
+          "column": "assignment_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Group assigned to fulfil this item."
+        },
+        {
+          "column": "billable_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Group to whom the cost of this item is billed."
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "sc_request",
+          "sc_cat_item",
+          "sys_user",
+          "sys_user_group"
+        ],
+        "child_tables": [
+          "sc_task (via request_item)"
+        ],
+        "sibling_tables": [
+          "task (sc_req_item extends task)"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID for this requested item record."
+        },
+        "number": {
+          "type": "TEXT",
+          "description": "Auto-generated item number. Format: 'RITM' followed by digits (e.g., RITM0045678). User-visible and unique."
+        },
+        "state": {
+          "type": "INT",
+          "description": "Fulfillment state of this item. Values: 1=Open, 2=Work in Progress, 3=Closed Complete, 4=Closed Incomplete, 7=Cancelled."
+        },
+        "stage": {
+          "type": "TEXT",
+          "description": "Current stage in the item fulfillment pipeline (e.g., 'Request Approved', 'Fulfillment', 'Waiting for Delivery', 'Closed Complete')."
+        },
+        "approval": {
+          "type": "TEXT",
+          "description": "Item-level approval status. Values: 'not requested', 'requested', 'approved', 'rejected'. Independent of request-level approval."
+        },
+        "short_description": {
+          "type": "TEXT",
+          "description": "Brief description of the catalog item ordered. Often auto-populated from the catalog item name."
+        },
+        "description": {
+          "type": "TEXT",
+          "description": "Detailed description of what was ordered and any relevant notes."
+        },
+        "quantity": {
+          "type": "INT",
+          "description": "Number of units ordered for this catalog item."
+        },
+        "price": {
+          "type": "DECIMAL",
+          "description": "Unit price of the catalog item at the time of ordering."
+        },
+        "recurring_price": {
+          "type": "DECIMAL",
+          "description": "Recurring periodic cost for subscription-based catalog items (e.g., monthly software license fee)."
+        },
+        "recurring_frequency": {
+          "type": "TEXT",
+          "description": "Frequency of the recurring charge. Values: 'monthly', 'quarterly', 'annually'."
+        },
+        "priority": {
+          "type": "INT",
+          "description": "Priority for fulfillment. Values: 1=Critical, 2=High, 3=Moderate, 4=Low."
+        },
+        "due_date": {
+          "type": "TIMESTAMP",
+          "description": "Expected fulfillment date for this specific item."
+        },
+        "opened_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this item was added to the request."
+        },
+        "closed_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this item was closed/fulfilled."
+        },
+        "delivery_plan": {
+          "type": "TEXT",
+          "description": "Execution plan reference for delivering this catalog item."
+        },
+        "cat_item": {
+          "type": "TEXT",
+          "foreign_key": "sc_cat_item.sys_id",
+          "description": "The catalog item definition that was ordered."
+        },
+        "request": {
+          "type": "TEXT",
+          "foreign_key": "sc_request.sys_id",
+          "description": "Parent request record that this item belongs to."
+        },
+        "requested_for": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User for whom this item is being fulfilled."
+        },
+        "opened_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who placed the order."
+        },
+        "assigned_to": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User assigned to fulfil this item."
+        },
+        "assignment_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group responsible for fulfilling this item."
+        },
+        "billable_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group charged for the cost of this item."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username who created this record."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username who last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of record creation."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of last update."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total modification count."
+        },
+        "order_guide": {
+          "type": "TEXT",
+          "description": "Reference to the order guide that bundled this item with other catalog items. Null if the item was ordered individually."
+        },
+        "configuration_item": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_ci.sys_id",
+          "description": "Configuration item associated with or provisioned by this requested item."
+        },
+        "billable": {
+          "type": "BOOLEAN",
+          "description": "Whether this item is billable to the requesting department or cost center."
+        }
+      }
+    },
+    "sc_task": {
+      "description": "Stores fulfillment task records generated from service catalog requested items (sc_req_item). Each sc_task represents a discrete unit of work that must be completed to fulfil a catalog item. Multiple sc_tasks may be generated per sc_req_item based on the catalog item's workflow. Extends the 'task' table.",
+      "purpose": "Break down catalog item fulfillment into specific actionable tasks assigned to individuals or groups. Each task tracks its own state, assignment, and instructions independently within the parent item's fulfillment flow.",
+      "primary_key": "sys_id",
+      "extends": "task",
+      "foreign_keys": [
+        {
+          "column": "request_item",
+          "references": "sc_req_item.sys_id",
+          "description": "The requested item (RITM) this task belongs to."
+        },
+        {
+          "column": "request",
+          "references": "sc_request.sys_id",
+          "description": "The parent request this task is ultimately linked to."
+        },
+        {
+          "column": "assigned_to",
+          "references": "sys_user.sys_id",
+          "description": "User assigned to complete this fulfillment task."
+        },
+        {
+          "column": "assignment_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Group assigned to complete this task."
+        },
+        {
+          "column": "opened_by",
+          "references": "sys_user.sys_id",
+          "description": "User who created this task (usually system-generated)."
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "sc_req_item",
+          "sc_request",
+          "sys_user",
+          "sys_user_group"
+        ],
+        "child_tables": [],
+        "sibling_tables": [
+          "task (sc_task extends task)"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID for this fulfillment task."
+        },
+        "number": {
+          "type": "TEXT",
+          "description": "Auto-generated task number. Format: 'SCTASK' followed by digits (e.g., SCTASK0012345)."
+        },
+        "state": {
+          "type": "INT",
+          "description": "Task state. Values: 1=Open, 2=Work in Progress, 3=Closed Complete, 4=Closed Incomplete, 7=Cancelled."
+        },
+        "short_description": {
+          "type": "TEXT",
+          "description": "Brief description of the fulfillment task. Often auto-generated from the catalog item workflow."
+        },
+        "description": {
+          "type": "TEXT",
+          "description": "Detailed instructions for completing this fulfillment task."
+        },
+        "instructions": {
+          "type": "TEXT",
+          "description": "Step-by-step instructions from the catalog item workflow stage for the assignee."
+        },
+        "priority": {
+          "type": "INT",
+          "description": "Task priority. Values: 1=Critical, 2=High, 3=Moderate, 4=Low."
+        },
+        "order": {
+          "type": "INT",
+          "description": "Sequence order of this task within the parent item's fulfillment workflow."
+        },
+        "approval": {
+          "type": "TEXT",
+          "description": "Approval status for this specific task if it requires approval before proceeding."
+        },
+        "opened_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this task was created."
+        },
+        "closed_at": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this task was completed or closed."
+        },
+        "due_date": {
+          "type": "TIMESTAMP",
+          "description": "Expected completion date for this task."
+        },
+        "close_notes": {
+          "type": "TEXT",
+          "description": "Notes entered when completing or closing this task."
+        },
+        "work_notes": {
+          "type": "TEXT",
+          "description": "Internal work notes added by the assignee during task execution."
+        },
+        "request_item": {
+          "type": "TEXT",
+          "foreign_key": "sc_req_item.sys_id",
+          "description": "The RITM this task is fulfilling."
+        },
+        "request": {
+          "type": "TEXT",
+          "foreign_key": "sc_request.sys_id",
+          "description": "The parent REQ this task is ultimately linked to."
+        },
+        "assigned_to": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User assigned to complete this task."
+        },
+        "assignment_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group assigned to complete this task."
+        },
+        "opened_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who created this task."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username who created this record."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username who last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of record creation."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of last update."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total modification count."
+        }
+      }
+    },
+    "sys_user_grmember": {
+      "description": "Junction table that stores the many-to-many relationship between users (sys_user) and user groups (sys_user_group). Each record represents one user's membership in one group. This is a flat membership table \u2014 it does not store nested group memberships directly. Used extensively in assignment, approval routing, and access control.",
+      "purpose": "Track which users belong to which groups. Enables group-based routing of tasks, approvals, notifications, and access control decisions. Queried frequently in ITSM workflows to resolve 'members of group X' for assignment or escalation.",
+      "primary_key": "sys_id",
+      "extends": null,
+      "foreign_keys": [
+        {
+          "column": "user",
+          "references": "sys_user.sys_id",
+          "description": "The user who is a member of the group."
+        },
+        {
+          "column": "group",
+          "references": "sys_user_group.sys_id",
+          "description": "The group that the user belongs to."
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "sys_user",
+          "sys_user_group"
+        ],
+        "child_tables": [],
+        "sibling_tables": []
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID for this group membership record."
+        },
+        "user": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Reference to the user who is a member of the group. Core FK in this table."
+        },
+        "group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Reference to the group this user belongs to. Core FK in this table."
+        },
+        "manager": {
+          "type": "BOOLEAN",
+          "description": "Whether this user is the manager of the group. Group managers often have elevated permissions for their group's tasks and approvals."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username who created this membership record."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username who last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this group membership was established."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of the last update to this membership record."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total modification count."
+        }
+      }
+    },
+    "metric_instance": {
+      "description": "Stores individual metric measurement instances for ITSM records. A metric_instance records a single data point of a defined metric (from metric_definition) for a specific task or record at a specific time. Used to track KPIs such as response times, resolution times, customer satisfaction scores, and operational counts over time.",
+      "purpose": "Capture discrete metric measurements tied to ITSM tasks or CIs. Enables time-series KPI tracking, SLA performance analytics, trend analysis, and operational reporting. Each record is one measurement of one metric for one target record.",
+      "primary_key": "sys_id",
+      "extends": null,
+      "foreign_keys": [
+        {
+          "column": "definition",
+          "references": "metric_definition.sys_id",
+          "description": "The metric definition that specifies what is being measured and how."
+        },
+        {
+          "column": "task",
+          "references": "task.sys_id",
+          "description": "The task or record this metric measurement is associated with."
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "metric_definition",
+          "task"
+        ],
+        "child_tables": [],
+        "sibling_tables": []
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID for this metric instance record."
+        },
+        "definition": {
+          "type": "TEXT",
+          "foreign_key": "metric_definition.sys_id",
+          "description": "Reference to the metric definition that defines the KPI being measured (e.g., 'Mean Time to Resolve', 'First Contact Resolution')."
+        },
+        "task": {
+          "type": "TEXT",
+          "foreign_key": "task.sys_id",
+          "description": "The specific task or record this measurement applies to."
+        },
+        "table": {
+          "type": "TEXT",
+          "description": "Name of the source table that the target record belongs to (e.g., 'incident', 'problem', 'change_request'). Enables polymorphic metric tracking."
+        },
+        "id": {
+          "type": "TEXT",
+          "description": "sys_id of the record being measured, redundant with 'task' but used for cross-table metric tracking where target may not be a task subtype."
+        },
+        "value": {
+          "type": "DECIMAL",
+          "description": "The numeric measurement value for this metric instance (e.g., resolution time in seconds, satisfaction score 1\u20135)."
+        },
+        "value_field": {
+          "type": "TEXT",
+          "description": "The source field on the target record from which this metric value was derived."
+        },
+        "start": {
+          "type": "TIMESTAMP",
+          "description": "Start timestamp for the measurement window (for duration-based metrics like MTTR)."
+        },
+        "end": {
+          "type": "TIMESTAMP",
+          "description": "End timestamp for the measurement window."
+        },
+        "date": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this metric instance was recorded."
+        },
+        "field": {
+          "type": "TEXT",
+          "description": "Name of the specific field on the target record being measured or monitored."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username who created this metric instance."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username who last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of record creation."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of last update."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total modification count."
+        }
+      }
+    },
+    "cmdb_rel_ci": {
+      "description": "Stores directional relationship records between Configuration Items (CIs) in the CMDB. Each record defines one typed relationship between a parent CI and a child CI. Relationships are typed using cmdb_rel_type definitions (e.g., 'Runs on::Runs', 'Depends on::Used by', 'Hosted on::Hosts'). Enables graph-based dependency mapping of the IT infrastructure.",
+      "purpose": "Model the topology and dependencies of the IT infrastructure in the CMDB. Enables impact analysis (what will break if this CI fails?), dependency mapping, service mapping, and root cause analysis. The directed relationship model allows traversal of the CI graph in both directions.",
+      "primary_key": "sys_id",
+      "extends": null,
+      "foreign_keys": [
+        {
+          "column": "parent",
+          "references": "cmdb_ci.sys_id",
+          "description": "The CI at the 'from' end of the relationship (e.g., the application that 'runs on' a server)."
+        },
+        {
+          "column": "child",
+          "references": "cmdb_ci.sys_id",
+          "description": "The CI at the 'to' end of the relationship (e.g., the server that the application runs on)."
+        },
+        {
+          "column": "type",
+          "references": "cmdb_rel_type.sys_id",
+          "description": "The relationship type definition specifying the nature of the parent-child relationship."
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "cmdb_ci (as parent)",
+          "cmdb_ci (as child)",
+          "cmdb_rel_type"
+        ],
+        "child_tables": [],
+        "sibling_tables": []
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID for this CI relationship record."
+        },
+        "parent": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_ci.sys_id",
+          "description": "The upstream or source CI in the relationship. For example, in 'App Runs on Server', the App is the parent."
+        },
+        "child": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_ci.sys_id",
+          "description": "The downstream or target CI in the relationship. For example, in 'App Runs on Server', the Server is the child."
+        },
+        "type": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_rel_type.sys_id",
+          "description": "The relationship type defining the semantic meaning of the connection (e.g., 'Runs on', 'Depends on', 'Hosted on', 'Connected to', 'Virtualizes')."
+        },
+        "percent_outage": {
+          "type": "DECIMAL",
+          "description": "Estimated percentage of outage impact on the parent CI if the child CI fails. Used in impact analysis and risk scoring."
+        },
+        "connection_strength": {
+          "type": "TEXT",
+          "description": "Qualitative strength of the dependency (e.g., 'Strong', 'Weak', 'Unknown'). Influences impact propagation calculations."
+        },
+        "port": {
+          "type": "TEXT",
+          "description": "Network port used for the connection between the two CIs (relevant for network or application layer relationships)."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username who created this relationship record (or 'system' if auto-discovered)."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username who last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this CI relationship was created."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of last update."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total modification count."
+        }
+      }
+    },
+    "sys_journal_field": {
+      "description": "Stores journal (activity log) entries for task records. Each row is a single work note, comment, or additional comment entry appended to a task. Journal fields are append-only in the UI \u2014 they do not overwrite previous entries. This table is the backing store for the 'Work notes', 'Additional comments (Customer visible)', and similar journal-type fields across all task-derived tables.",
+      "purpose": "Provide a complete, immutable audit trail of all textual updates made to tasks, incidents, problems, and other records. Used for compliance auditing, root-cause timeline reconstruction, SLA evidence, customer communication history, and knowledge mining.",
+      "primary_key": "sys_id",
+      "extends": null,
+      "foreign_keys": [
+        {
+          "column": "element_id",
+          "references": "task.sys_id",
+          "description": "The sys_id of the record this journal entry belongs to (typically a task, incident, problem, or change_request)."
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "task",
+          "incident",
+          "problem",
+          "change_request",
+          "sc_request",
+          "sc_req_item",
+          "sc_task"
+        ],
+        "child_tables": [],
+        "sibling_tables": [],
+        "notes": "The 'name' column identifies which table the journal entry belongs to (e.g., 'incident', 'problem'). The 'element' column identifies the field type (e.g., 'work_notes', 'comments'). Together with element_id they form a polymorphic FK pattern."
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID for this journal entry."
+        },
+        "element_id": {
+          "type": "TEXT",
+          "foreign_key": "task.sys_id",
+          "description": "The sys_id of the parent record (task, incident, etc.) this journal entry is attached to. Acts as a polymorphic foreign key \u2014 the actual target table is identified by the 'name' column."
+        },
+        "name": {
+          "type": "TEXT",
+          "description": "The table name the parent record belongs to (e.g., 'incident', 'problem', 'change_request', 'sc_task'). Used together with element_id to identify the parent record."
+        },
+        "element": {
+          "type": "TEXT",
+          "description": "The journal field name this entry represents. Common values: 'work_notes' (internal IT notes), 'comments' (customer-visible notes), 'additional_comments'. Determines visibility scope."
+        },
+        "value": {
+          "type": "TEXT",
+          "description": "The actual text content of this journal entry. Contains the work note, comment, or update text. May include timestamps and user attribution inline."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username of who wrote this journal entry."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this journal entry was created. This is effectively the 'posted at' time for the note."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username who last updated this entry (rare \u2014 journal entries are typically immutable)."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of last update."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total modification count."
+        }
+      }
+    },
+    "cmdb_ci_service": {
+      "description": "Stores Business Service Configuration Items (CIs) in the CMDB. A Business Service represents an IT or business service delivered to users or customers \u2014 such as 'Email', 'ERP', 'VPN', or 'HR Portal'. Extends 'cmdb_ci', which in turn is a core CMDB record. Business services are the top-level nodes in service maps and are the primary way incidents, changes, and problems are linked to the services they impact. Each record defines a named service, its ownership, support structure, operational status, and relationships to underlying infrastructure CIs.",
+      "purpose": "Model and track IT and business services as first-class Configuration Items in the CMDB. Enables service impact analysis (which incidents affect which services), service dependency mapping, SLA assignment by service, business service health dashboards, and reporting on service availability. Acts as the bridge between technical infrastructure CIs and the business outcomes they support.",
+      "primary_key": "sys_id",
+      "extends": "cmdb_ci",
+      "foreign_keys": [
+        {
+          "column": "owned_by",
+          "references": "sys_user.sys_id",
+          "description": "Business owner of this service \u2014 typically a manager or service owner accountable for the service's quality and availability."
+        },
+        {
+          "column": "assigned_to",
+          "references": "sys_user.sys_id",
+          "description": "Technical owner or primary contact responsible for day-to-day operations of this service."
+        },
+        {
+          "column": "managed_by",
+          "references": "sys_user.sys_id",
+          "description": "User who manages operational activities and escalations for this service."
+        },
+        {
+          "column": "supported_by",
+          "references": "sys_user.sys_id",
+          "description": "User providing front-line technical support for this service."
+        },
+        {
+          "column": "assignment_group",
+          "references": "sys_user_group.sys_id",
+          "description": "IT group responsible for supporting and resolving issues with this service."
+        },
+        {
+          "column": "support_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Group designated to provide day-to-day support for this service."
+        },
+        {
+          "column": "change_control",
+          "references": "sys_user_group.sys_id",
+          "description": "Group that reviews and approves changes affecting this service."
+        },
+        {
+          "column": "managed_by_group",
+          "references": "sys_user_group.sys_id",
+          "description": "Group responsible for managing the service's operations."
+        },
+        {
+          "column": "busines_criticality",
+          "references": null,
+          "description": "Criticality level of this service to the business. Not a FK \u2014 stored as an integer choice value (e.g., 1=Most Critical, 2=Somewhat Critical, etc.)."
+        },
+        {
+          "column": "company",
+          "references": "core_company.sys_id",
+          "description": "Company or organizational entity that owns this service."
+        },
+        {
+          "column": "department",
+          "references": "cmn_department.sys_id",
+          "description": "Department that owns or is primarily served by this service."
+        },
+        {
+          "column": "location",
+          "references": "cmn_location.sys_id",
+          "description": "Primary physical or logical location associated with this service."
+        },
+        {
+          "column": "business_unit",
+          "references": "business_unit.sys_id",
+          "description": "Business unit that owns or uses this service."
+        },
+        {
+          "column": "service_classification",
+          "references": null,
+          "description": "Classification of the service type. Not a FK \u2014 choice field with values like 'Business Service', 'Technical Service', 'Shared Service', 'Application Service'."
+        },
+        {
+          "column": "maintenance_schedule",
+          "references": "cmn_schedule.sys_id",
+          "description": "Schedule defining planned maintenance windows for this service."
+        },
+        {
+          "column": "schedule",
+          "references": "cmn_schedule.sys_id",
+          "description": "Operational hours schedule defining when this service is expected to be available."
+        },
+        {
+          "column": "duplicate_of",
+          "references": "cmdb_ci_service.sys_id",
+          "description": "Self-referential FK pointing to the canonical service record if this is a duplicate entry."
+        },
+        {
+          "column": "parent_service",
+          "references": "cmdb_ci_service.sys_id",
+          "description": "Self-referential FK to the parent service in a service hierarchy. Enables modelling composite services made up of sub-services."
+        },
+        {
+          "column": "life_cycle_stage",
+          "references": "life_cycle_stage.sys_id",
+          "description": "Current lifecycle stage of the service (e.g., Plan, Design, Build, Operate, Retire)."
+        },
+        {
+          "column": "life_cycle_stage_status",
+          "references": "life_cycle_stage_status.sys_id",
+          "description": "Detailed status within the current lifecycle stage."
+        }
+      ],
+      "relationships": {
+        "parent_tables": [
+          "cmdb_ci (cmdb_ci_service extends cmdb_ci)",
+          "sys_user",
+          "sys_user_group",
+          "core_company",
+          "cmn_department",
+          "cmn_location",
+          "business_unit",
+          "cmn_schedule"
+        ],
+        "child_tables": [
+          "cmdb_ci_service (self \u2014 parent_service)",
+          "cmdb_rel_ci (this service as parent or child CI in relationships)"
+        ],
+        "sibling_tables": [
+          "cmdb_ci (cmdb_ci_service is a specialisation of cmdb_ci)"
+        ],
+        "referenced_by": [
+          "task (business_service \u2192 cmdb_ci_service.sys_id)",
+          "incident (via task.business_service)",
+          "change_request (via task.business_service)",
+          "problem (via task.business_service)",
+          "task_sla (via task.business_service)"
+        ],
+        "self_referential": [
+          "duplicate_of",
+          "parent_service"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID identifying this Business Service CI record."
+        },
+        "name": {
+          "type": "TEXT",
+          "description": "Display name of the business service (e.g., 'Email', 'SAP ERP', 'VPN', 'HR Portal'). This is the name that appears on incidents and tasks as the impacted service."
+        },
+        "sys_class_name": {
+          "type": "TEXT",
+          "description": "ServiceNow class name for this record. Always 'cmdb_ci_service' for direct records, or a subclass such as 'cmdb_ci_service_business' or 'cmdb_ci_service_auto' for specialised service types."
+        },
+        "sys_class_path": {
+          "type": "TEXT",
+          "description": "Full dotted class hierarchy path indicating this record's position in the CI class tree (e.g., '/cmdb/cmdb_ci/cmdb_ci_service')."
+        },
+        "service_classification": {
+          "type": "TEXT",
+          "description": "Category of service type. Common values: 'Business Service' (end-user-facing), 'Technical Service' (infrastructure-level), 'Shared Service' (cross-departmental), 'Application Service' (software application). Drives reporting segmentation and service map display."
+        },
+        "busines_criticality": {
+          "type": "INT",
+          "description": "Business criticality of this service. Typical values: 1=Most Critical, 2=Somewhat Critical, 3=Moderately Critical, 4=Less Critical, 5=Not Critical. Note: field name has a typo in ServiceNow's default schema ('busines' not 'business'). Drives priority and escalation rules."
+        },
+        "operational_status": {
+          "type": "INT",
+          "description": "Current operational state of the service. Values: 1=Operational, 2=Non-Operational, 3=Repair in Progress, 4=DR Standby, 5=Ready, 6=Retired. Drives health dashboards and service availability reporting."
+        },
+        "install_status": {
+          "type": "INT",
+          "description": "Deployment lifecycle status of this service. Values: 1=Installed/Active, 2=On Order, 3=In Maintenance, 4=Pending Install, 5=Retired, 6=Stolen, 7=Absent. Controls whether the service appears as a selectable option on incidents and tasks."
+        },
+        "environment": {
+          "type": "TEXT",
+          "description": "The environment in which this service operates. Common values: 'Production', 'Development', 'Test', 'Staging', 'Disaster Recovery'. Used to filter services relevant to production incidents."
+        },
+        "short_description": {
+          "type": "TEXT",
+          "description": "Brief one-line summary of what this service does, who it serves, and its scope. Displayed in list views and tooltips."
+        },
+        "description": {
+          "type": "TEXT",
+          "description": "Detailed description of the service, including its business purpose, user population, key capabilities, and any operational notes."
+        },
+        "comments": {
+          "type": "TEXT",
+          "description": "Free-form notes field for general-purpose operational or administrative comments about this service record."
+        },
+        "attributes": {
+          "type": "TEXT",
+          "description": "Serialized additional attributes specific to this service instance that don't map to standard columns."
+        },
+        "service_status": {
+          "type": "TEXT",
+          "description": "Current availability or health status of the service. May reflect real-time monitoring data. Values include: 'OK', 'Degraded', 'Down', 'Maintenance'."
+        },
+        "used_for": {
+          "type": "TEXT",
+          "description": "Indicates whether this service is used for 'Production', 'Staging', 'QA', 'Testing', or 'Development' purposes. Helps distinguish live services from non-production ones."
+        },
+        "unit_description": {
+          "type": "TEXT",
+          "description": "Description of the unit or context in which this service is measured or consumed (e.g., 'per user', 'per transaction', 'per instance')."
+        },
+        "portfolio_status": {
+          "type": "TEXT",
+          "description": "Status of this service within the IT service portfolio. Values: 'Pipeline' (proposed), 'Catalog' (active in catalog), 'Retired'. Drives service lifecycle management and portfolio planning."
+        },
+        "version": {
+          "type": "TEXT",
+          "description": "Version identifier for this service or its underlying application. Useful for tracking which release of a service is currently live."
+        },
+        "justification": {
+          "type": "TEXT",
+          "description": "Business justification for the existence of this service. Often required for portfolio reviews or regulatory compliance."
+        },
+        "notes": {
+          "type": "TEXT",
+          "description": "Internal operational notes relevant to this service. Not customer-facing."
+        },
+        "owned_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Business or service owner accountable for this service's performance and SLA compliance."
+        },
+        "assigned_to": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User technically responsible for the day-to-day operation of this service."
+        },
+        "managed_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User who manages this service's operations, escalations, and service reviews."
+        },
+        "supported_by": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "User providing technical support for this service."
+        },
+        "assignment_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "IT group responsible for handling incidents, changes, and requests related to this service."
+        },
+        "support_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Support team group for this service."
+        },
+        "change_control": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group that must approve changes affecting this service."
+        },
+        "managed_by_group": {
+          "type": "TEXT",
+          "foreign_key": "sys_user_group.sys_id",
+          "description": "Group managing ongoing operations for this service."
+        },
+        "company": {
+          "type": "TEXT",
+          "foreign_key": "core_company.sys_id",
+          "description": "Company that owns this service."
+        },
+        "department": {
+          "type": "TEXT",
+          "foreign_key": "cmn_department.sys_id",
+          "description": "Department that owns or is the primary consumer of this service."
+        },
+        "location": {
+          "type": "TEXT",
+          "foreign_key": "cmn_location.sys_id",
+          "description": "Primary physical or logical location for this service."
+        },
+        "business_unit": {
+          "type": "TEXT",
+          "foreign_key": "business_unit.sys_id",
+          "description": "Business unit that owns or funds this service."
+        },
+        "parent_service": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_ci_service.sys_id",
+          "description": "Self-referential FK linking this service to a parent service. Used to model hierarchical service structures (e.g., 'ERP' as parent of 'SAP Finance Module' and 'SAP HR Module')."
+        },
+        "duplicate_of": {
+          "type": "TEXT",
+          "foreign_key": "cmdb_ci_service.sys_id",
+          "description": "Self-referential FK pointing to the authoritative record if this service entry is identified as a duplicate."
+        },
+        "maintenance_schedule": {
+          "type": "TEXT",
+          "foreign_key": "cmn_schedule.sys_id",
+          "description": "Schedule that defines planned maintenance windows for this service. During these windows, SLA timers may be paused."
+        },
+        "schedule": {
+          "type": "TEXT",
+          "foreign_key": "cmn_schedule.sys_id",
+          "description": "Operational hours schedule defining when this service is expected to be available (e.g., 24x7, business hours only)."
+        },
+        "life_cycle_stage": {
+          "type": "TEXT",
+          "foreign_key": "life_cycle_stage.sys_id",
+          "description": "Current lifecycle stage of the service (e.g., Plan, Design, Build, Operate, Retire)."
+        },
+        "life_cycle_stage_status": {
+          "type": "TEXT",
+          "foreign_key": "life_cycle_stage_status.sys_id",
+          "description": "Status within the current lifecycle stage."
+        },
+        "attested": {
+          "type": "BOOLEAN",
+          "description": "Whether the accuracy of this service record has been formally attested/verified by the owner."
+        },
+        "attestation_status": {
+          "type": "TEXT",
+          "description": "Current attestation status of this service record. Values: 'Certified', 'Unverified', 'Attention Required'."
+        },
+        "attestation_score": {
+          "type": "INT",
+          "description": "Numeric completeness/accuracy score for this CI record based on how many required fields are populated."
+        },
+        "monitor": {
+          "type": "BOOLEAN",
+          "description": "Whether this service is being actively monitored by a monitoring or event management tool."
+        },
+        "skip_sync": {
+          "type": "BOOLEAN",
+          "description": "If true, this service CI is excluded from automated discovery or synchronisation updates."
+        },
+        "first_discovered": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this service was first discovered or created by an automated process."
+        },
+        "last_discovered": {
+          "type": "TIMESTAMP",
+          "description": "Most recent timestamp when an automated discovery tool verified or refreshed this service record."
+        },
+        "attested_date": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when the most recent attestation review was completed."
+        },
+        "start_date": {
+          "type": "TIMESTAMP",
+          "description": "Date when this service became or is expected to become operational."
+        },
+        "end_date": {
+          "type": "TIMESTAMP",
+          "description": "Date when this service is expected to be or was retired. Populated during decommissioning."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username of the person or process that created this service record."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username of the person or process that last updated this record."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this service CI record was first created."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of the most recent update to this record."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total number of times this record has been modified. Useful for detecting frequently changing or disputed records."
+        }
+      }
+    },
+    "sys_choice": {
+      "description": "The global choice/dropdown options table for all ServiceNow tables and fields. Every field in ServiceNow that renders as a dropdown, select box, or choice list (e.g., incident state, priority, category, hold reason) has its available options stored as rows in this table. Each row defines one selectable option for a specific field on a specific table, including the display label, internal value, sequence order, language, and whether it is currently active or inactive. This is the single source of truth for all choice field metadata across the entire platform.",
+      "purpose": "Centralise the management of all dropdown/choice field options across every ServiceNow table. Enables administrators to add, modify, rename, reorder, or deactivate choice values without schema changes. Supports multi-language localisations of choice labels (one row per language per option), choice inheritance for tables that extend others, and controlled vocabulary enforcement across ITSM processes. Heavily used in reporting to decode numeric or short-code field values back into human-readable labels.",
+      "primary_key": "sys_id",
+      "extends": null,
+      "foreign_keys": [],
+      "relationships": {
+        "parent_tables": [],
+        "child_tables": [],
+        "sibling_tables": [],
+        "referenced_by": [
+          "incident (incident_state, hold_reason, severity, notify, category, subcategory, close_code)",
+          "task (state, priority, impact, urgency)",
+          "change_request (state, type, risk, category)",
+          "problem (state, problem_state)",
+          "cmdb_ci (install_status, operational_status)",
+          "cmdb_ci_service (service_classification, busines_criticality, operational_status, install_status, portfolio_status)",
+          "sc_request (state, approval)",
+          "sc_req_item (state, approval)",
+          "sc_task (state)"
+        ],
+        "notes": "sys_choice has no FK columns itself. Its relationship to other tables is polymorphic \u2014 the 'name' column identifies the target table and the 'element' column identifies the field. To decode a choice value for incident.incident_state, query: WHERE name = 'incident' AND element = 'incident_state' AND language = 'en' AND value = '<the stored integer or code>'."
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique 32-character GUID for this choice option row."
+        },
+        "name": {
+          "type": "TEXT",
+          "description": "The table name this choice option belongs to (e.g., 'incident', 'task', 'change_request', 'cmdb_ci', 'sc_req_item'). Acts as the first component of the polymorphic reference to the target field. For choice options inherited from a parent table (e.g., task), child tables (e.g., incident) may share the same 'name = task' rows unless overridden."
+        },
+        "element": {
+          "type": "TEXT",
+          "description": "The field name on the target table that this choice option applies to (e.g., 'state', 'priority', 'category', 'incident_state', 'hold_reason', 'close_code'). Combined with 'name', uniquely identifies the choice list this row belongs to."
+        },
+        "value": {
+          "type": "TEXT",
+          "description": "The internal stored value for this choice option \u2014 the actual value written to the database when this option is selected. May be an integer string (e.g., '1', '2', '3') for numeric choice fields like state and priority, or a meaningful string code (e.g., 'hardware', 'software', 'network') for text-based choice fields like category. This is the value present in other tables' columns, not the display label."
+        },
+        "label": {
+          "type": "TEXT",
+          "description": "The human-readable display label shown to users in the UI dropdown for this option (e.g., 'New', 'In Progress', 'Resolved', 'On Hold'). This is what analysts and users see \u2014 the 'value' column is what gets stored. Label may vary by language (see 'language' column)."
+        },
+        "sequence": {
+          "type": "INT",
+          "description": "Numeric ordering of this choice option within its dropdown list. Lower values appear higher in the list. Controls the visual sort order of options presented to users. Gaps are intentional to allow inserting new options between existing ones without resequencing all rows."
+        },
+        "language": {
+          "type": "TEXT",
+          "description": "ISO 639-1 language code for this choice label (e.g., 'en' for English, 'fr' for French, 'de' for German, 'ja' for Japanese). Multiple rows with the same name/element/value combination exist when the platform is configured for multiple languages \u2014 one per language. For single-language deployments, all rows will have 'en'."
+        },
+        "inactive": {
+          "type": "BOOLEAN",
+          "description": "Whether this choice option has been deactivated by an administrator. Inactive choices (true) are hidden from the UI dropdown so users cannot select them for new records, but they are preserved in this table so that existing records that already hold this value remain decodeable. Always filter on inactive = false when building active option lookups."
+        },
+        "hint": {
+          "type": "TEXT",
+          "description": "Optional tooltip or helper text shown to the user when they hover over this option in the UI. Provides additional context about when to select this choice."
+        },
+        "dependent_value": {
+          "type": "TEXT",
+          "description": "Used for cascading/dependent choice lists. When a field's available choices depend on the value of another field, this column stores the parent field's value that must be selected for this choice to appear. For example, subcategory choices may have a dependent_value equal to a category value, so only relevant subcategories are shown for the selected category."
+        },
+        "sys_created_by": {
+          "type": "TEXT",
+          "description": "Username of the person or process that created this choice option row. System-default choices typically show 'system'; custom choices show the admin's username."
+        },
+        "sys_updated_by": {
+          "type": "TEXT",
+          "description": "Username of the person or process that last updated this choice row (e.g., relabelled, reordered, or deactivated it)."
+        },
+        "sys_created_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp when this choice option was originally created."
+        },
+        "sys_updated_on": {
+          "type": "TIMESTAMP",
+          "description": "Timestamp of the most recent update to this choice row."
+        },
+        "sys_mod_count": {
+          "type": "INT",
+          "description": "Total number of modifications made to this choice row since creation."
+        }
+      }
+    },
+    "cmn_department": {
+      "description": "Represents an organizational department within a company. Used for tracking where users belong, cost center allocation, and CI ownership.",
+      "purpose": "Group users and assets by functional business unit or department.",
+      "primary_key": "sys_id",
+      "foreign_keys": [
+        {
+          "column": "company",
+          "references": "core_company.sys_id",
+          "description": "Company this department belongs to"
+        },
+        {
+          "column": "dept_head",
+          "references": "sys_user.sys_id",
+          "description": "The head or manager of the department"
+        },
+        {
+          "column": "parent",
+          "references": "cmn_department.sys_id",
+          "description": "Parent department in the hierarchy"
+        }
+      ],
+      "relationships": {
+        "referenced_by": [
+          "sys_user (department)",
+          "cmdb_ci (department)"
+        ],
+        "self_referential": [
+          "parent"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique GUID for the department."
+        },
+        "name": {
+          "type": "TEXT",
+          "description": "Name of the department (e.g., 'Engineering', 'HR')."
+        },
+        "description": {
+          "type": "TEXT",
+          "description": "Description of the department's function."
+        },
+        "id": {
+          "type": "TEXT",
+          "description": "Optional generic ID code for integration."
+        },
+        "company": {
+          "type": "TEXT",
+          "foreign_key": "core_company.sys_id",
+          "description": "Company reference."
+        },
+        "dept_head": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Department leader or head."
+        },
+        "parent": {
+          "type": "TEXT",
+          "foreign_key": "cmn_department.sys_id",
+          "description": "Parent department."
+        }
+      }
+    },
+    "cmn_location": {
+      "description": "Represents a physical or logical geographic location, such as a city, building, floor, or room. Used for routing location-based incidents, asset deployment, and user profiles.",
+      "purpose": "Define geographic or facility-based locations linking users, hardware assets, and localized incidents.",
+      "primary_key": "sys_id",
+      "foreign_keys": [
+        {
+          "column": "company",
+          "references": "core_company.sys_id",
+          "description": "Company that operates this location"
+        },
+        {
+          "column": "parent",
+          "references": "cmn_location.sys_id",
+          "description": "Parent location in the geographic hierarchy"
+        },
+        {
+          "column": "contact",
+          "references": "sys_user.sys_id",
+          "description": "Primary user contact for this location"
+        }
+      ],
+      "relationships": {
+        "referenced_by": [
+          "sys_user (location)",
+          "cmdb_ci (location)",
+          "task (location)",
+          "incident (via caller location)"
+        ],
+        "self_referential": [
+          "parent"
+        ]
+      },
+      "columns": {
+        "sys_id": {
+          "type": "TEXT",
+          "primary_key": true,
+          "description": "Unique GUID for the location."
+        },
+        "name": {
+          "type": "TEXT",
+          "description": "Name of the location (e.g., 'London', 'Building 4')."
+        },
+        "full_name": {
+          "type": "TEXT",
+          "description": "Hierarchical full name (e.g., 'UK/London/Building 4')."
+        },
+        "street": {
+          "type": "TEXT",
+          "description": "Street address."
+        },
+        "city": {
+          "type": "TEXT",
+          "description": "City where the location is based."
+        },
+        "state": {
+          "type": "TEXT",
+          "description": "State or province."
+        },
+        "zip": {
+          "type": "TEXT",
+          "description": "Postal code."
+        },
+        "country": {
+          "type": "TEXT",
+          "description": "Country where the location is based."
+        },
+        "latitude": {
+          "type": "TEXT",
+          "description": "Geo latitude."
+        },
+        "longitude": {
+          "type": "TEXT",
+          "description": "Geo longitude."
+        },
+        "parent": {
+          "type": "TEXT",
+          "foreign_key": "cmn_location.sys_id",
+          "description": "Parent geographic location."
+        },
+        "contact": {
+          "type": "TEXT",
+          "foreign_key": "sys_user.sys_id",
+          "description": "Primary point of contact for the location."
+        }
+      }
+    }
+  }
+}
